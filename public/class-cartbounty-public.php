@@ -2018,6 +2018,7 @@ class CartBounty_Public{
 
 	/**
 	 * Get user IP address
+	 * Allows third-party plugins to control whether the visitor's IP address should be saved.
 	 * HTTP_X_FORWARDED_FOR can contain a chain of comma-separated
 	 * addresses. The first one usually is the original client, but it can't be trusted for authenticity
 	 *
@@ -2025,6 +2026,10 @@ class CartBounty_Public{
 	 * @return   string
 	 */
 	function get_user_ip(){
+
+		//Allow consent management plugins to prevent IP address storage until visitor consent is given
+		if( !apply_filters( 'cartbounty_save_ip_address', true ) ) return ''; //Exit if saving IP address is disabled
+
 		$ip = '';
 
 		$headers = array(

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CartBounty\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/woo-save-abandoned-carts\n"
-"POT-Creation-Date: 2026-10-11 20:43+0300\n"
+"POT-Creation-Date: 2026-12-04 22:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: www.cartbounty.com\n"
@@ -19,1340 +19,1340 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: .\n"
 
-#: admin/class-cartbounty-admin-table.php:86
+#: admin/class-cartbounty-admin-table.php:90
 msgid "ID"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:87
+#: admin/class-cartbounty-admin-table.php:91
 msgid "Name, Surname"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:88
+#: admin/class-cartbounty-admin-table.php:92
 #: templates/emails/cartbounty-admin-email-notification.php:101
 msgid "Contact details"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:89
+#: admin/class-cartbounty-admin-table.php:93
 msgid "Location"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:90
+#: admin/class-cartbounty-admin-table.php:94
 #: templates/emails/cartbounty-admin-email-notification.php:102
 msgid "Cart contents"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:91
+#: admin/class-cartbounty-admin-table.php:95
 msgid "Cart total"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:92
+#: admin/class-cartbounty-admin-table.php:96
 msgid "Time"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:93
+#: admin/class-cartbounty-admin-table.php:97
 msgid "Status"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:163
-#: admin/class-cartbounty-admin-table.php:451
+#: admin/class-cartbounty-admin-table.php:167
+#: admin/class-cartbounty-admin-table.php:459
 msgid "Delete"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:181
+#: admin/class-cartbounty-admin-table.php:185
 msgid "View user profile"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:364
+#: admin/class-cartbounty-admin-table.php:369
 #, php-format
 msgid "%1$s ago"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:394
-#: admin/class-cartbounty-admin.php:1620 admin/class-cartbounty-admin.php:1912
-#: admin/class-cartbounty-admin.php:3926
+#: admin/class-cartbounty-admin-table.php:399
+#: admin/class-cartbounty-admin.php:1631 admin/class-cartbounty-admin.php:1928
+#: admin/class-cartbounty-admin.php:3972
 msgid "Recovered"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:399
+#: admin/class-cartbounty-admin-table.php:406
 #, php-format
 msgid "Will be considered abandoned after %s minutes of no activity"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:400
+#: admin/class-cartbounty-admin-table.php:408
 msgid "Shopping"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:405
+#: admin/class-cartbounty-admin-table.php:413
 msgid "Recently abandoned"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:407
+#: admin/class-cartbounty-admin-table.php:415
 msgid "Recently recovered"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:409
+#: admin/class-cartbounty-admin-table.php:417
 msgid "New"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:414
+#: admin/class-cartbounty-admin-table.php:422
 msgid "Sent via WordPress"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:419
+#: admin/class-cartbounty-admin-table.php:427
 msgid "Saved by Exit Intent"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:422
+#: admin/class-cartbounty-admin-table.php:430
 msgid "Saved by custom field"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:452
+#: admin/class-cartbounty-admin-table.php:460
 msgid "Pause recovery"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:452
-#: admin/class-cartbounty-admin-table.php:453
-#: admin/class-cartbounty-admin-table.php:454
+#: admin/class-cartbounty-admin-table.php:460
+#: admin/class-cartbounty-admin-table.php:461
+#: admin/class-cartbounty-admin-table.php:462
 msgid "Pro"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:453
+#: admin/class-cartbounty-admin-table.php:461
 msgid "Resume recovery"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:454
+#: admin/class-cartbounty-admin-table.php:462
 msgid "Restart recovery"
 msgstr ""
 
-#: admin/class-cartbounty-admin-table.php:485
-#: admin/class-cartbounty-admin.php:4972
+#: admin/class-cartbounty-admin-table.php:493
+#: admin/class-cartbounty-admin.php:5085
 msgid "You do not have sufficient permissions to perform this action."
 msgstr ""
 
 #: admin/class-cartbounty-admin.php:319 admin/class-cartbounty-admin.php:321
-#: admin/class-cartbounty-admin.php:352
+#: admin/class-cartbounty-admin.php:353
 msgid "CartBounty Abandoned carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:380
+#: admin/class-cartbounty-admin.php:381
 msgid "Carts per page:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:397
+#: admin/class-cartbounty-admin.php:398
 msgid "Need help or support?"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:400
+#: admin/class-cartbounty-admin.php:401
 #, php-format
 msgid "%1$s saves all activity in the WooCommerce checkout form before it is submitted. The plugin allows to see who abandons your shopping carts and get in touch with them."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:401
+#: admin/class-cartbounty-admin.php:402
 msgid "You will receive regular email notifications about newly abandoned shopping carts and will be able to remind about these carts either manually or automatically by sending automated abandoned cart recovery messages."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:404
+#: admin/class-cartbounty-admin.php:405
 #, php-format
 msgid "If you have additional questions, please see the readme file, or look at %1$sfrequently asked questions%2$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:405
+#: admin/class-cartbounty-admin.php:406
 msgid "View FAQ"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:405
+#: admin/class-cartbounty-admin.php:406
 msgid "Copy system report"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:405
+#: admin/class-cartbounty-admin.php:406
 msgid "Copied to clipboard"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:405
+#: admin/class-cartbounty-admin.php:406
 msgid "Get support"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:409
+#: admin/class-cartbounty-admin.php:410
 msgid "Need help?"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:414
+#: admin/class-cartbounty-admin.php:415
 msgid "Have a new feature in mind? That's awesome!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:417
+#: admin/class-cartbounty-admin.php:418
 #, php-format
 msgid "We always welcome suggestions from our users and will evaluate each new idea to improve %s. In fact, many of the features you are currently using have arrived from users like yourself."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:418 admin/class-cartbounty-admin.php:422
+#: admin/class-cartbounty-admin.php:419 admin/class-cartbounty-admin.php:423
 msgid "Suggest a feature"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:446
+#: admin/class-cartbounty-admin.php:447
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:492
+#: admin/class-cartbounty-admin.php:493
 msgid "Welcome to Dashboard"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:514
+#: admin/class-cartbounty-admin.php:515
 msgid "Abandoned cart reports"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:543
+#: admin/class-cartbounty-admin.php:544
 msgid "Top abandoned products"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:556
+#: admin/class-cartbounty-admin.php:557
 msgid "Active features"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:581
+#: admin/class-cartbounty-admin.php:584
 #, php-format
 msgid "Carts deleted: %d"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:608
+#: admin/class-cartbounty-admin.php:611
 msgid "Looks like you do not have any saved Abandoned carts yet.<br/>But do not worry, as soon as someone fills the <strong>Email</strong> or <strong>Phone number</strong> fields of your WooCommerce Checkout form and abandons the cart, it will automatically appear here."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:619 admin/class-cartbounty-admin.php:620
+#: admin/class-cartbounty-admin.php:622 admin/class-cartbounty-admin.php:623
 msgid "Search carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:642 admin/class-cartbounty-admin.php:1022
+#: admin/class-cartbounty-admin.php:645 admin/class-cartbounty-admin.php:1025
 msgid "Recovery"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:643
+#: admin/class-cartbounty-admin.php:646
 msgid "Automate your abandoned cart recovery by sending automated recovery emails, SMS text messages and web push notifications to your visitors."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:645
+#: admin/class-cartbounty-admin.php:648
 #, php-format
-msgid "Please consider upgrading to %s%s Pro%s to connect one of the professional automation services listed below."
+msgid "Please consider upgrading to %1$s%2$s Pro%3$s to connect one of the professional automation services listed below."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:650
+#: admin/class-cartbounty-admin.php:653
 msgid "Connect"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:652 admin/class-cartbounty-admin.php:696
+#: admin/class-cartbounty-admin.php:655 admin/class-cartbounty-admin.php:699
 msgid "Edit"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:654
+#: admin/class-cartbounty-admin.php:657
 msgid "Get Pro to connect"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:688 admin/class-cartbounty-admin.php:1023
+#: admin/class-cartbounty-admin.php:691 admin/class-cartbounty-admin.php:1026
 msgid "Tools"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:689
+#: admin/class-cartbounty-admin.php:692
 msgid "Here you will find some special tools that will enable you to discover even more bounty. Increase your chances of getting more recoverable abandoned carts. You can enable one or all of them, just make sure not to overwhelm your visitors with information :)"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:694 admin/class-cartbounty-admin.php:5016
+#: admin/class-cartbounty-admin.php:697 admin/class-cartbounty-admin.php:5130
 msgid "Enable"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:737 admin/class-cartbounty-admin.php:1021
+#: admin/class-cartbounty-admin.php:740 admin/class-cartbounty-admin.php:1024
 #: includes/class-cartbounty-reports.php:136
 #: includes/class-cartbounty-reports.php:145
 #: includes/class-cartbounty-reports.php:151
 msgid "Abandoned carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:739
+#: admin/class-cartbounty-admin.php:742
 msgid "Manage shopping cart exclusions. Specify emails or phone numbers to prevent them from being saved as abandoned carts by CartBounty."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:749
+#: admin/class-cartbounty-admin.php:752
 msgid "Exclude anonymous carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:753
+#: admin/class-cartbounty-admin.php:756
 msgid "Exclude from all countries except these"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:755
+#: admin/class-cartbounty-admin.php:758
 msgid "Choose countries / regions…"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:757
+#: admin/class-cartbounty-admin.php:760
 msgid "Select all"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:758
+#: admin/class-cartbounty-admin.php:761
 msgid "Select none"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:764
+#: admin/class-cartbounty-admin.php:767
 msgid "Automatically delete anonymous carts older than"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:766
+#: admin/class-cartbounty-admin.php:769
 msgid "Disable deletion"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:773
+#: admin/class-cartbounty-admin.php:776
 msgid "Exclude carts containing any of these emails and phone numbers"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:784
+#: admin/class-cartbounty-admin.php:787
 msgid "Display abandoned cart contents in a list"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:786
+#: admin/class-cartbounty-admin.php:789
 msgid "This will only affect how abandoned cart contents are displayed in the list of abandoned carts."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:793
+#: admin/class-cartbounty-admin.php:796
 msgid "Notifications"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:795
+#: admin/class-cartbounty-admin.php:798
 msgid "Receive email notifications about newly abandoned carts. Please note, that you will not get emails about anonymous carts."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:800
+#: admin/class-cartbounty-admin.php:803
 msgid "Admin email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:803
+#: admin/class-cartbounty-admin.php:806
 msgid "You can add multiple emails separated by a comma."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:815
+#: admin/class-cartbounty-admin.php:818
 msgid "Exclude recovered carts from notifications"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:823
+#: admin/class-cartbounty-admin.php:826
 msgid "GTranslate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:827
+#: admin/class-cartbounty-admin.php:830
 #, php-format
-msgid "Translate abandoned cart reminder messages using GTranslate API. %sSee this%s to learn how to configure translations."
+msgid "Translate abandoned cart reminder messages using GTranslate API. %1$sSee this%2$s to learn how to configure translations."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:827
+#: admin/class-cartbounty-admin.php:830
 msgid "Configure translations with GTranslate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:832
+#: admin/class-cartbounty-admin.php:835
 msgid "API Key"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:837
+#: admin/class-cartbounty-admin.php:840
 #, php-format
-msgid "You can sign up for a free API key %shere%s."
+msgid "You can sign up for a free API key %1$shere%2$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:846
+#: admin/class-cartbounty-admin.php:849
 msgid "Protection"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:850
+#: admin/class-cartbounty-admin.php:853
 #, php-format
-msgid "In case you feel that bots might be leaving recoverable abandoned carts. Please %sview this%s to learn how to prevent bots from leaving anonymous carts."
+msgid "In case you feel that bots might be leaving recoverable abandoned carts. Please %1$sview this%2$s to learn how to prevent bots from leaving anonymous carts."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:850
+#: admin/class-cartbounty-admin.php:853
 msgid "Prevent bots from leaving anonymous carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:859
+#: admin/class-cartbounty-admin.php:862
 msgid "Enable reCAPTCHA v3"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:868
+#: admin/class-cartbounty-admin.php:871
 msgid "Unfinished orders"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:870
+#: admin/class-cartbounty-admin.php:873
 msgid "Send reminders about WooCommerce orders that have been abandoned."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:880
+#: admin/class-cartbounty-admin.php:883
 msgid "Enable unfinished order recovery"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:890
+#: admin/class-cartbounty-admin.php:893
 msgid "Consent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:892
+#: admin/class-cartbounty-admin.php:895
 msgid "Settings related to the collection of visitor consent for phone and email in compliance with data protection laws."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:902
+#: admin/class-cartbounty-admin.php:905
 msgid "Enable email consent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:909
+#: admin/class-cartbounty-admin.php:912
 msgid "Enable phone number consent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:916
+#: admin/class-cartbounty-admin.php:919
 msgid "Checkout consent label"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:922
+#: admin/class-cartbounty-admin.php:925
 msgid "Tools consent notice"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:933
+#: admin/class-cartbounty-admin.php:936
 msgid "Magic login"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:935
+#: admin/class-cartbounty-admin.php:938
 msgid "Automatically sign in registered customers when they open their recovery link. Make sure the Cart, Checkout and My account pages bypass all caches (CDN and caching plugins)."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:944
+#: admin/class-cartbounty-admin.php:947
 msgid "Enable Magic login"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:953 admin/class-cartbounty-admin.php:2181
-#: admin/class-cartbounty-admin.php:2346 admin/class-cartbounty-admin.php:2451
+#: admin/class-cartbounty-admin.php:956 admin/class-cartbounty-admin.php:2196
+#: admin/class-cartbounty-admin.php:2361 admin/class-cartbounty-admin.php:2469
 msgid "Miscellaneous"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:955
+#: admin/class-cartbounty-admin.php:958
 msgid "Other settings that may be useful."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:964
+#: admin/class-cartbounty-admin.php:967
 msgid "Lift email field"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:966
+#: admin/class-cartbounty-admin.php:969
 msgid "You could increase the chances of saving recoverable abandoned carts by moving the email field to the top of your checkout form."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:967
+#: admin/class-cartbounty-admin.php:970
 msgid "Please test the checkout after enabling this, as sometimes it can cause issues or not raise the field if you have a custom checkout."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:976
+#: admin/class-cartbounty-admin.php:979
 msgid "Lift phone field"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:978
+#: admin/class-cartbounty-admin.php:981
 msgid "You could increase the chances of saving recoverable abandoned carts by moving the phone field to the top of your checkout form."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:988
+#: admin/class-cartbounty-admin.php:991
 msgid "Enable easy international phone input"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1000 admin/class-cartbounty-admin.php:1984
-#: admin/class-cartbounty-admin.php:2204
+#: admin/class-cartbounty-admin.php:1003 admin/class-cartbounty-admin.php:2000
+#: admin/class-cartbounty-admin.php:2219
 msgid "Save settings"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1020 admin/class-cartbounty-admin.php:3073
+#: admin/class-cartbounty-admin.php:1023 admin/class-cartbounty-admin.php:3094
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1024
+#: admin/class-cartbounty-admin.php:1027
 msgid "Settings"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1163
+#: admin/class-cartbounty-admin.php:1166
 msgid "All integrations"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1166
+#: admin/class-cartbounty-admin.php:1169
 msgid "All tools"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1250 admin/class-cartbounty-admin.php:2418
+#: admin/class-cartbounty-admin.php:1253 admin/class-cartbounty-admin.php:2435
 #, php-format
 msgid "%s second"
 msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1256
+#: admin/class-cartbounty-admin.php:1260
 #, php-format
 msgid "%s minute"
 msgid_plural "%s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1261
+#: admin/class-cartbounty-admin.php:1266
 #, php-format
-msgid "Every minute"
+msgid "Every %s minute"
 msgid_plural "Every %s minutes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1268
+#: admin/class-cartbounty-admin.php:1274
 #, php-format
 msgid "%s hour"
 msgid_plural "%s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1273
+#: admin/class-cartbounty-admin.php:1280
 #, php-format
-msgid "Every hour"
+msgid "Every %s hour"
 msgid_plural "Every %s hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1278
+#: admin/class-cartbounty-admin.php:1285
 msgid "Twice daily"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1284
+#: admin/class-cartbounty-admin.php:1292
 #, php-format
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1288
+#: admin/class-cartbounty-admin.php:1296
 msgid "Once daily"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1292
+#: admin/class-cartbounty-admin.php:1300
 msgid "Once every 2 days"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1298
+#: admin/class-cartbounty-admin.php:1307
 #, php-format
 msgid "%s week"
 msgid_plural "%s weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1302
+#: admin/class-cartbounty-admin.php:1311
 msgid "Once weekly"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1308
+#: admin/class-cartbounty-admin.php:1318
 #, php-format
 msgid "%s month"
 msgid_plural "%s months"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:1312
+#: admin/class-cartbounty-admin.php:1322
 msgid "Once monthly"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1336
+#: admin/class-cartbounty-admin.php:1346
 msgid "Check for new abandoned carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1337
+#: admin/class-cartbounty-admin.php:1347
 msgid "Disable notifications"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1350 admin/class-cartbounty-admin.php:1665
+#: admin/class-cartbounty-admin.php:1360 admin/class-cartbounty-admin.php:1676
 msgid "Send email after"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1405 admin/class-cartbounty-admin.php:1525
+#: admin/class-cartbounty-admin.php:1415 admin/class-cartbounty-admin.php:1533
 msgid "A simple solution for sending abandoned cart reminder emails using WordPress mail server. This recovery option works best if you have a small to medium number of abandoned carts."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1413
+#: admin/class-cartbounty-admin.php:1423
 msgid "ActiveCampaign is an awesome platform that enable you to set up advanced rules for sending abandoned cart recovery emails tailored to customer behavior."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1421
+#: admin/class-cartbounty-admin.php:1431
 msgid "GetResponse offers efficient and beautifully designed email marketing platform to recover abandoned carts. It is a professional email marketing system with awesome email design options and beautifully pre-designed email templates."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1429
+#: admin/class-cartbounty-admin.php:1439
 msgid "Brevo offers one of the most flexible and powerful automation builders, with an intuitive interface and excellent user experience, helping you recover abandoned carts using customer, cart and event data from CartBounty."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1437
+#: admin/class-cartbounty-admin.php:1447
 msgid "MailChimp allows to send personalized reminder emails to your customers, either as one-time messages or a series of follow-up emails, such as sending the first email within an hour of cart abandonment, the second one after 24 hours, and so on."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1445
+#: admin/class-cartbounty-admin.php:1455
 msgid "A perfect channel for sending personalized SMS text messages like abandoned cart reminders."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1445
+#: admin/class-cartbounty-admin.php:1455
 msgid "Recover more sales by sending a personal SMS message along with other abandoned cart reminders."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1453
+#: admin/class-cartbounty-admin.php:1463
 msgid "Reach customers where they are with instant and personalized WhatsApp abandoned cart reminder messages. Increase conversions and create a more personal shopping experience."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1456
+#: admin/class-cartbounty-admin.php:1466
 msgid "Push notifications"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1461
+#: admin/class-cartbounty-admin.php:1471
 msgid "Web push notifications offer a low-friction, real-time way to send cart reminders - no email or phone necessary. They can reach users even after they have left your store, increasing the chance of cart recovery."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1471
+#: admin/class-cartbounty-admin.php:1481
 #, php-format
 msgid "Webhook offers an easy way of sending event-based data about abandoned carts to applications like %1$sMake (former Integromat)%3$s, %2$sPabbly%3$s, Zapier or other. A great way for building powerful automations and advanced marketing processes."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1479
+#: admin/class-cartbounty-admin.php:1489
 msgid "Exit Intent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1483
+#: admin/class-cartbounty-admin.php:1493
 msgid "Save more recoverable abandoned carts by showcasing a popup message right before your customer tries to leave and offer an option to save his shopping cart by entering his email."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1486
+#: admin/class-cartbounty-admin.php:1496
 msgid "Early capture"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1490
+#: admin/class-cartbounty-admin.php:1500
 msgid "Try saving more recoverable abandoned carts by enabling Early capture to collect customer’s email or phone right after the \"Add to cart\" button is clicked."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1493 admin/class-cartbounty-admin.php:2383
+#: admin/class-cartbounty-admin.php:1503 admin/class-cartbounty-admin.php:2398
 msgid "Tab notification"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1497 admin/class-cartbounty-admin.php:2381
+#: admin/class-cartbounty-admin.php:1507 admin/class-cartbounty-admin.php:2396
 msgid "Decrease shopping cart abandonment by grabbing customer attention and returning them to your store after they have switched to a new browser tab with Tab notification."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1525
+#: admin/class-cartbounty-admin.php:1535
 #, php-format
-msgid "If you are looking for something more advanced and powerful, please consider upgrading to %s%s Pro%s."
+msgid "If you are looking for something more advanced and powerful, please consider upgrading to %1$s%2$s Pro%3$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1538
+#: admin/class-cartbounty-admin.php:1549
 msgid "Automation process"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1540
+#: admin/class-cartbounty-admin.php:1551
 msgid "Configure your abandoned cart reminder emails, how they look, when to send them, include coupons, etc. You can choose to enable just one or all of them creating a 4-step automation process. The countdown of the next step starts right after the previous one is finished."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1573 admin/class-cartbounty-admin.php:1865
+#: admin/class-cartbounty-admin.php:1584 admin/class-cartbounty-admin.php:1880
 #, php-format
 msgid "Sends after %s"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1585 admin/class-cartbounty-admin.php:1877
+#: admin/class-cartbounty-admin.php:1596 admin/class-cartbounty-admin.php:1893
 msgid "Queue"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1589 admin/class-cartbounty-admin.php:1881
+#: admin/class-cartbounty-admin.php:1600 admin/class-cartbounty-admin.php:1897
 msgid "Sends"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1595 admin/class-cartbounty-admin.php:1887
+#: admin/class-cartbounty-admin.php:1606 admin/class-cartbounty-admin.php:1903
 msgid "Open rate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1599 admin/class-cartbounty-admin.php:1891
+#: admin/class-cartbounty-admin.php:1610 admin/class-cartbounty-admin.php:1907
 msgid "Upgrade to see stats"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1600 admin/class-cartbounty-admin.php:1892
+#: admin/class-cartbounty-admin.php:1611 admin/class-cartbounty-admin.php:1908
 msgid "Opens"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1606 admin/class-cartbounty-admin.php:1898
+#: admin/class-cartbounty-admin.php:1617 admin/class-cartbounty-admin.php:1914
 msgid "Click rate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1610 admin/class-cartbounty-admin.php:1902
+#: admin/class-cartbounty-admin.php:1621 admin/class-cartbounty-admin.php:1918
 msgid "Clicks"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1616 admin/class-cartbounty-admin.php:1908
+#: admin/class-cartbounty-admin.php:1627 admin/class-cartbounty-admin.php:1924
 msgid "Recovery rate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1626 admin/class-cartbounty-admin.php:1918
+#: admin/class-cartbounty-admin.php:1637 admin/class-cartbounty-admin.php:1934
 msgid "Unsubscribe rate"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1630 admin/class-cartbounty-admin.php:1922
+#: admin/class-cartbounty-admin.php:1641 admin/class-cartbounty-admin.php:1938
 msgid "Unsubscribes"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1648 admin/class-cartbounty-admin.php:2027
-#: admin/class-cartbounty-admin.php:2227 admin/class-cartbounty-admin.php:2389
+#: admin/class-cartbounty-admin.php:1659 admin/class-cartbounty-admin.php:2042
+#: admin/class-cartbounty-admin.php:2242 admin/class-cartbounty-admin.php:2404
 msgid "General"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1650
+#: admin/class-cartbounty-admin.php:1661
 msgid "Enable email sending to start this automated abandoned cart recovery step."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1653
+#: admin/class-cartbounty-admin.php:1664
 #, php-format
-msgid "Learn how to use %spersonalization tags%s."
+msgid "Learn how to use %1$spersonalization tags%2$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1662
+#: admin/class-cartbounty-admin.php:1673
 msgid "Enable email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1670
+#: admin/class-cartbounty-admin.php:1681
 #, php-format
-msgid "Please %ssee this%s to learn how reminder sending works and when it will be delivered."
+msgid "Please %1$ssee this%2$s to learn how reminder sending works and when it will be delivered."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1674
+#: admin/class-cartbounty-admin.php:1686
 msgid "Email subject"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1679
+#: admin/class-cartbounty-admin.php:1691
 msgid "Subject line has a huge impact on email open rate."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1683 admin/class-cartbounty-admin.php:2072
-#: admin/class-cartbounty-admin.php:2270
+#: admin/class-cartbounty-admin.php:1695 admin/class-cartbounty-admin.php:2087
+#: admin/class-cartbounty-admin.php:2285
 msgid "Main title"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1689 admin/class-cartbounty-admin.php:2078
+#: admin/class-cartbounty-admin.php:1701 admin/class-cartbounty-admin.php:2093
 msgid "Content"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1698 admin/class-cartbounty-admin.php:2087
-#: admin/class-cartbounty-admin.php:2279
+#: admin/class-cartbounty-admin.php:1710 admin/class-cartbounty-admin.php:2102
+#: admin/class-cartbounty-admin.php:2294
 msgid "Appearance"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1700
+#: admin/class-cartbounty-admin.php:1712
 msgid "Choose a template that will be used to display the abandoned cart reminder email."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1702
+#: admin/class-cartbounty-admin.php:1714
 #, php-format
-msgid "Look here to see advanced %stemplate customization%s options."
+msgid "Look here to see advanced %1$stemplate customization%2$s options."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1707
+#: admin/class-cartbounty-admin.php:1720
 msgid "Template"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1714 admin/class-cartbounty-admin.php:1718
+#: admin/class-cartbounty-admin.php:1727 admin/class-cartbounty-admin.php:1731
 msgid "Light"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1726 admin/class-cartbounty-admin.php:1733
+#: admin/class-cartbounty-admin.php:1739 admin/class-cartbounty-admin.php:1746
 msgid "With cart contents"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1728 admin/class-cartbounty-admin.php:1743
-#: admin/class-cartbounty-admin.php:2113 admin/class-cartbounty-admin.php:2127
-#: admin/class-cartbounty-admin.php:2301 admin/class-cartbounty-admin.php:2315
+#: admin/class-cartbounty-admin.php:1741 admin/class-cartbounty-admin.php:1756
+#: admin/class-cartbounty-admin.php:2128 admin/class-cartbounty-admin.php:2142
+#: admin/class-cartbounty-admin.php:2316 admin/class-cartbounty-admin.php:2330
 msgid "Upgrade to enable this style"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1729 admin/class-cartbounty-admin.php:1744
-#: admin/class-cartbounty-admin.php:1946 admin/class-cartbounty-admin.php:2114
-#: admin/class-cartbounty-admin.php:2128 admin/class-cartbounty-admin.php:2302
-#: admin/class-cartbounty-admin.php:2316 admin/class-cartbounty-admin.php:3077
-#: admin/class-cartbounty-admin.php:5279 admin/class-cartbounty-admin.php:5294
-#: admin/class-cartbounty-admin.php:5326 admin/class-cartbounty-admin.php:5341
+#: admin/class-cartbounty-admin.php:1742 admin/class-cartbounty-admin.php:1757
+#: admin/class-cartbounty-admin.php:1962 admin/class-cartbounty-admin.php:2129
+#: admin/class-cartbounty-admin.php:2143 admin/class-cartbounty-admin.php:2317
+#: admin/class-cartbounty-admin.php:2331 admin/class-cartbounty-admin.php:3098
+#: admin/class-cartbounty-admin.php:5395 admin/class-cartbounty-admin.php:5410
+#: admin/class-cartbounty-admin.php:5442 admin/class-cartbounty-admin.php:5457
 msgid "Get Pro"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1741 admin/class-cartbounty-admin.php:1748
+#: admin/class-cartbounty-admin.php:1754 admin/class-cartbounty-admin.php:1761
 msgid "With cart contents in columns"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1754 admin/class-cartbounty-admin.php:2138
-#: admin/class-cartbounty-admin.php:2326
+#: admin/class-cartbounty-admin.php:1767 admin/class-cartbounty-admin.php:2153
+#: admin/class-cartbounty-admin.php:2341
 msgid "Colors"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1756
+#: admin/class-cartbounty-admin.php:1769
 msgid "Look at the default email colors and adjust them to fit your design requirements."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1759 admin/class-cartbounty-admin.php:2143
-#: admin/class-cartbounty-admin.php:2331
+#: admin/class-cartbounty-admin.php:1772 admin/class-cartbounty-admin.php:2158
+#: admin/class-cartbounty-admin.php:2346
 msgid "Main:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1763
+#: admin/class-cartbounty-admin.php:1776
 msgid "Button:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1767
+#: admin/class-cartbounty-admin.php:1780
 msgid "Text:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1771
+#: admin/class-cartbounty-admin.php:1784
 msgid "Backdrop:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1780
+#: admin/class-cartbounty-admin.php:1793
 msgid "Include image"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1789 admin/class-cartbounty-admin.php:2158
+#: admin/class-cartbounty-admin.php:1802 admin/class-cartbounty-admin.php:2173
 msgid "Custom image"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1791 admin/class-cartbounty-admin.php:2160
+#: admin/class-cartbounty-admin.php:1804 admin/class-cartbounty-admin.php:2175
 msgid "Recommended dimensions:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1798 admin/class-cartbounty-admin.php:2167
+#: admin/class-cartbounty-admin.php:1811 admin/class-cartbounty-admin.php:2182
 msgid "Add a custom image"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1809
+#: admin/class-cartbounty-admin.php:1822
 msgid "Coupon"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1811
+#: admin/class-cartbounty-admin.php:1824
 msgid "Consider adding a coupon code to your reminder to encourage customers to complete their purchase."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1820 admin/class-cartbounty-admin.php:5190
+#: admin/class-cartbounty-admin.php:1833 admin/class-cartbounty-admin.php:5306
 msgid "Generate coupon"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1826 admin/class-cartbounty-admin.php:5196
+#: admin/class-cartbounty-admin.php:1839 admin/class-cartbounty-admin.php:5312
 msgid "Include an existing coupon"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1827 admin/class-cartbounty-admin.php:5197
+#: admin/class-cartbounty-admin.php:1840 admin/class-cartbounty-admin.php:5313
 msgid "Search coupon..."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1834
+#: admin/class-cartbounty-admin.php:1847
 msgid "Test email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1836
+#: admin/class-cartbounty-admin.php:1849
 msgid "Before activating this automation, you might want to test your email."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1841
+#: admin/class-cartbounty-admin.php:1854
 msgid "Preview"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1842
+#: admin/class-cartbounty-admin.php:1855
 msgid "Preview email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1846
+#: admin/class-cartbounty-admin.php:1859
 msgid "Send a test email to"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1849
+#: admin/class-cartbounty-admin.php:1862
 msgid "Send"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1867 admin/class-cartbounty-admin.php:1929
-#: includes/class-cartbounty-wordpress.php:153
+#: admin/class-cartbounty-admin.php:1883 admin/class-cartbounty-admin.php:1945
+#: includes/class-cartbounty-wordpress.php:152
 msgid "Disabled"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1941
+#: admin/class-cartbounty-admin.php:1957
 msgid "Upgrade to enable this reminder"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1958
+#: admin/class-cartbounty-admin.php:1974
 msgid "General email settings"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1960
+#: admin/class-cartbounty-admin.php:1976
 msgid "\"From\" name tells your recipients who sent them the message. It is just as important as your subject line and can impact whether your email is opened, or not."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1965
+#: admin/class-cartbounty-admin.php:1981
 msgid "\"From\" name"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1969
+#: admin/class-cartbounty-admin.php:1985
 msgid "\"From\" email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:1973
+#: admin/class-cartbounty-admin.php:1989
 msgid "Reply-to address"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2006
+#: admin/class-cartbounty-admin.php:2021
 #, php-format
-msgid "With the help of Exit Intent, you can capture even more abandoned carts by displaying a message including an email or phone field that the customer can fill to save his shopping cart. You can even offer to send a discount code. Please note that the Exit Intent will only be showed to unregistered users once every 60 minutes after they have added an item to their cart and try to leave your store. Learn how to %scustomize contents%s of Exit Intent popup."
+msgid "With the help of Exit Intent, you can capture even more abandoned carts by displaying a message including an email or phone field that the customer can fill to save his shopping cart. You can even offer to send a discount code. Please note that the Exit Intent will only be showed to unregistered users once every 60 minutes after they have added an item to their cart and try to leave your store. Learn how to %1$scustomize contents%2$s of Exit Intent popup."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2006
+#: admin/class-cartbounty-admin.php:2021
 msgid "How to customize contents of Exit Intent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2029
+#: admin/class-cartbounty-admin.php:2044
 msgid "Enable email or phone request before leaving your store."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2038
+#: admin/class-cartbounty-admin.php:2053
 msgid "Enable Exit Intent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2045
+#: admin/class-cartbounty-admin.php:2060
 msgid "Enable mobile Exit Intent"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2051 admin/class-cartbounty-admin.php:2256
+#: admin/class-cartbounty-admin.php:2066 admin/class-cartbounty-admin.php:2271
 msgid "Field type"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2053
+#: admin/class-cartbounty-admin.php:2068
 msgid "Choose which input field should be collected in the popup."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2057 admin/class-cartbounty-admin.php:2262
+#: admin/class-cartbounty-admin.php:2072 admin/class-cartbounty-admin.php:2277
 msgid "Email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2061 admin/class-cartbounty-admin.php:2266
+#: admin/class-cartbounty-admin.php:2076 admin/class-cartbounty-admin.php:2281
 msgid "Phone"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2065
+#: admin/class-cartbounty-admin.php:2080
 msgid "Both"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2089
+#: admin/class-cartbounty-admin.php:2104
 msgid "Adjust the visual appearance of your Exit Intent popup."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2094 admin/class-cartbounty-admin.php:2286
+#: admin/class-cartbounty-admin.php:2109 admin/class-cartbounty-admin.php:2301
 msgid "Style"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2100 admin/class-cartbounty-admin.php:2104
+#: admin/class-cartbounty-admin.php:2115 admin/class-cartbounty-admin.php:2119
 msgid "Appear in center"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2111 admin/class-cartbounty-admin.php:2118
+#: admin/class-cartbounty-admin.php:2126 admin/class-cartbounty-admin.php:2133
 msgid "Slide in from left"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2125 admin/class-cartbounty-admin.php:2132
+#: admin/class-cartbounty-admin.php:2140 admin/class-cartbounty-admin.php:2147
 msgid "Fullscreen"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2140 admin/class-cartbounty-admin.php:2328
+#: admin/class-cartbounty-admin.php:2155 admin/class-cartbounty-admin.php:2343
 msgid "If you leave the Inverse color empty, it will automatically use the inverse color of the main color you have picked. Clear both colors to use the default colors."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2147 admin/class-cartbounty-admin.php:2335
+#: admin/class-cartbounty-admin.php:2162 admin/class-cartbounty-admin.php:2350
 msgid "Inverse:"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2183
+#: admin/class-cartbounty-admin.php:2198
 msgid "Enable test mode to see how the Exit Intent popup looks like."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2192 admin/class-cartbounty-admin.php:2357
-#: admin/class-cartbounty-admin.php:2462
+#: admin/class-cartbounty-admin.php:2207 admin/class-cartbounty-admin.php:2372
+#: admin/class-cartbounty-admin.php:2480
 msgid "Enable test mode"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2195
+#: admin/class-cartbounty-admin.php:2210
 msgid "Now open your store, add a product to the cart and try leaving it. Please note that while this is enabled, only users with Admin rights will be able to see the Exit Intent and appearance limitations have been removed which means that you will see the popup each time you try to leave your store. Do not forget to disable this after you have done testing."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2221
+#: admin/class-cartbounty-admin.php:2236
 #, php-format
-msgid "Try saving more recoverable abandoned carts by enabling Early capture to collect customer’s email or phone right after the \"Add to cart\" button is clicked. You can also enable mandatory input to make sure guest visitors are not able to add anything to their carts until a valid email or phone is provided. Please note that Early capture will only be presented to unregistered visitors once every 60 minutes. Learn how to %scustomize contents%s of Early capture request."
+msgid "Try saving more recoverable abandoned carts by enabling Early capture to collect customer’s email or phone right after the \"Add to cart\" button is clicked. You can also enable mandatory input to make sure guest visitors are not able to add anything to their carts until a valid email or phone is provided. Please note that Early capture will only be presented to unregistered visitors once every 60 minutes. Learn how to %1$scustomize contents%2$s of Early capture request."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2221
+#: admin/class-cartbounty-admin.php:2236
 msgid "How to customize contents of Early capture"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2229
+#: admin/class-cartbounty-admin.php:2244
 msgid "Enable email or phone request before adding an item to the cart."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2238
+#: admin/class-cartbounty-admin.php:2253
 msgid "Enable Early capture"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2248
+#: admin/class-cartbounty-admin.php:2263
 msgid "Enable mandatory input"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2251
+#: admin/class-cartbounty-admin.php:2266
 msgid "Your guest visitors will not be able to add anything to their carts until a valid email or phone is provided."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2258
+#: admin/class-cartbounty-admin.php:2273
 msgid "Choose which input field should be collected in the request."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2281
+#: admin/class-cartbounty-admin.php:2296
 msgid "Adjust the visual appearance of your Early capture request."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2306
+#: admin/class-cartbounty-admin.php:2321
 msgid "Next to button"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2313 admin/class-cartbounty-admin.php:2320
+#: admin/class-cartbounty-admin.php:2328 admin/class-cartbounty-admin.php:2335
 msgid "Popup overlay"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2348
+#: admin/class-cartbounty-admin.php:2363
 msgid "Enable test mode to see how the Early capture looks like."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2360
+#: admin/class-cartbounty-admin.php:2375
 msgid "Now open your store and try adding a product to your cart. Please note that while this is enabled, only users with Admin rights will be able to see the Early capture request and appearance limitations have been removed which means that you will see the request each time you try to add an item to your cart. Do not forget to disable this after you have done testing."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2367 admin/class-cartbounty-admin.php:2472
+#: admin/class-cartbounty-admin.php:2382 admin/class-cartbounty-admin.php:2490
 msgid "Get Pro to enable"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2383
+#: admin/class-cartbounty-admin.php:2398
 #, php-format
-msgid "Remind your customers that their shopping cart is craving for some love and attention :). Learn more about %sTab notification%s."
+msgid "Remind your customers that their shopping cart is craving for some love and attention :). Learn more about %1$sTab notification%2$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2391
+#: admin/class-cartbounty-admin.php:2406
 msgid "Enable Tab notification and set the speed at which tab Title and Favicon will change."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2400
+#: admin/class-cartbounty-admin.php:2415
 msgid "Enable Tab notification"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2410
+#: admin/class-cartbounty-admin.php:2425
 msgid "Check for empty cart"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2412
+#: admin/class-cartbounty-admin.php:2427
 msgid "If enabled, will show Tab notification only when shopping cart is not empty."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2416
+#: admin/class-cartbounty-admin.php:2431
 msgid "Notification interval"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2425
+#: admin/class-cartbounty-admin.php:2443
 msgid "Notification content"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2427
+#: admin/class-cartbounty-admin.php:2445
 msgid "Customize the message that will appear in the Tab title and enable Favicon."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2432
+#: admin/class-cartbounty-admin.php:2450
 msgid "Message"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2434
+#: admin/class-cartbounty-admin.php:2452
 msgid "I miss you 💔"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2442
+#: admin/class-cartbounty-admin.php:2460
 msgid "Enable Favicon change"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2444
+#: admin/class-cartbounty-admin.php:2462
 msgid "A Favicon is a small image displayed next to the page title in the browser tab."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2453
+#: admin/class-cartbounty-admin.php:2471
 msgid "Enable test mode to see how Tab notification works."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2465
+#: admin/class-cartbounty-admin.php:2483
 msgid "Now open your store, add a product to the cart and switch to a new browser tab. Please note that while this is enabled, only users with Admin rights will be able to see the Tab notification. Do not forget to disable this after you have done testing."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2496
+#: admin/class-cartbounty-admin.php:2514
 #, php-format
 msgid "Not so fast, sailor! You must enable WooCommerce before we can set sail or this %s boat gets us nowhere."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2512
+#: admin/class-cartbounty-admin.php:2530
 msgid "Enabled"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2515
+#: admin/class-cartbounty-admin.php:2533
 msgid "Connected"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2698
+#: admin/class-cartbounty-admin.php:2716
 #, php-format
 msgid "It seems that WP Cron event <strong>%s</strong> required for automation is not scheduled."
 msgid_plural "It seems that WP Cron events <strong>%s</strong> required for automation are not scheduled."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2701
+#: admin/class-cartbounty-admin.php:2719
 #, php-format
 msgid "Please try disabling and enabling %1$s plugin. If this notice does not go away after that, please %2$sget in touch with us%3$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2711
+#: admin/class-cartbounty-admin.php:2729
 msgid "WP Cron has been disabled. Several WordPress core features, such as checking for updates or sending notifications utilize this function. Please enable it or contact your system administrator to help you with this."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2767
+#: admin/class-cartbounty-admin.php:2785
 msgid "and"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2770
+#: admin/class-cartbounty-admin.php:2789
 #, php-format
-msgid "You are using %s. The Free version of %s does not support saving all options this plugin adds."
-msgid_plural "You are using %s. The Free version of %s does not support saving all options these plugins add."
+msgid "You are using %1$s. The Free version of %2$s does not support saving all options this plugin adds."
+msgid_plural "You are using %1$s. The Free version of %2$s does not support saving all options these plugins add."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2818 admin/class-cartbounty-admin.php:5312
+#: admin/class-cartbounty-admin.php:2837 admin/class-cartbounty-admin.php:5428
 msgid "Done"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2821 admin/class-cartbounty-admin.php:5313
-#: admin/class-cartbounty-admin.php:5328 admin/class-cartbounty-admin.php:5343
-#: admin/class-cartbounty-admin.php:5601
-#: includes/class-cartbounty-reports.php:1338
+#: admin/class-cartbounty-admin.php:2840 admin/class-cartbounty-admin.php:5429
+#: admin/class-cartbounty-admin.php:5444 admin/class-cartbounty-admin.php:5459
+#: admin/class-cartbounty-admin.php:5717
+#: includes/class-cartbounty-reports.php:1345
 msgid "Close"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2899
+#: admin/class-cartbounty-admin.php:2919
 msgid "Bounty! Cart recovered! 🤟"
 msgid_plural "Bounty! Carts recovered! 🤑"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2900
+#: admin/class-cartbounty-admin.php:2920
 msgid "Cart recovered! 🤟"
 msgid_plural "Carts recovered! 🤑"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2903
+#: admin/class-cartbounty-admin.php:2923
 #, php-format
-msgid "Excellent, you have recovered an abandoned cart using %2$s."
+msgid "Excellent, you have recovered %1$d abandoned cart using %2$s."
 msgid_plural "Amazing, you have recovered %1$d abandoned carts using %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2906 admin/class-cartbounty-admin.php:2917
+#: admin/class-cartbounty-admin.php:2926 admin/class-cartbounty-admin.php:2937
 #, php-format
-msgid "Please use %sthis link%s to see full information about your carts."
+msgid "Please use %1$sthis link%2$s to see full information about your carts."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:2910
+#: admin/class-cartbounty-admin.php:2930
 msgid "New abandoned cart saved! 🛒"
 msgid_plural "New abandoned carts saved! 🛒"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2911
+#: admin/class-cartbounty-admin.php:2931
 msgid "New abandoned cart!"
 msgid_plural "New abandoned carts!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2914
+#: admin/class-cartbounty-admin.php:2934
 #, php-format
-msgid "Great, you have saved a new recoverable abandoned cart using %2$s."
+msgid "Great, you have saved %1$d new recoverable abandoned cart using %2$s."
 msgid_plural "Congratulations, you have saved %1$d new recoverable abandoned carts using %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:2928
+#: admin/class-cartbounty-admin.php:2948
 #, php-format
-msgid "Get %sCartBounty Pro%s to enable cart data preview above."
+msgid "Get %1$sCartBounty Pro%2$s to enable cart data preview above."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3069
+#: admin/class-cartbounty-admin.php:3090
 msgid "Carts"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3264 admin/class-cartbounty-admin.php:5759
-#: includes/class-cartbounty-status.php:54
-#: includes/class-cartbounty-wordpress.php:366
+#: admin/class-cartbounty-admin.php:3289 admin/class-cartbounty-admin.php:5875
+#: includes/class-cartbounty-status.php:49
+#: includes/class-cartbounty-wordpress.php:374
 msgid "Looks like you are not allowed to do this."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3268
+#: admin/class-cartbounty-admin.php:3293
 msgid "Something is wrong."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3543
+#: admin/class-cartbounty-admin.php:3575
 msgid "Congrats!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3547
+#: admin/class-cartbounty-admin.php:3579
 msgid "Awesome!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3551
+#: admin/class-cartbounty-admin.php:3583
 msgid "Amazing!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3555
+#: admin/class-cartbounty-admin.php:3587
 msgid "Incredible!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3559
+#: admin/class-cartbounty-admin.php:3591
 msgid "Wow!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3563
+#: admin/class-cartbounty-admin.php:3595
 msgid "Fantastic!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3567
+#: admin/class-cartbounty-admin.php:3599
 msgid "Insane!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3635
+#: admin/class-cartbounty-admin.php:3674
 msgid "You have successfully unsubscribed from further emails about your shopping cart."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3635
+#: admin/class-cartbounty-admin.php:3675
 msgid "Successfully unsubscribed"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3635
+#: admin/class-cartbounty-admin.php:3678
 msgid "Return to store"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3923
+#: admin/class-cartbounty-admin.php:3969
 msgid "All"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3924
+#: admin/class-cartbounty-admin.php:3970
 msgid "Recoverable"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:3925
+#: admin/class-cartbounty-admin.php:3971
 msgid "Anonymous"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4081
+#: admin/class-cartbounty-admin.php:4126
 msgid "Sync failed. Looks like you are not allowed to do this."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4088
+#: admin/class-cartbounty-admin.php:4134
 msgid "Sync finished"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4102
+#: admin/class-cartbounty-admin.php:4148
 msgid "Force send"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4454
+#: admin/class-cartbounty-admin.php:4565
 #, php-format
-msgid "Please consider upgrading to %sCartBounty Pro%s to enable this feature."
+msgid "Please consider upgrading to %1$sCartBounty Pro%2$s to enable this feature."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4546
-#: public/class-cartbounty-public.php:1588
-#: public/class-cartbounty-public.php:1589
+#: admin/class-cartbounty-admin.php:4657
+#: public/class-cartbounty-public.php:1623
+#: public/class-cartbounty-public.php:1624
 msgid "You were not leaving your cart just like that, right?"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4547
+#: admin/class-cartbounty-admin.php:4658
 msgid "Enter your details below to save your shopping cart for later. And, who knows, maybe we will even send you a sweet discount code :)"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4555
+#: admin/class-cartbounty-admin.php:4666
 msgid "Please enter your details to add this item to your cart"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4863
+#: admin/class-cartbounty-admin.php:4976
 msgid "Get news and offers via email"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4864
+#: admin/class-cartbounty-admin.php:4977
 msgid "By entering your email, you agree to get news and offers via email. You can unsubscribe using a link inside the message."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:4873
+#: admin/class-cartbounty-admin.php:4986
 #, php-format
-msgid "View %sPrivacy policy%s."
+msgid "View %1$sPrivacy policy%2$s."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5003
+#: admin/class-cartbounty-admin.php:5117
 msgid "Exclusions"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5005
+#: admin/class-cartbounty-admin.php:5119
 msgid "Exclude from abandoned cart recovery carts containing specific products or categories."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5007
+#: admin/class-cartbounty-admin.php:5121
 #, php-format
 msgid "Use %1$svarious filters%2$s to exclude carts by language, country etc."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5177
+#: admin/class-cartbounty-admin.php:5293
 msgid "Instant coupon"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5181
+#: admin/class-cartbounty-admin.php:5297
 #, php-format
-msgid "Provide %sInstant coupon codes%s to motivate customers to complete their purchase. Be sure to mention this in your message title."
+msgid "Provide %1$sInstant coupon codes%2$s to motivate customers to complete their purchase. Be sure to mention this in your message title."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5272
+#: admin/class-cartbounty-admin.php:5388
 msgid "Unlock the full power of CartBounty and treat yourself with some lovely cat videos. 😸"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5273
+#: admin/class-cartbounty-admin.php:5389
 msgid "Personalized messages, coupon codes, SMS reminders, push notifications, Early Capture - just some of the cool features that help you recover more sales."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5281 admin/class-cartbounty-admin.php:5296
+#: admin/class-cartbounty-admin.php:5397 admin/class-cartbounty-admin.php:5412
 msgid "Not now"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5287
+#: admin/class-cartbounty-admin.php:5403
 msgid "Make the most of your WordPress 4-step recovery automation!"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5288
+#: admin/class-cartbounty-admin.php:5404
 msgid "Recover more shopping carts with personalized messages, product templates, unique coupon codes and track email stats like open and click rates."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5304
+#: admin/class-cartbounty-admin.php:5420
 #, php-format
-msgid "%s You have already captured %d abandoned cart!"
-msgid_plural "%s You have already captured %d abandoned carts!"
+msgid "%1$s You have already captured %2$d abandoned cart!"
+msgid_plural "%1$s You have already captured %2$d abandoned carts!"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/class-cartbounty-admin.php:5305
+#: admin/class-cartbounty-admin.php:5421
 msgid "If you like our plugin, please leave us a 5-star rating. It is the easiest way to help us grow and keep evolving further."
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5311
+#: admin/class-cartbounty-admin.php:5427
 msgid "Leave a 5-star rating"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5319
+#: admin/class-cartbounty-admin.php:5435
 msgid "Upgrade to allow easy emoji insertion"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5334
+#: admin/class-cartbounty-admin.php:5450
 msgid "Increase open-rate and sales using personalization"
 msgstr ""
 
-#: admin/class-cartbounty-admin.php:5560
+#: admin/class-cartbounty-admin.php:5676
 msgid "Security check failed. The link is not valid."
 msgstr ""
 
@@ -1402,200 +1402,200 @@ msgstr ""
 msgid "Recovered revenue"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:702
-#: includes/class-cartbounty-reports.php:2381
-#: includes/class-cartbounty-reports.php:2383
-#: includes/class-cartbounty-reports.php:2384
-#: includes/class-cartbounty-reports.php:2409
-#: includes/class-cartbounty-reports.php:2458
-#: includes/class-cartbounty-reports.php:2464
-#: includes/class-cartbounty-reports.php:2494
+#: includes/class-cartbounty-reports.php:705
+#: includes/class-cartbounty-reports.php:2389
+#: includes/class-cartbounty-reports.php:2391
+#: includes/class-cartbounty-reports.php:2392
+#: includes/class-cartbounty-reports.php:2420
+#: includes/class-cartbounty-reports.php:2469
+#: includes/class-cartbounty-reports.php:2475
+#: includes/class-cartbounty-reports.php:2505
 msgid "n/a"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:822
+#: includes/class-cartbounty-reports.php:826
 msgid "Quick stats"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:826
+#: includes/class-cartbounty-reports.php:830
 msgid "Charts"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:851
+#: includes/class-cartbounty-reports.php:855
 msgid "Currency"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:876
+#: includes/class-cartbounty-reports.php:880
 msgid "Product count"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:902
+#: includes/class-cartbounty-reports.php:906
 msgid "List size"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:930
+#: includes/class-cartbounty-reports.php:934
 msgid "Report"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1015
+#: includes/class-cartbounty-reports.php:1022
 msgid "Today"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1016
+#: includes/class-cartbounty-reports.php:1023
 msgid "Yesterday"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1017
+#: includes/class-cartbounty-reports.php:1024
 msgid "Week to date"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1018
+#: includes/class-cartbounty-reports.php:1025
 msgid "Last week"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1019
+#: includes/class-cartbounty-reports.php:1026
 msgid "Month to date"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1020
+#: includes/class-cartbounty-reports.php:1027
 msgid "Last month"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1021
+#: includes/class-cartbounty-reports.php:1028
 msgid "Year to date"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1022
+#: includes/class-cartbounty-reports.php:1029
 msgid "Last year"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1023
+#: includes/class-cartbounty-reports.php:1030
 msgid "Custom"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1045
+#: includes/class-cartbounty-reports.php:1052
 msgid "Previous period"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1046
+#: includes/class-cartbounty-reports.php:1053
 msgid "Previous year"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1335
+#: includes/class-cartbounty-reports.php:1342
 msgid "Start date"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1336
+#: includes/class-cartbounty-reports.php:1343
 msgid "End date"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1337
+#: includes/class-cartbounty-reports.php:1344
 msgid "Compare to"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:1339
+#: includes/class-cartbounty-reports.php:1346
 msgid "Apply"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:2451
-#: includes/class-cartbounty-reports.php:2520
+#: includes/class-cartbounty-reports.php:2462
+#: includes/class-cartbounty-reports.php:2531
 msgid "No."
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:2452
+#: includes/class-cartbounty-reports.php:2463
 msgid "Product"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:2453
-#: includes/class-cartbounty-reports.php:2522
+#: includes/class-cartbounty-reports.php:2464
+#: includes/class-cartbounty-reports.php:2533
 msgid "Count"
 msgstr ""
 
-#: includes/class-cartbounty-reports.php:2521
+#: includes/class-cartbounty-reports.php:2532
 msgid "Country"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:156
+#: includes/class-cartbounty-wordpress.php:155
 msgid "Active"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:346
+#: includes/class-cartbounty-wordpress.php:353
 msgid "Please enter a valid email"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:354
+#: includes/class-cartbounty-wordpress.php:361
 msgid "Email successfully sent"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:908
+#: includes/class-cartbounty-wordpress.php:930
 msgid "First email"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:909
+#: includes/class-cartbounty-wordpress.php:931
 msgid "Forgot something? 🙈"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:910
+#: includes/class-cartbounty-wordpress.php:932
 msgid "Forgot to complete your purchase? 🙈"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:911
+#: includes/class-cartbounty-wordpress.php:933
 msgid "We noticed that you placed some nice items in your cart. Would you like to complete your order?"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:920
+#: includes/class-cartbounty-wordpress.php:942
 msgid "Second email"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:921
+#: includes/class-cartbounty-wordpress.php:943
 msgid "Return to complete your checkout!"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:922
+#: includes/class-cartbounty-wordpress.php:944
 msgid "Still thinking it over?"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:923
+#: includes/class-cartbounty-wordpress.php:945
 msgid "We are keeping items in your cart reserved for you, but do not wait too long or they will expire 😇."
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:932
+#: includes/class-cartbounty-wordpress.php:954
 msgid "Third email"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:933
+#: includes/class-cartbounty-wordpress.php:955
 msgid "Ready to finish your order?"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:934
+#: includes/class-cartbounty-wordpress.php:956
 msgid "Secure your items before they are released"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:935
+#: includes/class-cartbounty-wordpress.php:957
 msgid "We are holding your cart for a little longer. Popular items can sell out quickly — finish your order now to secure them. Need help? Just reply and we will assist."
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:944
+#: includes/class-cartbounty-wordpress.php:966
 msgid "Fourth email"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:945
+#: includes/class-cartbounty-wordpress.php:967
 msgid "Your cart is about to expire! 🛒"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:946
+#: includes/class-cartbounty-wordpress.php:968
 msgid "Last chance to save your cart! 🛒"
 msgstr ""
 
-#: includes/class-cartbounty-wordpress.php:947
+#: includes/class-cartbounty-wordpress.php:969
 msgid "Goodbyes are never easy, but this is our last reminder. Products in your shopping cart will expire unless you take them with you."
 msgstr ""
 
-#: templates/cartbounty-exit-intent.php:42
+#: templates/cartbounty-exit-intent.php:45
 msgid "Enter your email"
 msgstr ""
 
-#: templates/cartbounty-exit-intent.php:43
+#: templates/cartbounty-exit-intent.php:46
 msgid "Save"
 msgstr ""
 

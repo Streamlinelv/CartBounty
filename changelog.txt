@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 8.12.1 =
+* Added a filter to control IP address storage for improved compatibility with consent management plugins
+* Updated translation files
+
 = 8.12 =
 * Improved validation and sanitization of customer data
 * Hardened abandoned cart recovery and unsubscribe links using unique, installation-specific security keys

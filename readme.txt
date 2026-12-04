@@ -5,7 +5,7 @@ Tags: woocommerce, abandoned carts, cart abandonment, exit popup, activecampaign
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 8.12
+Stable tag: 8.12.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -168,6 +168,7 @@ Filters:
 * cartbounty_restore_block_checkout
 * cartbounty_cart_cooldown_period
 * cartbounty_cart_ip_cooldown_period
+* cartbounty_save_ip_address
 
 Here is an example how to change the From email that sends out notification emails using "cartbounty_from_email" filter. Please add it to your theme's functions.php file:
 
@@ -335,20 +336,8 @@ In addition, the Pro version allows you to select if guests from specific countr
 
 == Changelog ==
 
-= 8.12 =
-* Improved validation and sanitization of customer data
-* Hardened abandoned cart recovery and unsubscribe links using unique, installation-specific security keys
-* Added additional permission checks for administrative AJAX requests
-* Improved sanitization and validation of plugin settings
-* Improved SQL query preparation and database security
-* Improved escaping of HTML output throughout the plugin
-* Improved date and time handling
-* Improved compliance with WordPress coding standards and plugin directory requirements
-* Minor code improvements and cleanup
+= 8.12.1 =
+* Added a filter to control IP address storage for improved compatibility with consent management plugins
+* Updated translation files
 
 [See changelog for all versions](https://raw.githubusercontent.com/Streamlinelv/woo-save-abandoned-carts/master/changelog.txt).
-
-== Upgrade Notice ==
-
-= 8.12 =
-Important security update. Previously generated recovery and unsubscribe links will no longer be valid. All newly generated links will work as usual. Updating is strongly recommended.
