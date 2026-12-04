@@ -42,17 +42,12 @@ class CartBounty_System_Status{
 		$this->version = $version;
 	}
 
-	/**
-	 * Output system status information
-	 *
-	 * @since    6.1.2
-	 * @return   Array
-	 */
 	public function get_system_status(){
+		$admin = new CartBounty_Admin(CARTBOUNTY_PLUGIN_NAME_SLUG, CARTBOUNTY_VERSION_NUMBER);
 
-		if ( check_ajax_referer( 'get_system_status', 'nonce', false ) == false ) { //If the request does not include our nonce security check, stop executing the function
-	        wp_send_json_error(esc_html__( 'Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ));
-	    }
+		if( !$admin->user_is_shop_manager() || check_ajax_referer( 'get_system_status', 'nonce', false ) == false ){ //Check user permissions and nonce
+			wp_send_json_error(esc_html__( 'Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ));
+		}
 
 		global $wpdb;
 		$carts = array();
@@ -62,7 +57,6 @@ class CartBounty_System_Status{
 		$settings = array();
 		$missing_hooks = array();
 		$interval_output = 0;
-		$admin = new CartBounty_Admin(CARTBOUNTY_PLUGIN_NAME_SLUG, CARTBOUNTY_VERSION_NUMBER);
 		$wordpress = new CartBounty_WordPress();
 		$overrides = $admin->get_template_overrides();
 		$review_data = array();

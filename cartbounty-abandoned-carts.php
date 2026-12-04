@@ -4,11 +4,11 @@
  * Plugin Name: CartBounty - Save and recover abandoned carts for WooCommerce
  * Plugin URI: https://www.cartbounty.com
  * Description: Save abandoned carts by instantly capturing WooCommerce checkout form before submission.
- * Version: 8.11.1
+ * Version: 8.12
  * Text Domain: woo-save-abandoned-carts
  * Author: Streamline.lv
  * Author URI: http://www.majas-lapu-izstrade.lv/en
- * Requires at least: 4.6
+ * Requires at least: 5.3
  * Requires PHP: 7.0
  * Requires Plugins: woocommerce
  * License: GPLv3
@@ -19,7 +19,7 @@
 if ( ! defined( 'WPINC' ) ) die;
 
 //Defining constants
-if (!defined('CARTBOUNTY_VERSION_NUMBER')) define( 'CARTBOUNTY_VERSION_NUMBER', '8.11.1' );
+if (!defined('CARTBOUNTY_VERSION_NUMBER')) define( 'CARTBOUNTY_VERSION_NUMBER', '8.12' );
 if (!defined('CARTBOUNTY_PLUGIN_NAME')) define( 'CARTBOUNTY_PLUGIN_NAME', 'CartBounty - Save and recover abandoned carts for WooCommerce' );
 if (!defined('CARTBOUNTY')) define( 'CARTBOUNTY', 'cartbounty' );
 if (!defined('CARTBOUNTY_PLUGIN_NAME_SLUG')) define( 'CARTBOUNTY_PLUGIN_NAME_SLUG', 'cartbounty' );
@@ -33,7 +33,6 @@ if (!defined('CARTBOUNTY_ABBREVIATION')) define( 'CARTBOUNTY_ABBREVIATION', 'Car
 if (!defined('CARTBOUNTY_NEW_NOTICE')) define( 'CARTBOUNTY_NEW_NOTICE', 240 ); //Defining time in minutes how long New status is shown in the table
 if (!defined('CARTBOUNTY_MAX_SYNC_PERIOD')) define( 'CARTBOUNTY_MAX_SYNC_PERIOD', 100 ); //Defining maximum period in days that is up for recovery. We do not want to remind about very old abandoned carts
 if (!defined('CARTBOUNTY_MAX_STEPS')) define( 'CARTBOUNTY_MAX_STEPS', 3 ); //Temporary block since version 8.9. Will be removed in future versions
-if (!defined('CARTBOUNTY_ENCRYPTION_KEY')) define('CARTBOUNTY_ENCRYPTION_KEY', '6c7f0ff3c5b607b0762gbsEwuqSb5c0e5461611791f2ff8d4d45009853795c' ); //Defines encryption key used for creating checkout URL hash part of the link
 if (!defined('CARTBOUNTY_ACTIVECAMPAIGN_TRIAL_LINK')) define('CARTBOUNTY_ACTIVECAMPAIGN_TRIAL_LINK', 'https://try.activecampaign.com/start' ); //ActiveCampaign trial link
 if (!defined('CARTBOUNTY_GETRESPONSE_TRIAL_LINK')) define('CARTBOUNTY_GETRESPONSE_TRIAL_LINK', 'https://try.getresponsetoday.com/home-page' ); //GetResponse free trial link
 if (!defined('CARTBOUNTY_BREVO_SIGNUP_LINK')) define('CARTBOUNTY_BREVO_SIGNUP_LINK', 'https://get.brevo.com/home-page' ); //Brevo sign-up link
@@ -47,12 +46,6 @@ if (!defined('CARTBOUNTY_PUSH_NOTIFICATION_LINK')) define('CARTBOUNTY_PUSH_NOTIF
 if (!defined('CARTBOUNTY_WEBHOOK_LINK')) define('CARTBOUNTY_WEBHOOK_LINK', 'https://www.cartbounty.com/webhook-make-integromat-pabbly-abandoned-cart-recovery-automation/' );
 if (!defined('CARTBOUNTY_MAKE_LINK')) define('CARTBOUNTY_MAKE_LINK', 'https://www.make.com/en?pc=cartbounty' );
 if (!defined('CARTBOUNTY_PABBLY_LINK')) define('CARTBOUNTY_PABBLY_LINK', 'https://payments.pabbly.com/api/affurl/RVYZ07kQyUZ0Z1HUKZ1m/xciq3ahCAzNG3CSo?target=9Z2AHyhSldo6KI1Fn' );
-
-//Registering custom options
-register_setting( 'cartbounty-settings', 'cartbounty_main_settings' );
-register_setting( 'cartbounty-settings-exit-intent', 'cartbounty_exit_intent_settings' );
-register_setting( 'cartbounty-wordpress-settings', 'cartbounty_automation_settings' );
-register_setting( 'cartbounty-wordpress-settings', 'cartbounty_automation_steps' );
 
 /**
  * The code that runs during plugin activation.

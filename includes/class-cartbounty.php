@@ -123,6 +123,7 @@ class CartBounty{
 	private function define_admin_hooks(){
 		$admin = new CartBounty_Admin( $this->get_plugin_name(), $this->get_version() );
 		$status = new CartBounty_System_Status( $this->get_plugin_name(), $this->get_version() );
+		$this->loader->add_action( 'admin_init', $admin, 'register_settings' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $admin, 'enqueue_scripts' );
 		$this->loader->add_action( 'admin_menu', $admin, 'cartbounty_menu', 10 );
@@ -184,8 +185,6 @@ class CartBounty{
 	private function define_wordpress_hooks(){
 		$wordpress = new CartBounty_WordPress();
 		$this->loader->add_action( 'cartbounty_sync_hook', $wordpress, 'auto_send' );
-		$this->loader->add_action( 'update_option_cartbounty_automation_steps', $wordpress, 'validate_automation_steps', 50);
-		$this->loader->add_action( 'update_option_cartbounty_automation_settings', $wordpress, 'sanitize_from_field', 50);
 		$this->loader->add_action( 'wp_ajax_email_preview', $wordpress, 'email_preview' );
 		$this->loader->add_action( 'wp_ajax_send_test', $wordpress, 'send_test' );
 		$this->loader->add_filter( 'cartbounty_automation_unsubscribe_url', $wordpress, 'add_click_through_tracking', 10, 2 );

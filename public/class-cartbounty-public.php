@@ -200,7 +200,7 @@ class CartBounty_Public{
 					( location, cart_contents, cart_hash, cart_meta, cart_total, currency, time, session_id, ip_address )
 					VALUES ( %s, %s, %s, %s, %0.2f, %s, %s, %s, %s )",
 					array(
-						'location'		=> sanitize_text_field( maybe_serialize( $user_data['location'] ) ),
+						'location'		=> maybe_serialize( $user_data['location'] ),
 						'cart_contents'	=> maybe_serialize( $cart['cart_contents'] ),
 						'cart_hash'		=> sanitize_text_field( $cart['cart_hash'] ),
 						'cart_meta'		=> maybe_serialize( $cart['cart_meta'] ),
@@ -221,18 +221,18 @@ class CartBounty_Public{
 			$email_consent = false;
 
 			if( empty( $source ) ){ //If source not coming from Tools
-				$source = 'NULL';
+				$source = '';
 			}
 
 			if( !empty( $user_data['other_fields'] ) ){
-				$other_fields = sanitize_text_field( maybe_serialize( $user_data['other_fields'] ) );
+				$other_fields = maybe_serialize( $user_data['other_fields'] );
 			}
 			//Inserting row into Database
 			$wpdb->query(
 				$wpdb->prepare(
 					"INSERT INTO $cart_table
 					( name, surname, email, phone, email_consent, location, cart_contents, cart_hash, cart_meta, cart_total, currency, time, session_id, other_fields, ip_address, saved_via )
-					VALUES ( %s, %s, %s, %s, %d, %s, %s, %s, %s, %0.2f, %s, %s, %s, %s, %s, %s )",
+					VALUES ( %s, %s, %s, %s, %d, %s, %s, %s, %s, %0.2f, %s, %s, %s, %s, %s, NULLIF(%s, '') )",
 					array(
 						'name'			=> sanitize_text_field( $user_data['name'] ),
 						'surname'		=> sanitize_text_field( $user_data['surname'] ),
@@ -453,13 +453,14 @@ class CartBounty_Public{
 		$email_consent = $user_data['email_consent'];
 
 		if( empty( $source ) ){ //If source not coming from Tools
-			$source = 'NULL';
+			$source = '';
 		}
 
 		if( !empty( $user_data['other_fields'] ) ){
-			$other_fields = sanitize_text_field( maybe_serialize( $user_data['other_fields'] ) );
+			$other_fields = maybe_serialize( $user_data['other_fields'] );
 		}
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates cart and customer data in CartBounty's custom table.
 		$updated_rows = $wpdb->query(
 			$wpdb->prepare(
 				"UPDATE $cart_table
@@ -477,7 +478,7 @@ class CartBounty_Public{
 				time = %s,
 				other_fields = %s,
 				ip_address = %s,
-				saved_via = $source
+				saved_via = NULLIF(%s, '')
 				WHERE session_id = %s AND
 				type = %d",
 				sanitize_text_field( $user_data['name'] ),
@@ -485,7 +486,7 @@ class CartBounty_Public{
 				sanitize_email( $user_data['email'] ),
 				filter_var( $user_data['phone'], FILTER_SANITIZE_NUMBER_INT),
 				sanitize_text_field( $email_consent ),
-				sanitize_text_field( maybe_serialize( $user_data['location'] ) ),
+				maybe_serialize( $user_data['location'] ),
 				maybe_serialize( $cart['cart_contents'] ),
 				sanitize_text_field( $cart['cart_hash'] ),
 				maybe_serialize( $cart['cart_meta'] ),
@@ -494,6 +495,7 @@ class CartBounty_Public{
 				sanitize_text_field( $cart['current_time'] ),
 				$other_fields,
 				sanitize_text_field( $user_ip ),
+				$source,
 				$cart['session_id'],
 				$admin->get_cart_type( 'abandoned' )
 			)
@@ -545,6 +547,7 @@ class CartBounty_Public{
 		$cart = $this->read_cart();
 
 		//Checking if we have this abandoned cart in our database already
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL conditions are generated internally from predefined SQL fragments and hardcoded integer cart types.
 		$result = $wpdb->get_var($wpdb->prepare(
 			"SELECT id
 			FROM $cart_table
@@ -651,8 +654,16 @@ class CartBounty_Public{
 
 			if( check_ajax_referer( 'user_data', 'nonce', false ) ){ //If security check passed or user has logged in
 
-				if( isset( $_POST['customer'] ) ){
-					$customer = $_POST['customer'];
+				if( isset( $_POST['customer'] ) && is_array( $_POST['customer'] ) ){
+					$customer = wp_unslash( $_POST['customer'] );
+
+					//Validate checkout field names and values
+					foreach( $customer as $key => $value ){
+						
+						if( !is_string( $key ) || !preg_match( '/\A[a-zA-Z0-9_-]+\z/', $key ) || !is_string( $value ) ){ //Field names containing quotes, braces or percent-encoded characters
+							unset( $customer[$key] );
+						}
+					}
 
 					//In case of data coming from block checkout and user has only provided Shipping details - change shipping fields to billing fields
 					if( !preg_grep( '/^billing-/', array_keys( $customer ) ) && preg_grep( '/^shipping-/', array_keys( $customer ) ) ){
@@ -705,7 +716,7 @@ class CartBounty_Public{
 
 		if( empty( $location['country'] ) ){ //Try to locate country in case unknown
 			$country = WC_Geolocation::geolocate_ip();
-			$location['country'] = $country['country'];
+			$location['country'] = sanitize_text_field( $country['country'] );
 		}
 
 		$user_data['location'] = $location;
@@ -769,6 +780,7 @@ class CartBounty_Public{
 		$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
 
 		//Updating session ID to match the one of a logged in user
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates the saved cart session ID to match the logged in customer.
 		$result = $wpdb->update(
 			$cart_table,
 			array( 'session_id' => $customer_id ),
@@ -802,6 +814,7 @@ class CartBounty_Public{
 				$admin = $this->admin();
 				$where_sentence = $admin->get_where_sentence('anonymous');
 				//First delete all duplicate anonymous carts
+				//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL conditions are generated internally from predefined SQL fragments and hardcoded integer cart types.
 				$deleted_duplicate_anonymous_carts = $wpdb->query(
 					$wpdb->prepare(
 						"DELETE FROM $cart_table
@@ -816,6 +829,7 @@ class CartBounty_Public{
 					$limit = 0;
 				}
 
+				//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removes duplicate carts from CartBounty's custom table.
 				$wpdb->query( //Leaving one cart remaining that can be identified
 					$wpdb->prepare(
 						"DELETE FROM $cart_table
@@ -862,7 +876,7 @@ class CartBounty_Public{
 				
 		foreach( $products as $key => $product ){
 			$item = wc_get_product( $product['data']->get_id() );
-			$product_title = strip_tags( $item->get_title() );
+			$product_title = wp_strip_all_tags( $item->get_title() );
 			$product_quantity = $product['quantity'];
 			$product_variation_price = '';
 			$product_tax = '';
@@ -1021,7 +1035,19 @@ class CartBounty_Public{
 
 		$admin = $this->admin();
 		$get_consent_field_data = $admin->get_consent_field_data( 'field_name' );
-		$other_fields = maybe_unserialize( $saved_cart->other_fields );
+		$other_fields = array();
+
+		if( is_serialized( $saved_cart->other_fields ) ){
+			$other_fields = @unserialize( $saved_cart->other_fields, array( 'allowed_classes' => false ) );
+		}
+
+		if( is_array( $other_fields ) ){
+			$other_fields = array_filter( $other_fields, 'is_scalar' ); //Removing objects and nested arrays from the resulting checkout fields while preserving strings and boolean values
+
+		}else{
+			$other_fields = array();
+		}
+
 		$location_data = $admin->get_cart_location( $saved_cart->location );
 
 		if( empty( $_POST['billing_first_name'] ) ){
@@ -1198,9 +1224,16 @@ class CartBounty_Public{
 
 		//Restore additional checkout fields
 		if( !empty( $saved_cart->other_fields ) ){
-			$other_fields = maybe_unserialize( $saved_cart->other_fields );
+			$other_fields = $saved_cart->other_fields;
 
-			if( !is_array( $other_fields ) ){
+			if( is_serialized( $other_fields ) ){
+				$other_fields = @unserialize( $other_fields, array( 'allowed_classes' => false ) );
+			}
+
+			if( is_array( $other_fields ) ){
+				$other_fields = array_filter( $other_fields, 'is_scalar' ); //Removing objects and nested arrays from the resulting checkout fields while preserving strings and boolean values
+			
+			}else{
 				$other_fields = array();
 			}
 		}
@@ -1347,6 +1380,7 @@ class CartBounty_Public{
 			$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
 
 			//Update abandoned cart session ID to match the logged in customer
+			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates abandoned cart session ID after customer login.
 			$wpdb->update(
 				$cart_table,
 				array( 'session_id' => $user_session_id ),
@@ -1377,6 +1411,7 @@ class CartBounty_Public{
 		if( !isset( $cart['session_id'] ) ) return;
 
 		//Retrieve a single, latest edited abandoned cart with current customer ID
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves the latest saved cart from CartBounty's custom table.
 		$saved_cart = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT *
@@ -1501,14 +1536,13 @@ class CartBounty_Public{
 	 */
 	function display_exit_intent_form(){
 		if( !class_exists( 'WooCommerce' ) ) return; //If WooCommerce does not exist
-		
+
 		if( !$this->tool_enabled( 'exit_intent' ) || !WC()->cart ) return; //If Exit Intent disabled or WooCommerce cart does not exist
 
 		$admin = $this->admin();
 		$user_is_admin = $admin->user_is_admin();
-		$output = $this->build_exit_intent_output( $user_is_admin ); //Creating the Exit Intent output
-		echo $output;
-		echo "<script>localStorage.setItem( 'cartbounty_product_count', " . $this->get_cart_product_count() . " )</script>";
+		$this->build_exit_intent_output( $user_is_admin ); //Creating the Exit Intent output
+		echo "<script>localStorage.setItem( 'cartbounty_product_count', " . (int) $this->get_cart_product_count() . " )</script>";
 	}
 
 	/**
@@ -1551,6 +1585,7 @@ class CartBounty_Public{
 		}
 
 		//Retrieve a single row with current customer ID
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL conditions are generated internally from predefined SQL fragments and hardcoded integer cart types.
 		$row = $wpdb->get_row($wpdb->prepare(
 			"SELECT *
 			FROM $cart_table
@@ -1761,34 +1796,6 @@ class CartBounty_Public{
 		return array(
 			'source' 	=> $source
 		);
-	}
-
-	/**
-	 * Retrieve abandoned cart data value from database of a given key (e.g. name, surname, phone, email..)
-	 *
-	 * @since    8.4
-	 * @return   string
-	 * @param    string 	$value    		Key value that must be returned 
-	 */
-	function get_saved_cart_data( $value ){
-		global $wpdb;
-		$cart = $this->read_cart();
-		$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
-
-		$result = $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT $value
-				FROM $cart_table
-				WHERE session_id = %s",
-				$cart['session_id']
-			)
-		);
-
-		if( !$result ){
-			$result = false;
-		}
-
-		return $result;
 	}
 
 	/**

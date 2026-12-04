@@ -14,17 +14,20 @@
  * 
  * @package    CartBounty - Save and recover abandoned carts for WooCommerce/Templates
  * @author     Streamline.lv
- * @version    8.10.2
+ * @version    8.12
  */
 
 if (!defined( 'ABSPATH' )){ //Don't allow direct access
 	exit;
-}?>
+}
+
+$admin = $this->admin();
+?>
 
 <div id="cartbounty-exit-intent-form" class="cartbounty-ei-center">
 	<div id="cartbounty-exit-intent-form-container" style="background-color:<?php echo esc_attr( $args['main_color'] ); ?>">
 		<div id="cartbounty-exit-intent-close">
-			<?php echo apply_filters( 'cartbounty_exit_intent_close_html', sprintf('<svg><line x1="1" y1="11" x2="11" y2="1" stroke="%s" stroke-width="2"/><line x1="1" y1="1" x2="11" y2="11" stroke="%s" stroke-width="2"/></svg>', esc_attr( $args['inverse_color'] ), esc_attr( $args['inverse_color'] ) ) ); ?>
+			<?php echo wp_kses( apply_filters( 'cartbounty_exit_intent_close_html', sprintf('<svg><line x1="1" y1="11" x2="11" y2="1" stroke="%s" stroke-width="2"/><line x1="1" y1="1" x2="11" y2="11" stroke="%s" stroke-width="2"/></svg>', esc_attr( $args['inverse_color'] ), esc_attr( $args['inverse_color'] ) ) ), $admin->get_allowed_html( 'exit_intent' ) ); ?>
 		</div>
 		<div id="cartbounty-exit-intent-form-content">
 			<?php do_action('cartbounty_exit_intent_start'); ?>
@@ -39,7 +42,7 @@ if (!defined( 'ABSPATH' )){ //Don't allow direct access
 					'<p style="color: %s">%s</p>', esc_attr( $args['inverse_color'] ), $args['content'] ) ) );?>
 				<form>
 					<?php do_action('cartbounty_exit_intent_before_form_fields');
-					echo apply_filters( 'cartbounty_exit_intent_field_html', '<input type="email" id="cartbounty-exit-intent-email" required placeholder="'. esc_attr__('Enter your email', 'woo-save-abandoned-carts') .'">' );
+					echo wp_kses( apply_filters( 'cartbounty_exit_intent_field_html', '<input type="email" id="cartbounty-exit-intent-email" required placeholder="'. esc_attr__('Enter your email', 'woo-save-abandoned-carts') .'">' ), $admin->get_allowed_html( 'exit_intent' ) );
 					echo wp_kses_post( apply_filters( 'cartbounty_exit_intent_button_html', sprintf('<button type="submit" name="cartbounty-exit-intent-submit" id="cartbounty-exit-intent-submit" class="button" value="submit" style="background-color: %s; color: %s">%s</button>', esc_attr( $args['inverse_color'] ), esc_attr( $args['main_color'] ), esc_html__('Save', 'woo-save-abandoned-carts') ) ) ); ?>
 					<?php if( $args['consent_enabled'] ){
 						echo wp_kses_post( apply_filters( 'cartbounty_exit_intent_consent', sprintf(

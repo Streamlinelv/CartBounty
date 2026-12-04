@@ -53,7 +53,7 @@ class CartBounty_Reports{
 			'default_period'			=> 'month-to-date',
 			'default_comparison'		=> 'previous-period',
 			'min_start_date'			=> '2018-01-01',
-			'max_end_date'				=> date( 'Y-m-d', strtotime( 'Last day of December' ) ),
+			'max_end_date'				=> gmdate( 'Y-m-d', strtotime( 'Last day of December' ) ),
 			'currency'					=> $currency,
 			'reverse_delta_state'		=> array(
 				'abandonment-rate'
@@ -417,29 +417,29 @@ class CartBounty_Reports{
 		}
 
 		ob_start(); ?>
-		<ul id="cartbounty-available-reports-<?php echo $type; ?>">
+		<ul id="cartbounty-available-reports-<?php echo esc_attr( $type ); ?>">
 			<?php foreach( $available_reports as $key => $report ): ?>
 				<?php ( in_array( $key, $active_reports ) ) ? $item_enabled = true : $item_enabled = false; //Check which items are active?>
-				<li class="cartbounty-available-report-<?php echo $type; ?>">
-					<label for="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" class="cartbounty-switch">
-						<input id="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" value="1" <?php echo $admin->disable_field(); ?> <?php echo checked( 1, $item_enabled, false ); ?> autocomplete="off" data-action="update_<?php echo $type; ?>" data-nonce="<?php echo wp_create_nonce( 'update_' . $type ); ?>" data-name="<?php echo esc_attr( $key ); ?>" />
+				<li class="cartbounty-available-report-<?php echo esc_attr( $type ); ?>">
+					<label for="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" class="cartbounty-switch">
+						<input id="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" value="1" <?php disabled( !empty( $admin->disable_field() ) ); ?> <?php echo checked( 1, $item_enabled, false ); ?> autocomplete="off" data-action="update_<?php echo esc_attr( $type ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( 'update_' . $type ) ); ?>" data-name="<?php echo esc_attr( $key ); ?>" />
 						<span class="cartbounty-slider round"></span>
 					</label>
-					<label for="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>"><?php echo $report; ?></label>
+					<label for="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $report ); ?></label>
 				</li>
 			<?php endforeach; ?>
 			<?php foreach( $unavailable_reports as $key => $report ): ?>
-				<li class="cartbounty-unavailable-report-<?php echo $type; ?>">
-					<label for="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" class="cartbounty-switch cartbounty-unavailable">
-						<input id="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" class="cartbounty-checkbox" type="checkbox" disabled />
+				<li class="cartbounty-unavailable-report-<?php echo esc_attr( $type ); ?>">
+					<label for="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" class="cartbounty-switch cartbounty-unavailable">
+						<input id="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" disabled />
 						<span class="cartbounty-slider round"></span>
 					</label>
-					<label for="cartbounty-report-settings-<?php echo $type; ?>-<?php echo $key; ?>" class="cartbounty-unavailable"><?php echo $report; ?></label>
+					<label for="cartbounty-report-settings-<?php echo esc_attr( $type ); ?>-<?php echo esc_attr( $key ); ?>" class="cartbounty-unavailable"><?php echo esc_html( $report ); ?></label>
 				</li>
 			<?php endforeach;?>
 		</ul>
 		<p class='cartbounty-additional-information'>
-			<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $admin->display_unavailable_notice( 'reports_' . $type ); ?></i>
+			<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $admin->display_unavailable_notice( 'reports_' . $type ) ); ?></i>
 		</p>
 		<?php $content = ob_get_contents();
 		ob_end_clean();
@@ -474,6 +474,9 @@ class CartBounty_Reports{
 	 */
 	private function is_valid_ajax_request( $request_type ){
 		$valid = false;
+		$admin = $this->admin();
+
+		if( !$admin->user_is_shop_manager() ) return $valid;
 
 		switch( $request_type ){
 			case 'period_submit':
@@ -495,7 +498,7 @@ class CartBounty_Reports{
 		}
 
 		if( isset( $_POST['action'] ) && $_POST['action'] == $action ){
-			if( check_ajax_referer( $_POST['action'], 'nonce', false ) ){ //If ajax request is valid and passes nonce check
+			if( check_ajax_referer( $action, 'nonce', false ) ){ //If ajax request is valid and passes nonce check
 				$valid = true;
 			}
 		}
@@ -621,10 +624,10 @@ class CartBounty_Reports{
 
 		ob_start(); ?>
 		<div id="cartbounty-abandoned-cart-quick-stats-container" class="cartbounty-loading-skeleton-screen">
-			<?php echo $this->display_report_skeleton( 'quick_stats' ); ?>
+			<?php $this->display_report_skeleton( 'quick_stats' ); ?>
 		</div>
 		<div id="cartbounty-charts-container" class="cartbounty-loading-skeleton-screen">
-			<?php echo $this->display_report_skeleton( 'charts' ); ?>
+			<?php $this->display_report_skeleton( 'charts' ); ?>
 		</div>
 		<?php $content = ob_get_contents();
 		ob_end_clean();
@@ -797,10 +800,10 @@ class CartBounty_Reports{
 		ob_start(); ?>
 		<div id="cartbounty-period-dropdown">
 			<div id="cartbounty-period-dropdown-main-row">
-				<div id="cartbounty-period-dropdown-selected-period-label"><?php echo $this->get_date_periods( $date_information['period'] ); ?></div>
-				<div id="cartbounty-period-dropdown-selected-period-date"><?php echo $this->get_user_friendly_date( $date_information['start_date'], $date_information['end_date'] );?></div>
+				<div id="cartbounty-period-dropdown-selected-period-label"><?php echo esc_html( $this->get_date_periods( $date_information['period'] ) ); ?></div>
+				<div id="cartbounty-period-dropdown-selected-period-date"><?php echo esc_html( $this->get_user_friendly_date( $date_information['start_date'], $date_information['end_date'] ) ); ?></div>
 			</div>
-			<div id="cartbounty-period-dropdown-secondary-row"><?php echo $this->get_comparison_periods( $date_information['compare'] ); ?>: <?php echo $this->get_user_friendly_date( $compare_start_date, $compare_end_date );?></div>
+			<div id="cartbounty-period-dropdown-secondary-row"><?php echo esc_html( $this->get_comparison_periods( $date_information['compare'] ) ); ?>: <?php echo esc_html( $this->get_user_friendly_date( $compare_start_date, $compare_end_date ) ); ?></div>
 		</div>
 		<?php $content = ob_get_contents();
 		ob_end_clean();
@@ -816,15 +819,16 @@ class CartBounty_Reports{
 	 * @param    string     $type    		  	  Type of data to return
 	 */
 	public function display_available_reports(){
+		$admin = $this->admin();
 		ob_start(); ?>
 		<div id="cartbounty-abandoned-cart-stats-options">
 			<div class="cartbounty-quick-stats-options">
 				<h3><?php esc_html_e( 'Quick stats', 'woo-save-abandoned-carts' ); ?></h3>
-				<?php echo $this->get_available_report_list_items( 'quick_stats' ); ?>
+				<?php echo wp_kses( $this->get_available_report_list_items( 'quick_stats' ), $admin->get_allowed_html( 'report' ) ); ?>
 			</div>
 			<div class="cartbounty-charts-options">
 				<h3><?php esc_html_e( 'Charts', 'woo-save-abandoned-carts' ); ?></h3>
-				<?php echo $this->get_available_report_list_items( 'charts' ); ?>
+				<?php echo wp_kses( $this->get_available_report_list_items( 'charts' ), $admin->get_allowed_html( 'report' ) ); ?>
 			</div>
 		</div>
 		<?php $content = ob_get_contents();
@@ -851,10 +855,10 @@ class CartBounty_Reports{
 				<label for="cartbounty_selected_report_currency"><?php esc_html_e( 'Currency', 'woo-save-abandoned-carts' ); ?></label>
 			</h3>
 			<select id="cartbounty_selected_report_currency" class="cartbounty-select cartbounty-unavailable" disabled>
-				<option><?php esc_html_e( $selected_currency );?></option>
+				<option><?php echo esc_html( $selected_currency ); ?></option>
 			</select>
 			<p class='cartbounty-additional-information'>
-				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $admin->display_unavailable_notice( 'report_multiple_currencies' ); ?></i>
+				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $admin->display_unavailable_notice( 'report_multiple_currencies' ) ); ?></i>
 			</p>
 		</div>
 		<?php $content = ob_get_contents();
@@ -879,7 +883,7 @@ class CartBounty_Reports{
 				<option>5</option>
 			</select>
 			<p class='cartbounty-additional-information'>
-				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $admin->display_unavailable_notice( 'report_product_count' ); ?></i>
+				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $admin->display_unavailable_notice( 'report_product_count' ) ); ?></i>
 			</p>
 		</div>
 		<?php $content = ob_get_contents();
@@ -905,7 +909,7 @@ class CartBounty_Reports{
 				<option>5</option>
 			</select>
 			<p class='cartbounty-additional-information'>
-				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $admin->display_unavailable_notice( 'report_country_count' ); ?></i>
+				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $admin->display_unavailable_notice( 'report_country_count' ) ); ?></i>
 			</p>
 		</div>
 		<?php $content = ob_get_contents();
@@ -931,11 +935,11 @@ class CartBounty_Reports{
 			</h3>
 			<select id="cartbounty_available_map_reports" class="cartbounty-select cartbounty-unavailable" autocomplete="off">
 				<?php foreach( $available_reports as $key => $option ): ?>
-				<option value="<?php esc_attr_e( $key ); ?>" <?php echo selected( $selected_map, $key, false ); ?>><?php esc_html_e( $option );?></option>
+				<option value="<?php echo esc_attr( $key ); ?>" <?php echo selected( $selected_map, $key, false ); ?>><?php echo esc_html( $option ); ?></option>
 				<?php endforeach; ?>
 			</select>
 			<p class='cartbounty-additional-information'>
-				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $admin->display_unavailable_notice( 'report_change_map_report_type' ); ?></i>
+				<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $admin->display_unavailable_notice( 'report_change_map_report_type' ) ); ?></i>
 			</p>
 		</div>
 		<?php $content = ob_get_contents();
@@ -951,6 +955,7 @@ class CartBounty_Reports{
 	 * @return   HTML
 	 */
 	private function display_available_chart_types(){
+		$admin = $this->admin();
 		$available_chart_types = $this->get_available_chart_types();
 
 		if( !is_array( $available_chart_types ) ) return;
@@ -959,7 +964,7 @@ class CartBounty_Reports{
 
 		ob_start(); ?>
 			<?php foreach( $available_chart_types as $key => $type ): ?>
-				<div class='cartbounty-button button-secondary cartbounty-chart-type-trigger cartbounty-icon-button button<?php if( $selected_chart_type == $key) echo ' cartbounty-chart-type-active'; ?>' data-action="update_chart_type" data-nonce="<?php echo wp_create_nonce( 'update_chart_type' ); ?>" data-name="<?php echo esc_attr( $key ); ?>"><?php echo $type['icon']; ?></div>
+				<div class='cartbounty-button button-secondary cartbounty-chart-type-trigger cartbounty-icon-button button<?php if( $selected_chart_type == $key) echo ' cartbounty-chart-type-active'; ?>' data-action="update_chart_type" data-nonce="<?php echo esc_attr( wp_create_nonce( 'update_chart_type' ) ); ?>" data-name="<?php echo esc_attr( $key ); ?>"><?php echo wp_kses( $type['icon'], $admin->get_allowed_html( 'report' ) ); ?></div>
 			<?php endforeach; ?>
 		<?php $content = ob_get_contents();
 		ob_end_clean();
@@ -974,6 +979,8 @@ class CartBounty_Reports{
 	 * @return   HTML
 	 */
 	public function edit_options( $block_type ){
+		$admin = $this->admin();
+		$data = '';
 
 		if( $block_type == 'top-products' ){
 			$data = $this->display_top_product_count();
@@ -992,10 +999,10 @@ class CartBounty_Reports{
 		ob_start(); ?>
 		<div class='cartbounty-icon-button-container cartbounty-flex'>
 			<?php if( $block_type == 'reports' ){
-				echo $this->display_available_chart_types();
+				echo wp_kses( $this->display_available_chart_types(), $admin->get_allowed_html( 'report' ) );
 			}?>
-			<div class='cartbounty-button button-secondary cartbounty-report-options-trigger cartbounty-icon-button button'><?php echo $more_icon; ?></div>
-			<div class='cartbounty-report-options-container cartbounty-options-tooltip'><?php echo $data; ?></div>
+			<div class='cartbounty-button button-secondary cartbounty-report-options-trigger cartbounty-icon-button button'><?php echo wp_kses( $more_icon, $admin->get_allowed_html( 'report' ) ); ?></div>
+			<div class='cartbounty-report-options-container cartbounty-options-tooltip'><?php echo wp_kses( $data, $admin->get_allowed_html( 'report' ) ); ?></div>
 		</div>
 		<?php $content = ob_get_contents();
 		ob_end_clean();
@@ -1169,31 +1176,31 @@ class CartBounty_Reports{
 	private function get_time_periods( $start_format, $end_format, $time_period, $time_interval, $start_time_string, $end_time_string, $get_time_to_date, $days_passed ){
 
 		//Calculate the date range for the current period
-		$start_date 	= date( $start_format, strtotime( $start_time_string ) );
-		$end_date 		= date( $end_format, strtotime( $end_time_string ) );
+		$start_date 	= gmdate( $start_format, strtotime( $start_time_string ) );
+		$end_date 		= gmdate( $end_format, strtotime( $end_time_string ) );
 		
 		if( $get_time_to_date ){ //In case we must return time that has passed until today e.g. "Week to date", "Month to date"
 			$end_time_string = $start_time_string;
 		}
 
 		//Calculate the date range for the previous period
-		$previous_period_start 	= date( $start_format, strtotime( "$start_time_string -1 $time_interval" ) );
-		$previous_period_end 	= date( $end_format, strtotime( "$end_time_string -1 $time_interval" ) );
+		$previous_period_start 	= gmdate( $start_format, strtotime( "$start_time_string -1 $time_interval" ) );
+		$previous_period_end 	= gmdate( $end_format, strtotime( "$end_time_string -1 $time_interval" ) );
 
 		//Calculate the date range for the same period during previous year
-		$previous_year_start 	= date( $start_format, strtotime( "$start_time_string -1 year" ) );
-		$previous_year_end 		= date( $end_format, strtotime( "$end_time_string -1 year" ) );
+		$previous_year_start 	= gmdate( $start_format, strtotime( "$start_time_string -1 year" ) );
+		$previous_year_end 		= gmdate( $end_format, strtotime( "$end_time_string -1 year" ) );
 
 		//In case we must add or subtract days that have passed
 		if( $days_passed ){
 
 			if( $time_period == 'custom' ){ //In case if dealing with a custom start and end periods
-				$previous_period_start 	= date( $start_format, strtotime( "$previous_period_start -$days_passed day" ) );
-				$previous_period_end 	= date( $end_format, strtotime( "$previous_period_end -$days_passed day" ) );
+				$previous_period_start 	= gmdate( $start_format, strtotime( "$previous_period_start -$days_passed day" ) );
+				$previous_period_end 	= gmdate( $end_format, strtotime( "$previous_period_end -$days_passed day" ) );
 				
 			}else{
-				$previous_period_end 	= date( $end_format, strtotime( "$previous_period_end +$days_passed day" ) );
-				$previous_year_end 		= date( $end_format, strtotime( "$previous_year_end +$days_passed day" ) );
+				$previous_period_end 	= gmdate( $end_format, strtotime( "$previous_period_end +$days_passed day" ) );
+				$previous_year_end 		= gmdate( $end_format, strtotime( "$previous_year_end +$days_passed day" ) );
 			}
 		}
 
@@ -1219,11 +1226,11 @@ class CartBounty_Reports{
 	 * @param    string            $end_time_string        	 End time string (used to calculate days passed for a custom period)
 	 */
 	private function get_current_period_days_passed( $start_format, $start_time_string, $end_format = '', $end_time_string = false ){
-		$start_date_period = new DateTime( date( $start_format, strtotime( $start_time_string ) ) );
+		$start_date_period = new DateTime( gmdate( $start_format, strtotime( $start_time_string ) ) );
 		$end_date_period = new DateTime();
 
 		if( $end_time_string ){ //If we are dealing with a custom period, must add extra 1 day
-			$end_date_period = new DateTime( date( $end_format, strtotime( $end_time_string . " +1 day") ) );
+			$end_date_period = new DateTime( gmdate( $end_format, strtotime( $end_time_string . " +1 day") ) );
 		}
 
 		$interval = date_diff( $start_date_period, $end_date_period ); //Calculate how many days have passed since start of the period until today
@@ -1484,9 +1491,10 @@ class CartBounty_Reports{
 	function handle_calendar_period_submit(){
 		if( !$this->is_php_period_submit() ) return;
 
-		$url = $this->get_period_url( $form_submission = true );
+		$url = $this->get_period_url( true );
 
-   		wp_redirect( $url );
+		wp_safe_redirect( $url );
+		exit;
 	}
 
 	/**
@@ -1552,7 +1560,7 @@ class CartBounty_Reports{
 	 */
 	private function format_date( $date ){
 		$timestamp = strtotime( $date );
-		$formatted_date = date( 'Y-m-d', $timestamp );
+		$formatted_date = gmdate( 'Y-m-d', $timestamp );
 		return $formatted_date;
 	}
 
@@ -1811,6 +1819,7 @@ class CartBounty_Reports{
     		$currency = !empty( $selected_currency ) ? array( $selected_currency ) : array();
 		}
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries CartBounty's custom table and requires up-to-date cart data.
 		$results = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT
@@ -1856,6 +1865,7 @@ class CartBounty_Reports{
 		global $wpdb;
 		$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries currencies directly from CartBounty's custom table.
 		$currencies = $wpdb->get_results(
 			"SELECT DISTINCT currency
 			FROM $cart_table
@@ -2223,8 +2233,7 @@ class CartBounty_Reports{
 		}
 
 		$currency_symbol = $this->get_selected_currency_symbol( $currency );
-
-		$result = '<span class="cartbounty-report-currency-code"> ' . $currency_symbol . '</span>' . $value;
+		$result = '<span class="cartbounty-report-currency-code"> ' . esc_html( $currency_symbol ) . '</span>' . esc_html( $value );
 		return $result;
 	}
 
@@ -2315,7 +2324,7 @@ class CartBounty_Reports{
 
 		// Loop over each date between start date and end date
 		while( $start_date <= $end_date ){
-			$formatted_start_date = date( 'Y-m-d', $start_date ); //Converting current timestamp to Y-m-d format
+			$formatted_start_date = gmdate( 'Y-m-d', $start_date ); //Converting current timestamp to Y-m-d format
 
 			//If the date is in the original array, use the existing value, otherwise, set value to 0
 			if( isset( $data[$formatted_start_date] ) ){
@@ -2334,7 +2343,6 @@ class CartBounty_Reports{
 	 * Output report skeleton during initial page load
 	 *
 	 * @since    8.8
-	 * @return   array
 	 * @param    string           $report_type          Type of the report block
 	 */
 	public function display_report_skeleton( $report_type ){
@@ -2361,7 +2369,7 @@ class CartBounty_Reports{
 			$skeleton = $this->get_map_skeleton();
 		}
 
-		echo $skeleton;
+		echo wp_kses_post( $skeleton );
 	}
 
 	/**
@@ -2375,13 +2383,13 @@ class CartBounty_Reports{
 	public function get_quick_stats_skeleton( $active_reports = array(), $active_item_count = 0 ){
 		ob_start(); ?>
 		<div id="cartbounty-abandoned-cart-quick-stats">
-			<ul class="cartbounty-quick-stat cartbounty-active-items-<?php echo $active_item_count; ?>">
+			<ul class="cartbounty-quick-stat cartbounty-active-items-<?php echo esc_attr( $active_item_count ); ?>">
 				<?php foreach( $active_reports as $key => $item ): ?>
-				<li class="cartbounty-quick-stat-item cartbounty-report-content<?php echo ( !empty( $item['state'] ) ) ? ' ' . $item['state'] : ''; ?>">
-					<div class="cartbounty-quick-stat-label"><?php echo $item['label'] ?? esc_html__( 'n/a', 'woo-save-abandoned-carts' ); ?></div>
+				<li class="cartbounty-quick-stat-item cartbounty-report-content<?php echo ( !empty( $item['state'] ) ) ? ' ' . esc_attr( $item['state'] ) : ''; ?>">
+					<div class="cartbounty-quick-stat-label"><?php echo esc_html( $item['label'] ?? __( 'n/a', 'woo-save-abandoned-carts' ) ); ?></div>
 					<div class="cartbounty-quick-stat-data">
-						<div class="cartbounty-quick-stat-value"><?php echo $item['value'] ?? esc_html__( 'n/a', 'woo-save-abandoned-carts' ); ?></div>
-						<div class="cartbounty-quick-stat-delta"><?php echo $item['delta'] ?? esc_html__( 'n/a', 'woo-save-abandoned-carts' ); ?></div>
+						<div class="cartbounty-quick-stat-value"><?php echo wp_kses_post( $item['value'] ?? __( 'n/a', 'woo-save-abandoned-carts' ) ); ?></div>
+						<div class="cartbounty-quick-stat-delta"><?php echo esc_html( $item['delta'] ?? __( 'n/a', 'woo-save-abandoned-carts' ) ); ?></div>
 					</div>
 				</li>
 				<?php endforeach; ?>
@@ -2403,21 +2411,24 @@ class CartBounty_Reports{
 	public function get_charts_skeleton( $active_reports = array(), $date_information = array() ){
 		ob_start(); ?>
 		<?php foreach( $active_reports as $key => $item ): ?>
-			<?php $chart_id = 'chart-' . $key; ?>
+			<?php
+				$chart_id = 'chart-' . $key;
+				$chart_variable = preg_replace( '/[^a-zA-Z0-9_]/', '_', $chart_id );
+			?>
 			<div class="cartbounty-abandoned-cart-chart">
 				<div class="cartbounty-stats-header cartbounty-report-content">
-					<h3><?php echo $item['label'] ?? esc_html__( 'n/a', 'woo-save-abandoned-carts' ); ?></h3>
+					<h3><?php echo esc_html( $item['label'] ?? __( 'n/a', 'woo-save-abandoned-carts' ) ); ?></h3>
 				</div>
 				<div class="cartbounty-report-content-chart">
 					<div class="cartbounty-report-chart-container">
-						<div id="<?php echo $chart_id; ?>" class="cartbounty-report-chart"></div>
+						<div id="<?php echo esc_attr( $chart_id ); ?>" class="cartbounty-report-chart"></div>
 					</div>
 					<?php if( !empty( $date_information ) ): ?>
 					<script>
-						var <?php echo str_replace( '-', '_', $chart_id ); ?>_start_date = <?php echo json_encode( $date_information['start_date'] ); ?>;
-						var <?php echo str_replace( '-', '_', $chart_id ); ?>_end_date = <?php echo json_encode( $date_information['end_date'] ); ?>;
-						var <?php echo str_replace( '-', '_', $chart_id ); ?>_current_period_data = <?php echo json_encode( $item['current_period_data'] ); ?>;
-						var <?php echo str_replace( '-', '_', $chart_id ); ?>_previous_period_data = <?php echo json_encode( $item['previous_period_data'] ); ?>;
+						var <?php echo esc_js( $chart_variable ); ?>_start_date = <?php echo wp_json_encode( $date_information['start_date'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
+						var <?php echo esc_js( $chart_variable ); ?>_end_date = <?php echo wp_json_encode( $date_information['end_date'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
+						var <?php echo esc_js( $chart_variable ); ?>_current_period_data = <?php echo wp_json_encode( $item['current_period_data'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
+						var <?php echo esc_js( $chart_variable ); ?>_previous_period_data = <?php echo wp_json_encode( $item['previous_period_data'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
 					</script>
 					<?php endif; ?>
 				</div>
@@ -2468,30 +2479,30 @@ class CartBounty_Reports{
 			?>
 			<tr>
 				<td class="position">
-					<div><?php echo $position; ?>.</div>
+					<div><?php echo esc_html( $position ); ?>.</div>
 				</td>
 				<td class="product">
 					<div class="product-image-container">
 						<?php if( $edit_product_link ): //If link exists (meaning the product hasn't been deleted) ?>
 							<a href="<?php echo esc_url( $edit_product_link ); ?>" title="<?php echo esc_attr( $product_title ); ?>">
-								<?php echo $image_html; ?>
+								<?php echo wp_kses_post( $image_html ); ?>
 							</a>
 						<?php else: ?>
-							<?php echo $image_html; ?>
+							<?php echo wp_kses_post( $image_html ); ?>
 						<?php endif;?>
 					</div>
 					<div>
 						<?php if( $edit_product_link ): //If link exists (meaning the product hasn't been deleted) ?>
 							<a href="<?php echo esc_url( $edit_product_link ); ?>" title="<?php echo esc_attr( $product_title ); ?>">
-								<?php echo $product_title; ?>
+								<?php echo esc_html( $product_title ); ?>
 							</a>
 						<?php else: ?>
-							<?php echo $product_title; ?>
+							<?php echo esc_html( $product_title ); ?>
 						<?php endif;?>
 					</div>
 				</td>
 				<td class="count">
-					<div><?php echo $product['quantity'] ?? esc_html__( 'n/a', 'woo-save-abandoned-carts' ); ?></div>
+					<div><?php echo esc_html( $product['quantity'] ?? __( 'n/a', 'woo-save-abandoned-carts' ) ); ?></div>
 				</td>
 			</tr>
 			<?php endforeach; ?>
@@ -2528,16 +2539,16 @@ class CartBounty_Reports{
 				?>
 				<tr>
 					<td class="position">
-						<div><?php echo $position; ?>.</div>
+						<div><?php echo esc_html( $position ); ?>.</div>
 					</td>
 					<td class="country">
 						<div>
-							<?php echo $country_name; ?>
+							<?php echo esc_html( $country_name ); ?>
 						</div>
 					</td>
 					<td class="count">
 						<div>
-							<?php echo $country['value']; ?>
+							<?php echo esc_html( $country['value'] ); ?>
 						</div>
 					</td>
 				</tr>
@@ -2547,7 +2558,7 @@ class CartBounty_Reports{
 		<?php endif; ?>
 		<?php if( isset( $carts_by_country['data'] ) ): ?>
 		<script>
-			var abandoned_cart_country_data = <?php echo json_encode( $carts_by_country['data'] ); ?>;
+			var abandoned_cart_country_data = <?php echo wp_json_encode( $carts_by_country['data'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
 		</script>
 		<?php endif; ?>
 		<?php $content = ob_get_contents();

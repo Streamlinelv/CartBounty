@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * The Light email template for sending CartBounty abandoned cart reminder
  *
@@ -82,9 +82,9 @@ if (!defined( 'ABSPATH' )){ //Don't allow direct access
 											<tr>
 												<td class="cartbounty-email-contents" width="650" valign="top" style="text-align: center; padding: 0 50px;">
 													<?php do_action('cartbounty_automation_before_title'); ?>
-													<?php echo apply_filters( 'cartbounty_automation_title_html', sprintf('<h1 style="color: %s; font-size: 28px; line-height: 1.3; letter-spacing: normal; font-weight: 600; margin: 0; padding: 0; display: block; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%s</h1>', esc_attr( $args['text_color'] ), esc_html( $args['heading'] ) ) );?>
+													<?php echo wp_kses_post( apply_filters( 'cartbounty_automation_title_html', sprintf('<h1 style="color: %s; font-size: 28px; line-height: 1.3; letter-spacing: normal; font-weight: 600; margin: 0; padding: 0; display: block; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%s</h1>', esc_attr( $args['text_color'] ), esc_html( $args['heading'] ) ) ) ); ?>
 													<?php do_action('cartbounty_automation_after_title'); ?>
-													<?php echo apply_filters( 'cartbounty_automation_intro_html', sprintf('<p style="color: %s; font-size: 16px; line-height: 1.3; margin: 10px 0; padding: 0; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%s</p>', esc_attr( $args['text_color'] ), esc_html( $args['content'] ) ) );?>
+													<?php echo wp_kses_post( apply_filters( 'cartbounty_automation_intro_html', sprintf('<p style="color: %s; font-size: 16px; line-height: 1.3; margin: 10px 0; padding: 0; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%s</p>', esc_attr( $args['text_color'] ), esc_html( $args['content'] ) ) ) ); ?>
 													<?php do_action('cartbounty_automation_after_intro'); ?>
 												</td>
 											</tr>
@@ -103,7 +103,7 @@ if (!defined( 'ABSPATH' )){ //Don't allow direct access
 																	esc_html__( 'Complete checkout', 'woo-save-abandoned-carts' ) );
 
 																	$button_html = apply_filters( 'cartbounty_automation_button_html', $button_html, $args );
-																	echo $button_html;
+																	echo wp_kses_post( $button_html );
 																?>
 																<?php do_action('cartbounty_automation_after_button'); ?>
 															</td>
@@ -123,13 +123,13 @@ if (!defined( 'ABSPATH' )){ //Don't allow direct access
 								<tr>
 									<td class="cartbounty-email-footer" width="650" valign="top" style="text-align: center; font-size: 12px; line-height: 1.3; color: <?php echo esc_attr( $args['footer_color'] ); ?>; font-family: 'Open Sans', Roboto, 'San Francisco', Arial, Helvetica, sans-serif;">
 										<?php do_action('cartbounty_automation_footer_start'); ?>
-										<?php echo apply_filters( 'cartbounty_automation_copyright', sprintf('%s © %s %s. %s', esc_html__( 'Copyright', 'woo-save-abandoned-carts' ), esc_html( $args['current_year'] ), get_option( 'blogname' ), esc_html__( 'All rights reserved.', 'woo-save-abandoned-carts' ) ) );?>
+										<?php echo wp_kses_post( apply_filters( 'cartbounty_automation_copyright', sprintf('%s © %s %s. %s', esc_html__( 'Copyright', 'woo-save-abandoned-carts' ), esc_html( $args['current_year'] ), esc_html( get_option( 'blogname' ) ), esc_html__( 'All rights reserved.', 'woo-save-abandoned-carts' ) ) ) ); ?>
 										<br/>
 										<?php echo wp_kses_post( apply_filters( 'cartbounty_automation_footer_address_1', $args['store_address']['address_1'])); ?>
 										<br/>
 										<?php echo wp_kses_post( apply_filters( 'cartbounty_automation_footer_address_2', $args['store_address']['address_2'])); ?>
 										<br/>
-										<p style="margin: 20px 0 0; padding: 0;"><?php echo apply_filters( 'cartbounty_automation_unsubscribe_html', sprintf('<a class="cartbounty-email-unsubscribe" href="%1$s" title="%2$s" style="text-decoration: none; color: %3$s; font-size: 12px; line-height: 1.3; text-decoration: underline; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%2$s</a>', esc_url( $args['unsubscribe_link'] ), esc_attr__( 'Unsubscribe', 'woo-save-abandoned-carts' ), esc_attr( $args['footer_color'] ) ) );?></p>
+										<p style="margin: 20px 0 0; padding: 0;"><?php echo wp_kses_post( apply_filters( 'cartbounty_automation_unsubscribe_html', sprintf('<a class="cartbounty-email-unsubscribe" href="%1$s" title="%2$s" style="text-decoration: none; color: %3$s; font-size: 12px; line-height: 1.3; text-decoration: underline; font-family: \'Open Sans\', Roboto, \'San Francisco\', Arial, Helvetica, sans-serif;">%2$s</a>', esc_url( $args['unsubscribe_link'] ), esc_attr__( 'Unsubscribe', 'woo-save-abandoned-carts' ), esc_attr( $args['footer_color'] ) ) ) ); ?></p>
 										<?php do_action('cartbounty_automation_footer_end'); ?>
 									</td>
 								</tr>

@@ -335,6 +335,7 @@ class CartBounty_Admin{
 			$time = $this->get_time_intervals();
 			$where_sentence = $this->get_where_sentence( 'recoverable' );
 
+			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves the current recoverable cart count from CartBounty's custom table.
 			$recoverable_new_cart_count = $wpdb->get_var( //Counting newly abandoned carts
 				$wpdb->prepare(
 					"SELECT COUNT(id)
@@ -447,7 +448,7 @@ class CartBounty_Admin{
 		}?>
 
 		<div id="cartbounty-page-wrapper" class="wrap<?php if( $this->get_settings( 'settings', 'hide_images' ) ) {echo " cartbounty-without-thumbnails";}?>">
-			<h1><?php esc_html_e( CARTBOUNTY_ABBREVIATION ); ?></h1>
+			<h1><?php echo esc_html( CARTBOUNTY_ABBREVIATION ); ?></h1>
 			<?php do_action('cartbounty_after_page_title'); ?>
 
 			<?php if( isset ( $_GET['tab'] ) ){
@@ -470,7 +471,7 @@ class CartBounty_Admin{
 									<div class="cartbounty-sidebar cartbounty-col-sm-12 cartbounty-col-md-4 cartbounty-col-lg-3"><?php $this->display_sections( $current_section, $tab ); ?></div>
 									<div class="cartbounty-content cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9">
 										<div class="cartbounty-settings-container">
-											<h2 class="cartbounty-section-title"><?php esc_html_e( $section['name'] ); ?></h2>
+											<h2 class="cartbounty-section-title"><?php echo esc_html( $section['name'] ); ?></h2>
 											<?php $this->section_contents( $key ); ?>
 										</div>
 									</div>
@@ -494,12 +495,12 @@ class CartBounty_Admin{
 							<div class="cartbounty-col-xs-6 cartbounty-col-sm-6 cartbounty-calendar-column">
 								<div id="cartbounty-calendar-container">
 									<div id="cartbounty-period-dropdown-container">
-										<?php echo $reports->display_period_dropdown(); ?>
+										<?php echo wp_kses_post( $reports->display_period_dropdown() ); ?>
 									</div>
 									<div id="cartbounty-daypicker-container">
 										<form method="post">
 											<input type="hidden" name="cartbounty_apply_period" value="cartbounty_apply_period_c" />
-											<input type="hidden" name="cartbounty_report_period" value="<?php echo $nonce; ?>">
+											<input type="hidden" name="cartbounty_report_period" value="<?php echo esc_attr( $nonce ); ?>">
 											<div id='cartbounty-daypicker-container'></div>
 										</form>
 									</div>
@@ -513,25 +514,25 @@ class CartBounty_Admin{
 												<img src="<?php echo esc_url( plugins_url( 'assets/reports-icon.svg', __FILE__ ) ) ?>" />
 											</i><?php esc_html_e( 'Abandoned cart reports', 'woo-save-abandoned-carts' ); ?>
 										</h3>
-										<?php echo $reports->edit_options( 'reports' ); ?>
+										<?php echo wp_kses( $reports->edit_options( 'reports' ), $this->get_allowed_html( 'report' ) ); ?>
 									</div>
-									<?php echo $reports->display_reports(); ?>
+									<?php echo wp_kses_post( $reports->display_reports() ); ?>
 								</div>
 							</div>
 							<div class="cartbounty-col-xs-12 cartbounty-col-md-6 cartbounty-col-lg-5">
-								<?php echo $this->display_dashboard_notices(); ?>
+								<?php echo wp_kses( $this->display_dashboard_notices(), $this->get_allowed_html( 'notice' ) ); ?>
 								<div class="cartbounty-abandoned-carts-by-country cartbounty-report-widget">
 									<div class="cartbounty-stats-header cartbounty-report-content">
 										<h3 id="cartbounty-abandoned-carts-by-country-report-name-container">
 											<i class="cartbounty-widget-icon cartbounty-top-abandoned-products-icon">
 												<img src="<?php echo esc_url( plugins_url( 'assets/world-map-icon.svg', __FILE__ ) ) ?>" />
 											</i>
-											<span id="cartbounty-abandoned-carts-by-country-report-name"><?php echo $reports->get_selected_map_report_name(); ?></span>
+											<span id="cartbounty-abandoned-carts-by-country-report-name"><?php echo esc_html( $reports->get_selected_map_report_name() ); ?></span>
 										</h3>
-										<?php echo $reports->edit_options( 'carts-by-country' ); ?>
+										<?php echo wp_kses( $reports->edit_options( 'carts-by-country' ), $this->get_allowed_html( 'report' ) ); ?>
 									</div>
 									<div id="cartbounty-abandoned-carts-by-country-container" class="cartbounty-loading-skeleton-screen">
-										<?php echo $reports->display_report_skeleton( 'map' ); ?>
+										<?php $reports->display_report_skeleton( 'map' ); ?>
 									</div>
 								</div>
 								<div class="cartbounty-top-abandoned-products cartbounty-report-widget">
@@ -542,11 +543,11 @@ class CartBounty_Admin{
 											</i>
 											<?php esc_html_e( 'Top abandoned products', 'woo-save-abandoned-carts' ); ?>
 										</h3>
-										<?php echo $reports->edit_options( 'top-products' ); ?>
+										<?php echo wp_kses( $reports->edit_options( 'top-products' ), $this->get_allowed_html( 'report' ) ); ?>
 									</div>
 									<div id="cartbounty-top-abandoned-products-container">
 										<div id="cartbounty-cart-top-products" class="cartbounty-dashboard-table cartbounty-loading-skeleton-screen">
-											<?php echo $reports->display_report_skeleton( 'top_products' ); ?>
+											<?php $reports->display_report_skeleton( 'top_products' ); ?>
 										</div>
 									</div>
 								</div>
@@ -555,7 +556,7 @@ class CartBounty_Admin{
 								<div class="cartbounty-active-features">
 									<h3><?php esc_html_e( 'Active features', 'woo-save-abandoned-carts' ); ?></h3>
 									<div class="cartbounty-row cartbounty-flex">
-										<?php echo $active_features; ?>
+										<?php echo wp_kses( $active_features, 'post', array_merge( wp_allowed_protocols(), array( 'data' ) ) ); ?>
 									</div>
 								</div>
 								<?php endif; ?>
@@ -578,6 +579,8 @@ class CartBounty_Admin{
 
 							if( !empty( $_REQUEST['id'] ) ){ //In case we have a row selected, process the message output
 								$processed_rows = 0;
+
+								/* translators: %d - Number of deleted carts */
 								$action_message = esc_html__( 'Carts deleted: %d', 'woo-save-abandoned-carts' );
 
 								if( isset( $_REQUEST['processed_rows'] ) ){
@@ -602,7 +605,7 @@ class CartBounty_Admin{
 							$cart_status = $_GET['cart-status'];
 						}
 					?>
-					<?php echo $message; 
+					<?php echo wp_kses_post( $message );
 					if ($this->get_cart_count( 'all' ) == 0): //If no abandoned carts, then output this note ?>
 						<p id="cartbounty-no-carts-message">
 							<?php echo wp_kses_post( __( 'Looks like you do not have any saved Abandoned carts yet.<br/>But do not worry, as soon as someone fills the <strong>Email</strong> or <strong>Phone number</strong> fields of your WooCommerce Checkout form and abandons the cart, it will automatically appear here.', 'woo-save-abandoned-carts') ); ?>
@@ -620,7 +623,7 @@ class CartBounty_Admin{
 										<input type="search" id="cartbounty-cart-search-input" class="cartbounty-text cartbounty-unavailable" disabled readonly><button type="button" id="cartbounty-search-submit" class="cartbounty-button button button-secondary cartbounty-unavailable"><i class="cartbounty-icon cartbounty-visible-xs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70.06 70"><path d="M30,60a29.9,29.9,0,0,0,16.64-5.06L60.7,69a3.58,3.58,0,0,0,5,0L69,65.64a3.57,3.57,0,0,0,0-5l-14.13-14A30,30,0,1,0,30,60Zm0-48.21A18.23,18.23,0,1,1,11.76,30,18.24,18.24,0,0,1,30,11.76Zm0,0" transform="translate(0)"/></svg></i><i class='cartbounty-hidden-xs'><?php esc_html_e('Search carts', 'woo-save-abandoned-carts'); ?></i>
 										</button>
 										<p class='cartbounty-additional-information'>
-											<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'enable_search' ); ?></i>
+											<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'enable_search' ) ); ?></i>
 										</p>
 									</div>
 								</div>
@@ -628,7 +631,7 @@ class CartBounty_Admin{
 							<input type="hidden" name="cart-status" value="<?php echo esc_attr( $cart_status ); ?>">
 							<input type="hidden" name="page" value="<?php echo esc_attr( $_REQUEST['page'] ); ?>"/>
 							<input type="hidden" name="tab" value="<?php echo esc_attr( $tab ); ?>"/>
-							<input type="hidden" name="nonce" value="<?php echo wp_create_nonce( 'bulk_action_nonce' ); ?>"/>
+							<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'bulk_action_nonce' ) ); ?>"/>
 							<?php $table->display(); ?>
 						</form>
 					<?php endif; ?>
@@ -641,8 +644,8 @@ class CartBounty_Admin{
 							<div class="cartbounty-content cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9">
 								<h2 class="cartbounty-section-title"><?php esc_html_e('Recovery', 'woo-save-abandoned-carts'); ?></h2>
 								<div class="cartbounty-section-intro"><?php esc_html_e('Automate your abandoned cart recovery by sending automated recovery emails, SMS text messages and web push notifications to your visitors.', 'woo-save-abandoned-carts')?><br/> <?php echo sprintf(
-									/* translators: %s - URL link tags */
-									esc_html__('Please consider upgrading to %s%s Pro%s to connect one of the professional automation services listed below.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'recovery' ) ) .'" target="_blank">', esc_html( CARTBOUNTY_ABBREVIATION ), '</a>'); ?></div>
+									/* translators: %1$s - Link start, %2$s - Plugin name, %3$s - Link end */
+									esc_html__('Please consider upgrading to %1$s%2$s Pro%3$s to connect one of the professional automation services listed below.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'recovery' ) ) .'" target="_blank">', esc_html( CARTBOUNTY_ABBREVIATION ), '</a>'); ?></div>
 								<div class="cartbounty-row cartbounty-flex">
 									<?php
 									$recovery_items = $this->get_sections( $tab );
@@ -663,8 +666,8 @@ class CartBounty_Admin{
 													$link = $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'recovery_'. $key );
 												}?>
 												<div class="cartbounty-section-image">
-													<?php echo $this->get_connection( $item['connected'], true, $tab ); ?>
-													<a href="<?php echo esc_url( $item['info_link'] ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>" <?php if(!$item['availability']){echo ' target="_blank"'; }?>><?php echo $this->get_icon( $key, false, false, true ); ?></a>
+													<?php echo wp_kses_post( $this->get_connection( $item['connected'], true, $tab ) ); ?>
+													<a href="<?php echo esc_url( $item['info_link'] ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>" <?php if(!$item['availability']){echo ' target="_blank"'; }?>><?php echo wp_kses( $this->get_icon( $key, false, false, true ), $this->get_allowed_html( 'icon' ), array( 'data' ) ); ?></a>
 												</div>
 												<div class="cartbounty-section-content">
 													<h3><a href="<?php echo esc_url( $item['info_link'] ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>" <?php if(!$item['availability']){echo ' target="_blank"'; }?>><?php echo esc_html( $item['name'] ); ?></a></h3>
@@ -700,8 +703,8 @@ class CartBounty_Admin{
 											<div class="cartbounty-section-item<?php if($item['connected']){echo ' cartbounty-connected'; }?><?php if($item['faded']){echo ' cartbounty-item-faded'; }?>">
 												<?php $link = '?page='. CARTBOUNTY .'&tab='. $tab .'&section='. $key; ?>
 												<div class="cartbounty-section-image">
-													<?php echo $this->get_connection( $item['connected'], true, $tab ); ?>
-													<a href="<?php echo esc_url( $link ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>"><?php echo $this->get_icon( $key, false, false, true ); ?></a>
+													<?php echo wp_kses_post( $this->get_connection( $item['connected'], true, $tab ) ); ?>
+													<a href="<?php echo esc_url( $link ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>"><?php echo wp_kses( $this->get_icon( $key, false, false, true ), $this->get_allowed_html( 'icon' ), array( 'data' ) ); ?></a>
 												</div>
 												<div class="cartbounty-section-content">
 													<h3><a href="<?php echo esc_url( $link ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>"><?php echo esc_html( $item['name'] ); ?></a></h3>
@@ -742,7 +745,7 @@ class CartBounty_Admin{
 									<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9<?php if( $exclude_anonymous_carts ){ echo ' cartbounty-checked-parent'; }?>">
 										<div class="cartbounty-settings-group cartbounty-toggle <?php if( $exclude_anonymous_carts ){ echo ' cartbounty-checked'; }?>">
 											<label for="cartbounty-exclude-anonymous-carts" class="cartbounty-switch cartbounty-control-visibility">
-												<input id="cartbounty-exclude-anonymous-carts" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[exclude_anonymous_carts]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $exclude_anonymous_carts, false ); ?> autocomplete="off" />
+												<input id="cartbounty-exclude-anonymous-carts" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[exclude_anonymous_carts]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $exclude_anonymous_carts, false ); ?> autocomplete="off" />
 												<span class="cartbounty-slider round"></span>
 											</label>
 											<label for="cartbounty-exclude-anonymous-carts" class="cartbounty-control-visibility">
@@ -757,7 +760,7 @@ class CartBounty_Admin{
 											<button id="cartbounty-add-all-countries" class="cartbounty-button button button-secondary cartbounty-unavailable hidden" type="button"><?php esc_html_e('Select all', 'woo-save-abandoned-carts'); ?></button>
 											<button id="cartbounty-remove-all-countries" class="cartbounty-button button button-secondary cartbounty-unavailable hidden" type="button"><?php esc_html_e('Select none', 'woo-save-abandoned-carts'); ?></button>
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'anonymous_countries' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'anonymous_countries' ) ); ?></i>
 											</p>
 										</div>
 										<div class="cartbounty-settings-group">
@@ -766,19 +769,19 @@ class CartBounty_Admin{
 												<option><?php esc_html_e( 'Disable deletion', 'woo-save-abandoned-carts' ); ?></option>
 											</select>
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'anonymous_cart_auto_delete' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'anonymous_cart_auto_delete' ) ); ?></i>
 											</p>
 										</div>
 										<div class="cartbounty-settings-group">
 											<label for="cartbounty-excluded-emails-phones" class="cartbounty-unavailable"><?php esc_html_e( 'Exclude carts containing any of these emails and phone numbers', 'woo-save-abandoned-carts' ); ?></label>
 											<input id="cartbounty-excluded-emails-phones" class="cartbounty-text cartbounty-unavailable" type="text" disabled autocomplete="off" />
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'settings_exclude_carts_by_email_phone' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'settings_exclude_carts_by_email_phone' ) ); ?></i>
 											</p>
 										</div>
 										<div class="cartbounty-settings-group cartbounty-toggle">
 											<label for="cartbounty-hide-images" class="cartbounty-switch">
-												<input id="cartbounty-hide-images" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[hide_images]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $hide_images, false ); ?> autocomplete="off" />
+												<input id="cartbounty-hide-images" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[hide_images]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $hide_images, false ); ?> autocomplete="off" />
 												<span class="cartbounty-slider round"></span>
 											</label>
 											<label for="cartbounty-hide-images"><?php esc_html_e('Display abandoned cart contents in a list', 'woo-save-abandoned-carts'); ?></label>
@@ -798,7 +801,7 @@ class CartBounty_Admin{
 									<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9">
 										<div class="cartbounty-settings-group">
 											<label for="cartbounty_notification_email"><?php esc_html_e('Admin email', 'woo-save-abandoned-carts'); ?></label>
-											<input id="cartbounty_notification_email" class="cartbounty-text cartbounty-display-emails" type="email" name="cartbounty_main_settings[notification_email]" value="<?php echo esc_attr( $notification_email ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php echo $this->disable_field(); ?> multiple />
+											<input id="cartbounty_notification_email" class="cartbounty-text cartbounty-display-emails" type="email" name="cartbounty_main_settings[notification_email]" value="<?php echo esc_attr( $notification_email ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php disabled( !empty( $this->disable_field() ) ); ?> multiple />
 											<p class='cartbounty-additional-information'>
 												<?php esc_html_e('You can add multiple emails separated by a comma.', 'woo-save-abandoned-carts'); ?>
 											</p>
@@ -808,7 +811,7 @@ class CartBounty_Admin{
 										</div>
 										<div class="cartbounty-settings-group cartbounty-toggle">
 											<label for="cartbounty-exclude-recovered" class="cartbounty-switch">
-												<input id="cartbounty-exclude-recovered" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[exclude_recovered]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $exclude_recovered, false ); ?> autocomplete="off" />
+												<input id="cartbounty-exclude-recovered" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[exclude_recovered]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $exclude_recovered, false ); ?> autocomplete="off" />
 												<span class="cartbounty-slider round"></span>
 											</label>
 											<label for="cartbounty-exclude-recovered">
@@ -823,8 +826,8 @@ class CartBounty_Admin{
 										<h4><?php esc_html_e( 'GTranslate', 'woo-save-abandoned-carts' ); ?></h4>
 										<p class="cartbounty-titles-column-description">
 											<?php echo sprintf(
-											/* translators: %s - Link tags */
-											esc_html__( 'Translate abandoned cart reminder messages using GTranslate API. %sSee this%s to learn how to configure translations.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'translations', 'gtranslate_configuration', '#gtranslate' ) ) .'" title="'. esc_attr__( 'Configure translations with GTranslate', 'woo-save-abandoned-carts' ) .'" target="_blank">', '</a>' ); ?>
+											/* translators: %1$s - Link start, %2$s - Link end */
+											esc_html__( 'Translate abandoned cart reminder messages using GTranslate API. %1$sSee this%2$s to learn how to configure translations.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'translations', 'gtranslate_configuration', '#gtranslate' ) ) .'" title="'. esc_attr__( 'Configure translations with GTranslate', 'woo-save-abandoned-carts' ) .'" target="_blank">', '</a>' ); ?>
 										</p>
 									</div>
 									<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9">
@@ -833,9 +836,9 @@ class CartBounty_Admin{
 											<input id="cartbounty_gtranslate_key" class="cartbounty-text cartbounty-unavailable disabled" type="text" />
 											<p class='cartbounty-additional-information'>
 												<?php echo sprintf(
-												/* translators: %s - Link tags */
-												esc_html__( 'You can sign up for a free API key %shere%s.', 'woo-save-abandoned-carts' ), '<a href="https://translatex.com" target="_blank">', '</a>' ); ?>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><br/><?php echo $this->display_unavailable_notice( 'gtranslate' ); ?></i>
+												/* translators: %1$s - Link start, %2$s - Link end */
+												esc_html__( 'You can sign up for a free API key %1$shere%2$s.', 'woo-save-abandoned-carts' ), '<a href="https://translatex.com" target="_blank">', '</a>' ); ?>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><br/><?php echo wp_kses_post( $this->display_unavailable_notice( 'gtranslate' ) ); ?></i>
 											</p>
 										</div>
 									</div>
@@ -846,8 +849,8 @@ class CartBounty_Admin{
 										<h4><?php esc_html_e('Protection', 'woo-save-abandoned-carts'); ?></h4>
 										<p class="cartbounty-titles-column-description">
 											<?php echo sprintf(
-											/* translators: %s - URL link */
-											esc_html__('In case you feel that bots might be leaving recoverable abandoned carts. Please %sview this%s to learn how to prevent bots from leaving anonymous carts.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link(CARTBOUNTY_LICENSE_SERVER_URL . 'abandoned-carts', 'anonymous_bots', '#prevent-bots-from-leaving-abandoned-carts' ) ) .'" title="'. esc_attr__('Prevent bots from leaving anonymous carts', 'woo-save-abandoned-carts') .'" target="_blank">', '</a>' ); ?>
+											/* translators: %1$s - Link start, %2$s - Link end */
+											esc_html__('In case you feel that bots might be leaving recoverable abandoned carts. Please %1$sview this%2$s to learn how to prevent bots from leaving anonymous carts.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link(CARTBOUNTY_LICENSE_SERVER_URL . 'abandoned-carts', 'anonymous_bots', '#prevent-bots-from-leaving-abandoned-carts' ) ) .'" title="'. esc_attr__('Prevent bots from leaving anonymous carts', 'woo-save-abandoned-carts') .'" target="_blank">', '</a>' ); ?>
 										</p>
 									</div>
 									<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9">
@@ -858,7 +861,7 @@ class CartBounty_Admin{
 											</label>
 											<label for="cartbounty_recaptcha" class="cartbounty-unavailable"><?php esc_html_e('Enable reCAPTCHA v3', 'woo-save-abandoned-carts'); ?></label>
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'recaptcha' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'recaptcha' ) ); ?></i>
 											</p>
 										</div>
 									</div>
@@ -879,7 +882,7 @@ class CartBounty_Admin{
 												</label>
 												<label for="cartbounty-order-recovery" class="cartbounty-unavailable"><?php esc_html_e('Enable unfinished order recovery', 'woo-save-abandoned-carts'); ?></label>
 												<p class='cartbounty-additional-information'>
-													<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'unfinished_orders' ); ?></i>
+													<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'unfinished_orders' ) ); ?></i>
 												</p>
 											</div>
 										</div>
@@ -896,7 +899,7 @@ class CartBounty_Admin{
 										<div id="cartbounty-consent-settings" class="cartbounty-select-multiple<?php if( $email_consent ){ echo ' cartbounty-checked-parent'; }?>">
 											<div class="cartbounty-settings-group cartbounty-toggle">
 												<label for="cartbounty-email-consent" class="cartbounty-switch">
-													<input id="cartbounty-email-consent" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[email_consent]" value="1" data-type="email" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $email_consent, false ); ?> autocomplete="off" />
+													<input id="cartbounty-email-consent" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[email_consent]" value="1" data-type="email" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $email_consent, false ); ?> autocomplete="off" />
 													<span class="cartbounty-slider round"></span>
 												</label>
 												<label for="cartbounty-email-consent"><?php esc_html_e( 'Enable email consent', 'woo-save-abandoned-carts' ); ?></label>
@@ -908,7 +911,7 @@ class CartBounty_Admin{
 												</label>
 												<label for="cartbounty-phone-consent" class="cartbounty-unavailable"><?php esc_html_e( 'Enable phone number consent', 'woo-save-abandoned-carts' ); ?></label>
 												<p class='cartbounty-additional-information'>
-													<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'phone_consent' ); ?></i>
+													<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'phone_consent' ) ); ?></i>
 												</p>
 											</div>
 											<div class="cartbounty-toggle-content">
@@ -943,7 +946,7 @@ class CartBounty_Admin{
 											</label>
 											<label for="cartbounty-magic-login" class="cartbounty-unavailable"><?php esc_html_e( 'Enable Magic login', 'woo-save-abandoned-carts' ); ?></label>
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'magic_login' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'magic_login' ) ); ?></i>
 											</p>
 										</div>
 									</div>
@@ -958,7 +961,7 @@ class CartBounty_Admin{
 									<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9">
 										<div class="cartbounty-settings-group cartbounty-toggle<?php if($lift_email){ echo ' cartbounty-checked'; }?>">
 											<label for="cartbounty-lift-email" class="cartbounty-switch cartbounty-control-visibility">
-												<input id="cartbounty-lift-email" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[lift_email]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $lift_email, false ); ?> autocomplete="off" />
+												<input id="cartbounty-lift-email" class="cartbounty-checkbox" type="checkbox" name="cartbounty_main_settings[lift_email]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $lift_email, false ); ?> autocomplete="off" />
 												<span class="cartbounty-slider round"></span>
 											</label>
 											<label for="cartbounty-lift-email" class="cartbounty-control-visibility"><?php esc_html_e('Lift email field', 'woo-save-abandoned-carts'); ?></label>
@@ -973,11 +976,11 @@ class CartBounty_Admin{
 												<input id="cartbounty-lift-phone" class="cartbounty-checkbox" type="checkbox" disabled />
 												<span class="cartbounty-slider round"></span>
 											</label>
-											<label for="cartbounty-lift-phone" class="cartbounty-unavailable"><?php echo __('Lift phone field', 'woo-save-abandoned-carts'); ?></label>
+											<label for="cartbounty-lift-phone" class="cartbounty-unavailable"><?php esc_html_e( 'Lift phone field', 'woo-save-abandoned-carts' ); ?></label>
 											<p class='cartbounty-additional-information'>
 												<?php esc_html_e('You could increase the chances of saving recoverable abandoned carts by moving the phone field to the top of your checkout form.', 'woo-save-abandoned-carts');
 												 ?>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><br/><?php echo $this->display_unavailable_notice( 'lift_phone' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><br/><?php echo wp_kses_post( $this->display_unavailable_notice( 'lift_phone' ) ); ?></i>
 											</p>
 										</div>
 										<div class="cartbounty-settings-group cartbounty-toggle">
@@ -987,7 +990,7 @@ class CartBounty_Admin{
 											</label>
 											<label for="cartbounty-international-phone" class="cartbounty-unavailable"><?php esc_html_e( 'Enable easy international phone input', 'woo-save-abandoned-carts' ); ?></label>
 											<p class='cartbounty-additional-information'>
-												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'easy_phone_input' ); ?></i>
+												<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'easy_phone_input' ) ); ?></i>
 											</p>
 										</div>
 									</div>
@@ -1027,7 +1030,7 @@ class CartBounty_Admin{
 		
 		foreach( $tabs as $tab => $name ){
 			$class = ( $tab == $current ) ? ' nav-tab-active' : ''; //if the tab is open, an additional class, nav-tab-active, is added
-			echo "<a class='cartbounty-tab nav-tab$class' href='". esc_url( "?page=". esc_html( CARTBOUNTY ) ."&tab=$tab" ) ."'>". $this->get_icon( $tab, $current, false, false ) ."<span class='cartbounty-tab-name'>". esc_html( $name ) ."</span></a>";
+			echo "<a class='cartbounty-tab nav-tab". esc_attr( $class ) ."' href='". esc_url( "?page=". CARTBOUNTY ."&tab=$tab" ) ."'>". wp_kses( $this->get_icon( $tab, $current, false, false ), $this->get_allowed_html( 'icon' ), array( 'data' ) ) ."<span class='cartbounty-tab-name'>". esc_html( $name ) ."</span></a>";
 		}
 		echo '</h2>';
 	}
@@ -1119,7 +1122,7 @@ class CartBounty_Admin{
 			$svg = '<svg style="fill: '. esc_attr( $color ) .';" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72.88 68"><path d="M17.52,68a17.68,17.68,0,0,1-1.78-.09A17.49,17.49,0,0,1,.09,52.27a17.3,17.3,0,0,1,2.8-11.41,3.15,3.15,0,0,1,2.63-1.42,3.08,3.08,0,0,1,2.35,1.07,3.24,3.24,0,0,1,.2,3.82,11.28,11.28,0,0,0,9.45,17.44,12.63,12.63,0,0,0,4.56-.9,11,11,0,0,0,6.72-10,3.59,3.59,0,0,1,3.52-3.65H51l.3-.38a5.17,5.17,0,1,1,0,6.4l-.3-.38H37.47a3.24,3.24,0,0,0-3.1,2.37A17.58,17.58,0,0,1,17.52,68Z"/><path d="M55.39,67.57c-.36,0-.72,0-1.08,0a3.12,3.12,0,0,1-2.79-4.14,3.23,3.23,0,0,1,3-2.08h.18l.64,0A11.26,11.26,0,0,0,66.6,50.87a11.52,11.52,0,0,0-4.53-9.95,10.39,10.39,0,0,0-6.51-2.23,11.85,11.85,0,0,0-5.49,1.38l-.09,0a3.75,3.75,0,0,1-1.79.46,3.44,3.44,0,0,1-3-1.73L35.85,22.68l-.48-.07a5.17,5.17,0,0,1,.74-10.28,5.17,5.17,0,0,1,4.81,7.09l-.18.45,6.73,11.7a3.23,3.23,0,0,0,2.8,1.61,3.58,3.58,0,0,0,.8-.1,17.51,17.51,0,1,1,4.32,34.49Z"/><path d="M17.51,55.6a5.17,5.17,0,0,1-.73-10.29l.48-.07L24,33.57a3.25,3.25,0,0,0-.49-3.88A17.5,17.5,0,0,1,36.18,0a17.1,17.1,0,0,1,7.14,1.54,17.34,17.34,0,0,1,8.47,8.15,3.13,3.13,0,0,1,0,2.8,3.1,3.1,0,0,1-2.21,1.68,3.31,3.31,0,0,1-.55.05,3.24,3.24,0,0,1-2.84-1.8,11.32,11.32,0,0,0-21.34,3.83,11,11,0,0,0,5.26,10.82,3.58,3.58,0,0,1,1.39,4.86L22.14,48.07l.18.45A5.13,5.13,0,0,1,22,53a5.19,5.19,0,0,1-4.48,2.58Z"/></svg>';
 		}
 
-		return "<span class='cartbounty-icon-container cartbounty-icon-$icon'><img src='data:image/svg+xml;base64," . esc_attr( base64_encode( $svg ) ) . "' alt='" . esc_attr( $icon ) . "' /></span>";
+		return "<span class='cartbounty-icon-container cartbounty-icon-" . esc_attr( $icon ) . "'><img src='data:image/svg+xml;base64," . esc_attr( base64_encode( $svg ) ) . "' alt='" . esc_attr( $icon ) . "' /></span>";
     }
 
 	/**
@@ -1176,7 +1179,7 @@ class CartBounty_Admin{
     			$link = '#';
     		}
 
-	    	echo "<li class='". esc_attr( $availability_class ) ."'><a href='". esc_url( $link ) ."' title='". esc_attr( $section['name'] ). "' class='". esc_attr( $class ) ."'>". $this->get_icon( $key, $active_section, true, false) ." <span class='cartbounty-section-name'>". esc_html( $section['name'] ). "</span>". $this->get_connection( $section['connected'], $text = false, false ) ."</a></li>";
+	    	echo "<li class='". esc_attr( $availability_class ) ."'><a href='". esc_url( $link ) ."' title='". esc_attr( $section['name'] ). "' class='". esc_attr( $class ) ."'>". wp_kses( $this->get_icon( $key, $active_section, true, false ), $this->get_allowed_html( 'icon' ), array( 'data' ) ) ." <span class='cartbounty-section-name'>". esc_html( $section['name'] ). "</span>". wp_kses_post( $this->get_connection( $section['connected'], false, false ) ) ."</a></li>";
     	}
     	echo '</ul>';
 
@@ -1192,15 +1195,14 @@ class CartBounty_Admin{
     	echo '</select>';
     }
 
-    /**
+	/**
 	 * Method displays a dropdown field of available time intervals for a given option name
 	 *
 	 * @since    7.1.6
-	 * @return   HTML
-	 * @param    string     $option				Name of the option field used for storing time in database
-     * @param    integer    $automation			Automation number
+	 * @param    string     $option        Name of the option field used for storing time in database
+	 * @param    integer    $automation    Automation number
 	 */
-	public function display_time_intervals( $option, $automation = NULL ) {
+	public function display_time_intervals( $option, $automation = NULL ){
 		$data = $this->get_interval_data( $option, $automation );
 		$storage_array = '[interval]';
 		$step_nr = '';
@@ -1215,12 +1217,12 @@ class CartBounty_Admin{
 			$storage_array = '';
 		}
 
-
-		echo '<label for="' . $option . $step_nr . '">' . $data['name'] . '</label>';
-		echo '<select id="' . $option . $step_nr . '" class="cartbounty-select" name="' . $option . $step_array . $storage_array .'" autocomplete="off" ' . $this->disable_field() . '>';
-		foreach( $this->prepare_time_intervals( $data['interval'], $data['zero_name'], $option ) as $key => $milliseconds ) {
+		echo '<label for="' . esc_attr( $option . $step_nr ) . '">' . esc_html( $data['name'] ) . '</label>';
+		echo '<select id="' . esc_attr( $option . $step_nr ) . '" class="cartbounty-select" name="' . esc_attr( $option . $step_array . $storage_array ) . '" autocomplete="off" ' . disabled( !empty( $this->disable_field() ), true, false ) . '>';
+		foreach( $this->prepare_time_intervals( $data['interval'], $data['zero_name'], $option ) as $key => $milliseconds ){
 			echo '<option value="' . esc_attr( $key ) . '" ' . selected( $data['selected'], $key, false ) . '>' . esc_html( $milliseconds ) . '</option>';
 		}
+
 		echo '</select>';
 	}
 
@@ -1247,30 +1249,35 @@ class CartBounty_Admin{
 				}elseif( $milisecond < 60000 ){ //Generate seconds
 					$seconds = $milisecond / 1000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s second', '%s seconds', esc_html( $seconds ), 'woo-save-abandoned-carts' ) ), esc_html( $seconds )
+						/* translators: %s - Number of seconds */
+						esc_html( _n( '%s second', '%s seconds', $seconds, 'woo-save-abandoned-carts' ) ), esc_html( $seconds )
 					);
 
 				}elseif( $milisecond < 3600000 ){ //Generate minutes
 					$minutes = $milisecond / 60000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s minute', '%s minutes', esc_html( $minutes ), 'woo-save-abandoned-carts' ) ), esc_html( $minutes )
+						/* translators: %s - Number of minutes */
+						esc_html( _n( '%s minute', '%s minutes', $minutes, 'woo-save-abandoned-carts' ) ), esc_html( $minutes )
 					);
 
 					if( in_array( $option, $alternative_options ) ){ //To display alternative frequencies like "Every minute" or "Once a day"
 						$intervals[$milisecond] = sprintf(
-							esc_html( _n( 'Every minute', 'Every %s minutes', esc_html( $minutes ), 'woo-save-abandoned-carts' ) ), esc_html( $minutes )
+							/* translators: %s - Number of minutes */
+							esc_html( _n( 'Every %s minute', 'Every %s minutes', $minutes, 'woo-save-abandoned-carts' ) ), esc_html( $minutes )
 						);
 					}
 
 				}elseif( $milisecond < 86400000 ){ //Generate hours
 					$hours = $milisecond / 3600000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s hour', '%s hours', esc_html( $hours ), 'woo-save-abandoned-carts' ) ), esc_html( $hours )
+						/* translators: %s - Number of hours */
+						esc_html( _n( '%s hour', '%s hours', $hours, 'woo-save-abandoned-carts' ) ), esc_html( $hours )
 					);
 
 					if( in_array( $option, $alternative_options ) ){ //To display alternative frequencies like "Every minute" or "Once a day"
 						$intervals[$milisecond] = sprintf(
-							esc_html( _n( 'Every hour', 'Every %s hours', esc_html( $hours ), 'woo-save-abandoned-carts' ) ), esc_html( $hours )
+							/* translators: %s - Number of hours */
+							esc_html( _n( 'Every %s hour', 'Every %s hours', $hours, 'woo-save-abandoned-carts' ) ), esc_html( $hours )
 						);
 					}
 
@@ -1281,7 +1288,8 @@ class CartBounty_Admin{
 				}elseif( $milisecond < 604800000 ){ //Generate days
 					$days = $milisecond / 86400000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s day', '%s days', esc_html( $days ), 'woo-save-abandoned-carts' ) ), esc_html( $days )
+						/* translators: %s - Number of days */
+						esc_html( _n( '%s day', '%s days', $days, 'woo-save-abandoned-carts' ) ), esc_html( $days )
 					);
 
 					if( $days == 1 && in_array( $option, $alternative_options ) ){ //To display alternative frequencies like "Every minute" or "Once a day"
@@ -1295,7 +1303,8 @@ class CartBounty_Admin{
 				}elseif( $milisecond < 2419200000 ){ //Generate weeks
 					$weeks = $milisecond / 604800000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s week', '%s weeks', esc_html( $weeks ), 'woo-save-abandoned-carts' ) ), esc_html( $weeks )
+						/* translators: %s - Number of weeks */
+						esc_html( _n( '%s week', '%s weeks', $weeks, 'woo-save-abandoned-carts' ) ), esc_html( $weeks )
 					);
 
 					if( $weeks == 1 && in_array( $option, $alternative_options ) ){ //To display alternative frequencies like "Every minute" or "Once a day"
@@ -1305,7 +1314,8 @@ class CartBounty_Admin{
 				}else{ //Generate months
 					$months = $milisecond / 2419200000;
 					$intervals[$milisecond] = sprintf(
-						esc_html( _n( '%s month', '%s months', esc_html( $months ), 'woo-save-abandoned-carts' ) ), esc_html( $months )
+						/* translators: %s - Number of months */
+						esc_html( _n( '%s month', '%s months', $months, 'woo-save-abandoned-carts' ) ), esc_html( $months )
 					);
 
 					if( $months == 1 && in_array( $option, $alternative_options ) ){ //To display alternative frequencies like "Every minute" or "Once a day"
@@ -1520,9 +1530,10 @@ class CartBounty_Admin{
 				}?>
 
 				<div class="cartbounty-section-intro">
-					<?php echo sprintf(
-					/* translators: %s - URL link tags */
-					esc_html__('A simple solution for sending abandoned cart reminder emails using WordPress mail server. This recovery option works best if you have a small to medium number of abandoned carts.', 'woo-save-abandoned-carts') . esc_html__('If you are looking for something more advanced and powerful, please consider upgrading to %s%s Pro%s.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'wp_section_intro' ) ) .'" target="_blank">', esc_html( CARTBOUNTY_ABBREVIATION ), '</a>' );?>
+					<?php echo esc_html__( 'A simple solution for sending abandoned cart reminder emails using WordPress mail server. This recovery option works best if you have a small to medium number of abandoned carts.', 'woo-save-abandoned-carts' ) . ' ' . sprintf(
+						/* translators: %1$s - Link start, %2$s - Plugin name, %3$s - Link end */
+						esc_html__( 'If you are looking for something more advanced and powerful, please consider upgrading to %1$s%2$s Pro%3$s.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'wp_section_intro' ) ) .'" target="_blank">', esc_html( CARTBOUNTY_ABBREVIATION ), '</a>'
+					); ?>
 				</div>
 				<form method="post" action="options.php">
 					<?php
@@ -1561,7 +1572,7 @@ class CartBounty_Admin{
 											$test_email_nonce = wp_create_nonce( 'test_email' );
 											$automation_status = $wordpress->display_automation_status( $enabled ); ?>
 
-											<div class="cartbounty-step<?php esc_attr( $wordpress->check_if_accessible( $key ) ); ?>" data-automation-step="<?php echo esc_attr( $key ); ?>">
+											<div class="cartbounty-step<?php $wordpress->check_if_accessible( $key ); ?>" data-automation-step="<?php echo esc_attr( $key ); ?>">
 												<div class="cartbounty-step-opener">
 													<div class="cartbounty-row">
 														<div class="cartbounty-titles-column cartbounty-col-xs-12 cartbounty-col-sm-4 cartbounty-col-lg-3">
@@ -1572,7 +1583,7 @@ class CartBounty_Admin{
 																	/* translators: %s - Time, e.g. 10 minutes */
 																	 esc_html__('Sends after %s', 'woo-save-abandoned-carts'), esc_html( $time_interval_name ) );?></p>
 																<div class="cartbounty-automation-status">
-																	<?php echo $automation_status; ?>
+																	<?php echo wp_kses_post( $automation_status ); ?>
 																</div>
 															</div>
 															<div class="cartbounty-step-trigger"></div>
@@ -1634,7 +1645,7 @@ class CartBounty_Admin{
 																</div>
 																<div class="cartbounty-trigger-container cartbounty-col-sm-12 cartbounty-col-lg-3">
 																	<div class="cartbounty-automation-status">
-																		<?php echo $automation_status; ?>
+																		<?php echo wp_kses_post( $automation_status ); ?>
 																	</div>
 																	<div class="cartbounty-step-trigger"></div>
 																</div>
@@ -1647,16 +1658,16 @@ class CartBounty_Admin{
 														<div class="cartbounty-titles-column cartbounty-col-sm-12 cartbounty-col-md-4 cartbounty-col-lg-3">
 															<h4><?php esc_html_e('General', 'woo-save-abandoned-carts'); ?></h4>
 															<p class="cartbounty-titles-column-description">
-																<?php esc_html_e('Enable email sending to start this automated abandoned cart recovery step.', 'woo-save-abandoned-carts');
+																<?php esc_html_e( 'Enable email sending to start this automated abandoned cart recovery step.', 'woo-save-abandoned-carts' );
 																	echo ' ' . sprintf(
-																	/* translators: %s - Link tags */
-																	 esc_html__('Learn how to use %spersonalization tags%s.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'personalization-tags', 'wp_personalization' ) ) .'" target="_blank">', '</a>');?>
+																		/* translators: %1$s - Link start, %2$s - Link end */
+																		esc_html__( 'Learn how to use %1$spersonalization tags%2$s.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'personalization-tags', 'wp_personalization' ) ) .'" target="_blank">', '</a>' ); ?>
 															</p>
 														</div>
 														<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9<?php if($enabled){ echo ' cartbounty-checked-parent'; }?>">
 															<div class="cartbounty-settings-group cartbounty-toggle">
 																<label for="cartbounty-automation-status-<?php echo esc_attr( $key ); ?>" class="cartbounty-switch cartbounty-control-visibility cartbounty-step-controller">
-																	<input id="cartbounty-automation-status-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][enabled]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $enabled, false ); ?> autocomplete="off" />
+																	<input id="cartbounty-automation-status-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][enabled]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $enabled, false ); ?> autocomplete="off" />
 																	<span class="cartbounty-slider round"></span>
 																</label>
 																<label for="cartbounty-automation-status-<?php echo esc_attr( $key ); ?>" class="cartbounty-control-visibility cartbounty-step-controller"><?php esc_html_e('Enable email', 'woo-save-abandoned-carts'); ?></label>
@@ -1666,14 +1677,15 @@ class CartBounty_Admin{
 																<?php $this->display_time_intervals( 'cartbounty_automation_steps', $key ); ?>
 																<p class='cartbounty-additional-information'>
 																	<?php echo sprintf(
-																	/* translators: %s - Link tags */
-																	 esc_html__( 'Please %ssee this%s to learn how reminder sending works and when it will be delivered.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'abandoned-carts', 'wp_is_it_abandoned', '#when-is-the-cart-abandoned' ) ) .'" target="_blank">', '</a>'); ?>
+																		/* translators: %1$s - Link start, %2$s - Link end */
+																		esc_html__( 'Please %1$ssee this%2$s to learn how reminder sending works and when it will be delivered.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'abandoned-carts', 'wp_is_it_abandoned', '#when-is-the-cart-abandoned' ) ) .'" target="_blank">', '</a>'
+																	); ?>
 																</p>
 															</div>
 															<div class="cartbounty-settings-group">
 																<label for="cartbounty-automation-subject-<?php echo esc_attr( $key ); ?>"><?php esc_html_e('Email subject', 'woo-save-abandoned-carts'); ?></label>
 																<div class="cartbounty-content-creation cartbounty-flex">
-																	<input id="cartbounty-automation-subject-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][subject]" value="<?php echo $this->sanitize_field($subject); ?>" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'subject', $key ) ); ?>" /><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
+																	<input id="cartbounty-automation-subject-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][subject]" value="<?php echo esc_attr( $this->sanitize_field( $subject ) ); ?>" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'subject', $key ) ); ?>" /><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
 																</div>
 																<p class='cartbounty-additional-information'>
 																	<?php esc_html_e('Subject line has a huge impact on email open rate.', 'woo-save-abandoned-carts'); ?>
@@ -1682,13 +1694,13 @@ class CartBounty_Admin{
 															<div class="cartbounty-settings-group">
 																<label for="cartbounty-automation-heading-<?php echo esc_attr( $key ); ?>"><?php esc_html_e('Main title', 'woo-save-abandoned-carts'); ?></label>
 																<div class="cartbounty-content-creation cartbounty-flex">
-																	<input id="cartbounty-automation-heading-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][heading]" value="<?php echo $this->sanitize_field($heading); ?>" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'heading', $key ) ); ?>" /><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
+																	<input id="cartbounty-automation-heading-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][heading]" value="<?php echo esc_attr( $this->sanitize_field( $heading ) ); ?>" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'heading', $key ) ); ?>" /><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
 																</div>
 															</div>
 															<div class="cartbounty-settings-group">
 																<label for="cartbounty-automation-content-<?php echo esc_attr( $key ); ?>"><?php esc_html_e('Content', 'woo-save-abandoned-carts'); ?></label>
 																<div class="cartbounty-content-creation cartbounty-flex">
-																	<textarea id="cartbounty-automation-content-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][content]" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'content', $key ) ); ?>" rows="4"><?php echo $this->sanitize_field($content); ?></textarea><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
+																	<textarea id="cartbounty-automation-content-<?php echo esc_attr( $key ); ?>" class="cartbounty-text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][content]" placeholder="<?php echo esc_attr( $wordpress->get_defaults( 'content', $key ) ); ?>" rows="4"><?php echo esc_textarea( $this->sanitize_field( $content ) ); ?></textarea><?php $this->add_emojis(); ?><?php $this->add_tags(); ?>
 																</div>
 															</div>
 														</div>
@@ -1697,9 +1709,10 @@ class CartBounty_Admin{
 														<div class="cartbounty-titles-column cartbounty-col-sm-12 cartbounty-col-md-4 cartbounty-col-lg-3">
 															<h4><?php esc_html_e('Appearance', 'woo-save-abandoned-carts'); ?></h4>
 															<p class="cartbounty-titles-column-description">
-																<?php esc_html_e( 'Choose a template that will be used to display the abandoned cart reminder email.', 'woo-save-abandoned-carts' ); ?> <?php echo sprintf(
-																		/* translators: %s - Link tags */
-																		 esc_html__( 'Look here to see advanced %stemplate customization%s options.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'templates', 'wp_template_customization' ) ) .'" target="_blank">', '</a>');?>
+																<?php esc_html_e( 'Choose a template that will be used to display the abandoned cart reminder email.', 'woo-save-abandoned-carts' ); ?>  <?php echo sprintf(
+																	/* translators: %1$s - Link start, %2$s - Link end */
+																	esc_html__( 'Look here to see advanced %1$stemplate customization%2$s options.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'templates', 'wp_template_customization' ) ) .'" target="_blank">', '</a>'
+																); ?>
 															</p>
 														</div>
 														<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9<?php if($include_image){ echo ' cartbounty-checked-parent'; }?>">
@@ -1714,7 +1727,7 @@ class CartBounty_Admin{
 																					<img src="<?php echo esc_url( plugins_url( 'assets/template-light.svg', __FILE__ ) ) ; ?>" title="<?php esc_attr_e('Light', 'woo-save-abandoned-carts'); ?>" alt="<?php esc_attr_e('Light', 'woo-save-abandoned-carts'); ?>"/>
 																				</i>
 																			</em>
-																			<input id="cartbounty-template-light-<?php echo esc_attr( $key ); ?>" class="cartbounty-radiobutton" type="radio" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][template]" value="1" <?php echo $this->disable_field(); ?> checked="" autocomplete="off" />
+																			<input id="cartbounty-template-light-<?php echo esc_attr( $key ); ?>" class="cartbounty-radiobutton" type="radio" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][template]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> checked="" autocomplete="off" />
 																			<?php esc_html_e('Light', 'woo-save-abandoned-carts'); ?>
 																		</label>
 																	</div>
@@ -1757,24 +1770,24 @@ class CartBounty_Admin{
 																</p>
 																<div class="cartbounty-colors">
 																	<label for="cartbounty-template-main-color"><?php esc_html_e('Main:', 'woo-save-abandoned-carts'); ?></label>
-																	<input id="cartbounty-template-main-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][main_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $main_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+																	<input id="cartbounty-template-main-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][main_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $main_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 																</div>
 																<div class="cartbounty-colors">
 																	<label for="cartbounty-template-inverse-color"><?php esc_html_e('Button:', 'woo-save-abandoned-carts'); ?></label>
-																	<input id="cartbounty-template-button-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][button_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $button_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+																	<input id="cartbounty-template-button-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][button_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $button_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 																</div>
 																<div class="cartbounty-colors">
 																	<label for="cartbounty-template-text-color"><?php esc_html_e('Text:', 'woo-save-abandoned-carts'); ?></label>
-																	<input id="cartbounty-template-text-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][text_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $text_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+																	<input id="cartbounty-template-text-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][text_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $text_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 																</div>
 																<div class="cartbounty-colors">
 																	<label for="cartbounty-template-background-color"><?php esc_html_e('Backdrop:', 'woo-save-abandoned-carts'); ?></label>
-																	<input id="cartbounty-template-background-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][background_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $background_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+																	<input id="cartbounty-template-background-color-<?php echo esc_attr( $key ); ?>" type="text" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][background_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $background_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 																</div>
 															</div>
 															<div class="cartbounty-settings-group cartbounty-toggle <?php if($include_image){ echo ' cartbounty-checked'; }?>">
 																<label for="cartbounty-automation-include-image-<?php echo esc_attr( $key ); ?>" class="cartbounty-switch cartbounty-control-visibility">
-																	<input id="cartbounty-automation-include-image-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][include_image]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $include_image, false ); ?> autocomplete="off" />
+																	<input id="cartbounty-automation-include-image-<?php echo esc_attr( $key ); ?>" class="cartbounty-checkbox" type="checkbox" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][include_image]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $include_image, false ); ?> autocomplete="off" />
 																	<span class="cartbounty-slider round"></span>
 																</label>
 																<label for="cartbounty-automation-include-image-<?php echo esc_attr( $key ); ?>"><?php esc_html_e('Include image', 'woo-save-abandoned-carts'); ?></label>
@@ -1795,12 +1808,12 @@ class CartBounty_Admin{
 																		<?php if($image):?>
 																			<img src="<?php echo esc_url( $image[0] ); ?>" />
 																		<?php else: ?>
-																			<input type="button" value="<?php esc_attr_e('Add a custom image', 'woo-save-abandoned-carts'); ?>" class="cartbounty-button button-secondary button" <?php echo $this->disable_field(); ?> />
+																			<input type="button" value="<?php esc_attr_e('Add a custom image', 'woo-save-abandoned-carts'); ?>" class="cartbounty-button button-secondary button" <?php disabled( !empty( $this->disable_field() ) ); ?> />
 																		<?php endif;?>
 																	</p>
 																	<a href="#" id="cartbounty-remove-custom-image-<?php echo esc_attr( $key ); ?>" class="cartbounty-remove-image" data-automation="<?php echo esc_attr( $key ); ?>" <?php if(!$image){echo 'style="display:none"';}?>></a>
 																</div>
-																<input id="cartbounty-custom-image-<?php echo esc_attr( $key ); ?>" type="hidden" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][main_image]" value="<?php if($main_image){echo esc_attr( $main_image );}?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+																<input id="cartbounty-custom-image-<?php echo esc_attr( $key ); ?>" type="hidden" name="cartbounty_automation_steps[<?php echo esc_attr( $key ); ?>][main_image]" value="<?php if($main_image){echo esc_attr( $main_image );}?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 															</div>
 														</div>
 													</div>
@@ -1819,7 +1832,7 @@ class CartBounty_Admin{
 																</label>
 																<label for="cartbounty-automation-generate-coupon" class="cartbounty-unavailable"><?php esc_html_e('Generate coupon', 'woo-save-abandoned-carts'); ?></label>
 																<p class='cartbounty-additional-information'>
-																	<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'generate_coupon' ); ?></i>
+																	<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'generate_coupon' ) ); ?></i>
 																</p>
 															</div>
 															<div class="cartbounty-settings-group">
@@ -1839,14 +1852,14 @@ class CartBounty_Admin{
 														<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9">
 															<div class="cartbounty-settings-group">
 																<h4><?php esc_html_e('Preview', 'woo-save-abandoned-carts'); ?></h4>
-																<button type="button" class='cartbounty-button button-secondary cartbounty-progress cartbounty-preview-email' data-automation='<?php echo esc_attr( $key ); ?>' data-nonce='<?php echo esc_attr( $preview_email_nonce ); ?>' <?php echo $this->disable_field(); ?>><?php esc_html_e('Preview email', 'woo-save-abandoned-carts'); ?></button>
-																<?php echo $this->output_modal_container( $key ); ?>
+																<button type="button" class='cartbounty-button button-secondary cartbounty-progress cartbounty-preview-email' data-automation='<?php echo esc_attr( $key ); ?>' data-nonce='<?php echo esc_attr( $preview_email_nonce ); ?>' <?php disabled( !empty( $this->disable_field() ) ); ?>><?php esc_html_e('Preview email', 'woo-save-abandoned-carts'); ?></button>
+																<?php echo wp_kses( $this->output_modal_container( $key ), $this->get_allowed_html( 'modal' ) ); ?>
 															</div>
 															<div class="cartbounty-settings-group">
 																<label for="cartbounty-send-test"><?php esc_html_e('Send a test email to', 'woo-save-abandoned-carts'); ?></label>
 																<div class="cartbounty-input-with-button">
-																	<input id="cartbounty-send-test-<?php echo esc_attr( $key ); ?>" class="cartbounty-text cartbounty-disable-submit" type="email"  placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php echo $this->disable_field(); ?> />
-																	<button type="button" class='cartbounty-button button-secondary cartbounty-progress cartbounty-send-email' data-automation='<?php echo esc_attr( $key ); ?>' data-nonce='<?php echo esc_attr( $test_email_nonce ); ?>' <?php echo $this->disable_field(); ?>><?php esc_html_e('Send', 'woo-save-abandoned-carts'); ?></button>
+																	<input id="cartbounty-send-test-<?php echo esc_attr( $key ); ?>" class="cartbounty-text cartbounty-disable-submit" type="email"  placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php disabled( !empty( $this->disable_field() ) ); ?> />
+																	<button type="button" class='cartbounty-button button-secondary cartbounty-progress cartbounty-send-email' data-automation='<?php echo esc_attr( $key ); ?>' data-nonce='<?php echo esc_attr( $test_email_nonce ); ?>' <?php disabled( !empty( $this->disable_field() ) ); ?>><?php esc_html_e('Send', 'woo-save-abandoned-carts'); ?></button>
 																</div>
 															</div>
 														</div>
@@ -1854,7 +1867,7 @@ class CartBounty_Admin{
 												</div>
 											</div>
 										<?php }} ?>
-										<div class="cartbounty-step<?php esc_attr( $wordpress->check_if_accessible( 3 ) ); ?> cartbounty-step-unavailable" data-automation-step="3">
+										<div class="cartbounty-step<?php $wordpress->check_if_accessible( 3 ); ?> cartbounty-step-unavailable" data-automation-step="3">
 											<div class="cartbounty-step-opener">
 												<div class="cartbounty-row">
 													<div class="cartbounty-titles-column cartbounty-col-xs-12 cartbounty-col-sm-4 cartbounty-col-lg-3">
@@ -1862,7 +1875,10 @@ class CartBounty_Admin{
 														<div class="cartbounty-automation-name">
 															<h3><?php echo esc_html( $wordpress->get_defaults( 'name', 3 ) ); ?></h3>
 															<p><?php $time_interval_name = $this->get_interval_data( 'cartbounty_automation_steps', 3, $just_selected_value = true );
-																echo sprintf( esc_html__('Sends after %s', 'woo-save-abandoned-carts'), esc_html( $time_interval_name ) );?></p>
+																echo sprintf(
+																	/* translators: %s - Time interval before sending the reminder, e.g. 2 hours */
+																	esc_html__( 'Sends after %s', 'woo-save-abandoned-carts' ), esc_html( $time_interval_name )
+																);?></p>
 															<div class="cartbounty-automation-status">
 																<span class="status inactive"><?php esc_html_e( 'Disabled', 'woo-save-abandoned-carts' ); ?></span>
 															</div>
@@ -1963,15 +1979,15 @@ class CartBounty_Admin{
 						<div class="cartbounty-settings-column cartbounty-col-sm-8 cartbounty-col-lg-9">
 							<div class="cartbounty-settings-group">
 								<label for="cartbounty-automation-from-name"><?php esc_html_e('"From" name', 'woo-save-abandoned-carts'); ?></label>
-								<input id="cartbounty-automation-from-name" class="cartbounty-text" type="text" name="cartbounty_automation_settings[from_name]" value="<?php echo $this->sanitize_field( $settings['from_name'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'blogname' ) );?>" <?php echo $this->disable_field(); ?> />
+								<input id="cartbounty-automation-from-name" class="cartbounty-text" type="text" name="cartbounty_automation_settings[from_name]" value="<?php echo esc_attr( $this->sanitize_field( $settings['from_name'] ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'blogname' ) );?>" <?php disabled( !empty( $this->disable_field() ) ); ?> />
 							</div>
 							<div class="cartbounty-settings-group">
 								<label for="cartbounty-automation-from-email"><?php esc_html_e('"From" email', 'woo-save-abandoned-carts'); ?></label>
-								<input id="cartbounty-automation-from-email" class="cartbounty-text" type="email" name="cartbounty_automation_settings[from_email]" value="<?php echo sanitize_email( $settings['from_email'] ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php echo $this->disable_field(); ?> />
+								<input id="cartbounty-automation-from-email" class="cartbounty-text" type="email" name="cartbounty_automation_settings[from_email]" value="<?php echo esc_attr( sanitize_email( $settings['from_email'] ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) );?>" <?php disabled( !empty( $this->disable_field() ) ); ?> />
 							</div>
 							<div class="cartbounty-settings-group">
 								<label for="cartbounty-automation-reply-email"><?php esc_html_e('Reply-to address', 'woo-save-abandoned-carts'); ?></label>
-								<input id="cartbounty-automation-reply-email" class="cartbounty-text" type="email" name="cartbounty_automation_settings[reply_email]" value="<?php echo sanitize_email( $settings['reply_email'] ); ?>" <?php echo $this->disable_field(); ?> />
+								<input id="cartbounty-automation-reply-email" class="cartbounty-text" type="email" name="cartbounty_automation_settings[reply_email]" value="<?php echo esc_attr( sanitize_email( $settings['reply_email'] ) ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> />
 							</div>
 						</div>
 					</div>
@@ -1984,9 +2000,8 @@ class CartBounty_Admin{
 							echo "<button type='submit' class='cartbounty-button button-primary cartbounty-progress'>". esc_html__('Save settings', 'woo-save-abandoned-carts') ."</button>";
 						}
 						if($wordpress->automation_enabled()){
-							echo $this->display_force_sync_button( $active_section );
-						}
-						?>
+							echo wp_kses( $this->display_force_sync_button( $active_section ), $this->get_allowed_html( 'notice' ) );
+						}?>
 					</div>
 				</form>
 
@@ -2002,9 +2017,9 @@ class CartBounty_Admin{
 
 				<div class="cartbounty-section-intro">
 					<?php echo sprintf(
-						/* translators: %s - Link */
-						 esc_html__('With the help of Exit Intent, you can capture even more abandoned carts by displaying a message including an email or phone field that the customer can fill to save his shopping cart. You can even offer to send a discount code. Please note that the Exit Intent will only be showed to unregistered users once every 60 minutes after they have added an item to their cart and try to leave your store. Learn how to %scustomize contents%s of Exit Intent popup.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'exit-intent-popup-technology', 'ei_modify_content' ) ) .'" target="_blank" title="'. esc_html__( 'How to customize contents of Exit Intent', 'woo-save-abandoned-carts' ) .'">', '</a>' );
-					?>
+						/* translators: %1$s - Link start, %2$s - Link end */
+						esc_html__( 'With the help of Exit Intent, you can capture even more abandoned carts by displaying a message including an email or phone field that the customer can fill to save his shopping cart. You can even offer to send a discount code. Please note that the Exit Intent will only be showed to unregistered users once every 60 minutes after they have added an item to their cart and try to leave your store. Learn how to %1$scustomize contents%2$s of Exit Intent popup.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'exit-intent-popup-technology', 'ei_modify_content' ) ) .'" target="_blank" title="'. esc_attr__( 'How to customize contents of Exit Intent', 'woo-save-abandoned-carts' ) .'">', '</a>'
+					); ?>
 				</div>
 				<form method="post" action="options.php">
 					<?php 
@@ -2032,7 +2047,7 @@ class CartBounty_Admin{
 						<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9<?php if($ei_status){ echo ' cartbounty-checked-parent'; }?>">
 							<div class="cartbounty-settings-group cartbounty-toggle">
 								<label for="cartbounty-exit-intent-status" class="cartbounty-switch cartbounty-control-visibility">
-									<input id="cartbounty-exit-intent-status" class="cartbounty-checkbox" type="checkbox" name="cartbounty_exit_intent_settings[status]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $ei_status, false ); ?> autocomplete="off" />
+									<input id="cartbounty-exit-intent-status" class="cartbounty-checkbox" type="checkbox" name="cartbounty_exit_intent_settings[status]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $ei_status, false ); ?> autocomplete="off" />
 									<span class="cartbounty-slider round"></span>
 								</label>
 								<label for="cartbounty-exit-intent-status" class="cartbounty-control-visibility"><?php esc_html_e('Enable Exit Intent', 'woo-save-abandoned-carts'); ?></label>
@@ -2044,7 +2059,7 @@ class CartBounty_Admin{
 								</label>
 								<label for="cartbounty-exit-intent-mobile-status" class="cartbounty-unavailable"><?php esc_html_e('Enable mobile Exit Intent', 'woo-save-abandoned-carts'); ?></label>
 								<p class='cartbounty-additional-information'>
-									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'exit_intent_mobile' ); ?></i>
+									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'exit_intent_mobile' ) ); ?></i>
 								</p>
 							</div>
 							<div class="cartbounty-settings-group">
@@ -2065,7 +2080,7 @@ class CartBounty_Admin{
 										<?php esc_html_e('Both', 'woo-save-abandoned-carts'); ?>
 								</label>
 								<p class='cartbounty-additional-information'>
-									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'exit_intent_phone_or_email' ); ?></i>
+									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'exit_intent_phone_or_email' ) ); ?></i>
 								</p>
 							</div>
 							<div class="cartbounty-settings-group">
@@ -2077,7 +2092,7 @@ class CartBounty_Admin{
 							<div class="cartbounty-settings-group">
 								<label for="cartbounty-exit-intent-content"><?php esc_html_e('Content', 'woo-save-abandoned-carts'); ?></label>
 								<div class="cartbounty-content-creation cartbounty-flex">
-									<textarea id="cartbounty-exit-intent-content" class="cartbounty-text" name="cartbounty_exit_intent_settings[content]" placeholder="<?php echo esc_attr( $this->get_tools_defaults('content', 'exit_intent') ); ?>" rows="4"><?php echo $this->sanitize_field( $ei_content ); ?></textarea><?php $this->add_emojis(); ?>
+									<textarea id="cartbounty-exit-intent-content" class="cartbounty-text" name="cartbounty_exit_intent_settings[content]" placeholder="<?php echo esc_attr( $this->get_tools_defaults('content', 'exit_intent') ); ?>" rows="4"><?php echo esc_textarea( $this->sanitize_field( $ei_content ) ); ?></textarea><?php $this->add_emojis(); ?>
 								</div>
 							</div>
 						</div>
@@ -2100,7 +2115,7 @@ class CartBounty_Admin{
 													<img src="<?php echo esc_url( plugins_url( 'assets/exit-intent-form.svg', __FILE__ ) ); ?>" title="<?php esc_attr_e('Appear in center', 'woo-save-abandoned-carts'); ?>" alt="<?php esc_attr_e('Appear in center', 'woo-save-abandoned-carts'); ?>"/>
 												</i>
 											</em>
-											<input id="cartbounty-radiobutton-center" class="cartbounty-radiobutton" type="radio" name="cartbounty_exit_intent_settings[style]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $ei_style, false ); ?> autocomplete="off" />
+											<input id="cartbounty-radiobutton-center" class="cartbounty-radiobutton" type="radio" name="cartbounty_exit_intent_settings[style]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $ei_style, false ); ?> autocomplete="off" />
 											<?php esc_html_e('Appear in center', 'woo-save-abandoned-carts'); ?>
 										</label>
 									</div>
@@ -2141,11 +2156,11 @@ class CartBounty_Admin{
 								</p>
 								<div class="cartbounty-colors">
 									<label for="cartbounty-exit-intent-main-color"><?php esc_html_e('Main:', 'woo-save-abandoned-carts'); ?></label>
-									<input id="cartbounty-exit-intent-main-color" type="text" name="cartbounty_exit_intent_settings[main_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $ei_main_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+									<input id="cartbounty-exit-intent-main-color" type="text" name="cartbounty_exit_intent_settings[main_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $ei_main_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 								</div>
 								<div class="cartbounty-colors">
 									<label for="cartbounty-exit-intent-inverse-color"><?php esc_html_e('Inverse:', 'woo-save-abandoned-carts'); ?></label>
-									<input id="cartbounty-exit-intent-inverse-color" type="text" name="cartbounty_exit_intent_settings[inverse_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $ei_inverse_color ); ?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+									<input id="cartbounty-exit-intent-inverse-color" type="text" name="cartbounty_exit_intent_settings[inverse_color]" class="cartbounty-color-picker cartbounty-text" value="<?php echo esc_attr( $ei_inverse_color ); ?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 								</div>
 							</div>
 							<div class="cartbounty-settings-group">
@@ -2164,17 +2179,17 @@ class CartBounty_Admin{
 										<?php if($image):?>
 											<img src="<?php echo esc_url( $image[0] ); ?>" />
 										<?php else: ?>
-											<input type="button" value="<?php esc_attr_e('Add a custom image', 'woo-save-abandoned-carts'); ?>" class="cartbounty-button button-secondary button" <?php echo $this->disable_field(); ?> />
+											<input type="button" value="<?php esc_attr_e('Add a custom image', 'woo-save-abandoned-carts'); ?>" class="cartbounty-button button-secondary button" <?php disabled( !empty( $this->disable_field() ) ); ?> />
 										<?php endif;?>
 									</p>
 									<a href="#" id="cartbounty-remove-custom-image" class="cartbounty-remove-image" <?php if(!$image){echo 'style="display:none"';}?>></a>
 								</div>
-								<input id="cartbounty-custom-image" type="hidden" name="cartbounty_exit_intent_settings[image]" value="<?php if($ei_image){echo esc_attr( $ei_image );}?>" <?php echo $this->disable_field(); ?> autocomplete="off" />
+								<input id="cartbounty-custom-image" type="hidden" name="cartbounty_exit_intent_settings[image]" value="<?php if($ei_image){echo esc_attr( $ei_image );}?>" <?php disabled( !empty( $this->disable_field() ) ); ?> autocomplete="off" />
 							</div>
 						</div>
 					</div>
 					<div class="cartbounty-row">
-						<?php echo $this->display_instant_coupon_settings( 'exit-intent' ); ?>
+						<?php echo wp_kses( $this->display_instant_coupon_settings( 'exit-intent' ), $this->get_allowed_html( 'report' ) ); ?>
 					</div>
 					<div class="cartbounty-row">
 						<div class="cartbounty-titles-column cartbounty-col-sm-12 cartbounty-col-md-4 cartbounty-col-lg-3">
@@ -2186,7 +2201,7 @@ class CartBounty_Admin{
 						<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9">
 							<div class="cartbounty-settings-group cartbounty-toggle<?php if($ei_test_mode){ echo ' cartbounty-checked'; }?>">
 								<label for="cartbounty-exit-intent-test-mode" class="cartbounty-switch cartbounty-control-visibility">
-									<input id="cartbounty-exit-intent-test-mode" class="cartbounty-checkbox" type="checkbox" name="cartbounty_exit_intent_settings[test_mode]" value="1" <?php echo $this->disable_field(); ?> <?php echo checked( 1, $ei_test_mode, false ); ?> autocomplete="off" />
+									<input id="cartbounty-exit-intent-test-mode" class="cartbounty-checkbox" type="checkbox" name="cartbounty_exit_intent_settings[test_mode]" value="1" <?php disabled( !empty( $this->disable_field() ) ); ?> <?php echo checked( 1, $ei_test_mode, false ); ?> autocomplete="off" />
 									<span class="cartbounty-slider round"></span>
 								</label>
 								<label for="cartbounty-exit-intent-test-mode" class="cartbounty-control-visibility"><?php esc_html_e('Enable test mode', 'woo-save-abandoned-carts'); ?></label>
@@ -2217,9 +2232,9 @@ class CartBounty_Admin{
 
 				<div class="cartbounty-section-intro">
 					<?php echo sprintf(
-						/* translators: %s - Link */
-						 esc_html__('Try saving more recoverable abandoned carts by enabling Early capture to collect customer’s email or phone right after the "Add to cart" button is clicked. You can also enable mandatory input to make sure guest visitors are not able to add anything to their carts until a valid email or phone is provided. Please note that Early capture will only be presented to unregistered visitors once every 60 minutes. Learn how to %scustomize contents%s of Early capture request.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'early-capture-add-to-cart-popup', 'ec_modify_content' ) ) .'" target="_blank" title="'. esc_html__( 'How to customize contents of Early capture', 'woo-save-abandoned-carts' ) .'">', '</a>' );
-					?>
+						/* translators: %1$s - Link start, %2$s - Link end */
+						esc_html__( 'Try saving more recoverable abandoned carts by enabling Early capture to collect customer’s email or phone right after the "Add to cart" button is clicked. You can also enable mandatory input to make sure guest visitors are not able to add anything to their carts until a valid email or phone is provided. Please note that Early capture will only be presented to unregistered visitors once every 60 minutes. Learn how to %1$scustomize contents%2$s of Early capture request.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'early-capture-add-to-cart-popup', 'ec_modify_content' ) ) .'" target="_blank" title="'. esc_attr__( 'How to customize contents of Early capture', 'woo-save-abandoned-carts' ) .'">', '</a>'
+					); ?>
 				</div>
 				<form>
 					<div class="cartbounty-row">
@@ -2237,7 +2252,7 @@ class CartBounty_Admin{
 								</label>
 								<label for="cartbounty-early-capture-status" class="cartbounty-unavailable"><?php esc_html_e('Enable Early capture', 'woo-save-abandoned-carts'); ?></label>
 								<p class='cartbounty-additional-information'>
-									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'early_capture_enable' ); ?></i>
+									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'early_capture_enable' ) ); ?></i>
 								</p>
 							</div>
 							<div class="cartbounty-settings-group cartbounty-toggle">
@@ -2339,7 +2354,7 @@ class CartBounty_Admin{
 						</div>
 					</div>
 					<div class="cartbounty-row">
-						<?php echo $this->display_instant_coupon_settings( 'early-capture' ); ?>
+						<?php echo wp_kses( $this->display_instant_coupon_settings( 'early-capture' ), $this->get_allowed_html( 'report' ) ); ?>
 					</div>
 					<div class="cartbounty-row">
 						<div class="cartbounty-titles-column cartbounty-col-sm-12 cartbounty-col-md-4 cartbounty-col-lg-3">
@@ -2378,9 +2393,9 @@ class CartBounty_Admin{
 				}?>
 
 				<div class="cartbounty-section-intro">
-					<?php echo esc_html__( "Decrease shopping cart abandonment by grabbing customer attention and returning them to your store after they have switched to a new browser tab with Tab notification.", 'woo-save-abandoned-carts') . ' ' . sprintf( 
-						/* translators: %s - Link */
-						esc_html__( "Remind your customers that their shopping cart is craving for some love and attention :). Learn more about %sTab notification%s.", 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'dynamic-browser-tab-notification', 'tn_learn_more' ) ) .'" target="_blank" title="'. esc_html__( 'Tab notification', 'woo-save-abandoned-carts' ) .'">', '</a>'
+					<?php echo esc_html__( 'Decrease shopping cart abandonment by grabbing customer attention and returning them to your store after they have switched to a new browser tab with Tab notification.', 'woo-save-abandoned-carts' ) . ' ' . sprintf(
+						/* translators: %1$s - Link start, %2$s - Link end */
+						esc_html__( 'Remind your customers that their shopping cart is craving for some love and attention :). Learn more about %1$sTab notification%2$s.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . 'dynamic-browser-tab-notification', 'tn_learn_more' ) ) .'" target="_blank" title="'. esc_attr__( 'Tab notification', 'woo-save-abandoned-carts' ) .'">', '</a>'
 					); ?>
 				</div>
 				<form>
@@ -2399,7 +2414,7 @@ class CartBounty_Admin{
 								</label>
 								<label for="cartbounty-tab-notification-status" class="cartbounty-unavailable"><?php esc_html_e('Enable Tab notification', 'woo-save-abandoned-carts'); ?></label>
 								<p class='cartbounty-additional-information'>
-									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'tab_notification_enable' ); ?></i>
+									<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'tab_notification_enable' ) ); ?></i>
 								</p>
 							</div>
 							<div class="cartbounty-settings-group cartbounty-toggle">
@@ -2415,7 +2430,10 @@ class CartBounty_Admin{
 							<div class="cartbounty-settings-group">
 								<label for="cartbounty_tab_notification_interval"><?php esc_html_e( 'Notification interval', 'woo-save-abandoned-carts' ); ?></label>
 								<select id="cartbounty_tab_notification_interval" class="cartbounty-select" disabled autocomplete="off">
-									<option><?php echo sprintf( esc_html( _n( '%s second', '%s seconds', 2, 'woo-save-abandoned-carts' ) ), 2 )?></option>
+									<option><?php echo sprintf(
+										/* translators: %s - Number of seconds */
+										esc_html( _n( '%s second', '%s seconds', 2, 'woo-save-abandoned-carts' ) ), 2
+									); ?></option>
 								</select>
 							</div>
 						</div>
@@ -2441,7 +2459,7 @@ class CartBounty_Admin{
 								</label>
 								<label for="cartbounty-tab-notification-favicon-status" class="cartbounty-unavailable"><?php esc_html_e('Enable Favicon change', 'woo-save-abandoned-carts'); ?></label>
 								<p class='cartbounty-additional-information'>
-									<?php esc_html_e('A Favicon is a small image displayed next to the page title in the browser tab.', 'woo-save-abandoned-carts'); ?> <i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'tab_notification_favicon_enable' ); ?></i>
+									<?php esc_html_e('A Favicon is a small image displayed next to the page title in the browser tab.', 'woo-save-abandoned-carts'); ?> <i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'tab_notification_favicon_enable' ) ); ?></i>
 								</p>
 							</div>
 						</div>
@@ -2699,7 +2717,7 @@ class CartBounty_Admin{
 					sprintf(
 					/* translators: %1$s - Plugin name, %2$s - Link start, %3$s - Link end */
 					esc_html__( 'Please try disabling and enabling %1$s plugin. If this notice does not go away after that, please %2$sget in touch with us%3$s.', 'woo-save-abandoned-carts' ), esc_html( CARTBOUNTY_ABBREVIATION ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_SUPPORT_LINK, 'wp_cron_disabled' ) ) .'" target="_blank">', '</a>' );
-				echo $this->get_notice_output( $message, $handle = '', 'warning' );
+				echo wp_kses_post( $this->get_notice_output( $message, '', 'warning' ) );
 			}
 		}
 
@@ -2709,7 +2727,7 @@ class CartBounty_Admin{
 			if( DISABLE_WP_CRON == true ){
 				$handle = 'cron_warning';
 				$message = esc_html__( "WP Cron has been disabled. Several WordPress core features, such as checking for updates or sending notifications utilize this function. Please enable it or contact your system administrator to help you with this.", 'woo-save-abandoned-carts' );
-				echo $this->get_notice_output( $message, $handle, $class = 'warning', true, 'close' );
+				echo wp_kses_post( $this->get_notice_output( $message, $handle, $class = 'warning', true, 'close' ) );
 			}
 		}
 	}
@@ -2764,11 +2782,12 @@ class CartBounty_Admin{
 		if( !empty( $active_unsupported_plugins ) ){
 			$handle = 'cartbounty_unsupported_plugin_notice';
 			$total = count( $active_unsupported_plugins );
-			$unsupported_plugins_list = implode( ' ' . __('and') . ' ', array_filter( array_merge( array( implode( ', ', array_slice( $active_unsupported_plugins, 0, -1 ) ) ), array_slice( $active_unsupported_plugins, -1 ) ), 'strlen')); //Join plugins with commas and the last two elements with "and"
+			$unsupported_plugins_list = implode( ' ' . esc_html__( 'and', 'woo-save-abandoned-carts' ) . ' ', array_filter( array_merge( array( implode( ', ', array_slice( $active_unsupported_plugins, 0, -1 ) ) ), array_slice( $active_unsupported_plugins, -1 ) ), 'strlen')); //Join plugins with commas and the last two elements with "and"
+			
 			$message = sprintf(
-				/* translators: %s - Single or multiple plugin names */
-				wp_kses( _n( 'You are using %s. The Free version of %s does not support saving all options this plugin adds.', 'You are using %s. The Free version of %s does not support saving all options these plugins add.', esc_html( $total ), 'woo-save-abandoned-carts' ), 'data' ), $unsupported_plugins_list, esc_html( CARTBOUNTY_ABBREVIATION ) ) . '<br/>' . $this->display_unavailable_notice( 'unsupported_plugins' );
-			echo $this->get_notice_output( $message, $handle, 'notice', true, 'close', $user_specific = true );
+				/* translators: %1$s - Single or multiple unsupported plugin names, %2$s - CartBounty plugin name */
+				wp_kses( _n( 'You are using %1$s. The Free version of %2$s does not support saving all options this plugin adds.', 'You are using %1$s. The Free version of %2$s does not support saving all options these plugins add.', $total, 'woo-save-abandoned-carts' ), 'data' ), $unsupported_plugins_list, esc_html( CARTBOUNTY_ABBREVIATION ) ) . '<br/>' . $this->display_unavailable_notice( 'unsupported_plugins' );
+			echo wp_kses_post( $this->get_notice_output( $message, $handle, 'notice', true, 'close', $user_specific = true ) );
 		}
 	}
 
@@ -2866,6 +2885,7 @@ class CartBounty_Admin{
 		}
 
 		//Retrieve from database rows that have not been emailed and are older than 60 minutes
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Requires current notification status from CartBounty's custom table.
 		$cart_count = $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(id)
@@ -2899,11 +2919,11 @@ class CartBounty_Admin{
 			$subject = '['.$blog_name.'] '. esc_html( _n('Bounty! Cart recovered! 🤟', 'Bounty! Carts recovered! 🤑', $cart_count, 'woo-save-abandoned-carts') );
 			$heading = esc_html( _n('Cart recovered! 🤟', 'Carts recovered! 🤑', $cart_count, 'woo-save-abandoned-carts') );
 			$content = sprintf(
-			/* translators: %1$d - Abandoned cart count, %2$s - Plugin name */
-			esc_html( _n('Excellent, you have recovered an abandoned cart using %2$s.', 'Amazing, you have recovered %1$d abandoned carts using %2$s.', $cart_count, 'woo-save-abandoned-carts') ), esc_html( $cart_count ), esc_html( CARTBOUNTY_ABBREVIATION ) );
+			/* translators: %1$d - Recovered cart count, %2$s - Plugin name */
+			esc_html( _n( 'Excellent, you have recovered %1$d abandoned cart using %2$s.', 'Amazing, you have recovered %1$d abandoned carts using %2$s.', $cart_count, 'woo-save-abandoned-carts' ) ), $cart_count, esc_html( CARTBOUNTY_ABBREVIATION ) );
 			$content .= ' ' . sprintf(
-			/* translators: %s - Link tags */
-			esc_html__('Please use %sthis link%s to see full information about your carts.', 'woo-save-abandoned-carts'), '<a href="' . esc_url( $admin_link ) . '">', '</a>');
+			/* translators: %1$s - Link start, %2$s - Link end */
+			esc_html__( 'Please use %1$sthis link%2$s to see full information about your carts.', 'woo-save-abandoned-carts' ), '<a href="' . esc_url( $admin_link ) . '">', '</a>' );
 			$button_color = '#20bca0';
 
 		}else{
@@ -2911,10 +2931,10 @@ class CartBounty_Admin{
 			$heading = esc_html( _n('New abandoned cart!', 'New abandoned carts!', $cart_count, 'woo-save-abandoned-carts') );
 			$content = sprintf(
 			/* translators: %1$d - Abandoned cart count, %2$s - Plugin name */
-			esc_html( _n('Great, you have saved a new recoverable abandoned cart using %2$s.', 'Congratulations, you have saved %1$d new recoverable abandoned carts using %2$s.', $cart_count, 'woo-save-abandoned-carts') ), esc_html( $cart_count ), esc_html( CARTBOUNTY_ABBREVIATION ) );
+			esc_html( _n( 'Great, you have saved %1$d new recoverable abandoned cart using %2$s.', 'Congratulations, you have saved %1$d new recoverable abandoned carts using %2$s.', $cart_count, 'woo-save-abandoned-carts' ) ), $cart_count, esc_html( CARTBOUNTY_ABBREVIATION ) );
 			$content .= ' ' . sprintf(
-			/* translators: %s - Link tags */
-			esc_html__('Please use %sthis link%s to see full information about your carts.', 'woo-save-abandoned-carts'), '<a href="' . esc_url( $admin_link ) . '">', '</a>');
+			/* translators: %1$s - Link start, %2$s - Link end */
+			esc_html__( 'Please use %1$sthis link%2$s to see full information about your carts.', 'woo-save-abandoned-carts' ), '<a href="' . esc_url( $admin_link ) . '">', '</a>' );
 			$button_color = '#aa88fc';
 		}
 
@@ -2924,8 +2944,8 @@ class CartBounty_Admin{
 		$footer_color = '#353535';
 		$border_color = '#e9e8e8';
 		$get_pro_text = sprintf(
-		/* translators: %s - Link tags */
-		esc_html__('Get %sCartBounty Pro%s to enable cart data preview above.', 'woo-save-abandoned-carts'), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'enable_admin_email_contents' ) ) .'">', '</a>');
+		/* translators: %1$s - Link start, %2$s - Link end */
+		esc_html__( 'Get %1$sCartBounty Pro%2$s to enable cart data preview above.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, 'enable_admin_email_contents' ) ) .'">', '</a>' );
 
 		$example_items = array(
 			plugins_url( 'assets/admin-notification-email-product-image-1.png', __FILE__ ),
@@ -2954,7 +2974,7 @@ class CartBounty_Admin{
 		);
 
 		ob_start();
-		echo $public->get_template( 'cartbounty-admin-email-notification.php', $args, false, plugin_dir_path( __FILE__ ) . '../templates/emails/');
+		$public->get_template( 'cartbounty-admin-email-notification.php', $args, false, plugin_dir_path( __FILE__ ) . '../templates/emails/');
 		$message = ob_get_contents();
 		ob_end_clean();
 
@@ -2975,6 +2995,7 @@ class CartBounty_Admin{
 		);
 
 		//Update mail_sent status to true with mail_status = 0 and are older than 60 minutes
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates notification status in CartBounty's custom table.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE $cart_table
@@ -3200,22 +3221,26 @@ class CartBounty_Admin{
 		if( $tab == 'carts' ){ //In case we are on Abandoned cart page
 			$review_bubble = $this->draw_bubble( 'review' );
 			$upgrade_bubble = $this->draw_bubble( 'upgrade' );
-			echo $content = $this->prepare_notice( 'review' );
-			echo $content = $this->prepare_notice( 'upgrade', false, 'bubble_upgrade' );
-			
-			if( $upgrade_bubble ){ //If we should display this bubble
-				echo $upgrade_bubble;
-			
-			}elseif( $review_bubble ){ //If we should display this bubble
-				echo $review_bubble;
 
+			echo wp_kses( $this->prepare_notice( 'review' ), $this->get_allowed_html( 'notice' ) );
+			echo wp_kses( $this->prepare_notice( 'upgrade', false, 'bubble_upgrade' ), $this->get_allowed_html( 'notice' ) );
+
+			if( $upgrade_bubble ){ //If we should display this bubble
+				//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JavaScript is generated and escaped inside draw_bubble().
+				echo $upgrade_bubble;
+
+			}elseif( $review_bubble ){ //If we should display this bubble
+				//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JavaScript is generated and escaped inside draw_bubble().
+				echo $review_bubble;
 			}
 
 		}elseif( $current_section == 'wordpress' ){
 			$steps_bubble = $this->draw_bubble( 'steps' );
-			echo $content = $this->prepare_notice( 'steps', false, 'bubble_steps' );
-			
+
+			echo wp_kses( $this->prepare_notice( 'steps', false, 'bubble_steps' ), $this->get_allowed_html( 'notice' ) );
+
 			if( $steps_bubble ){ //If we should display this bubble
+				//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JavaScript is generated and escaped inside draw_bubble().
 				echo $steps_bubble;
 			}
 		}
@@ -3236,7 +3261,7 @@ class CartBounty_Admin{
 			ob_start(); ?>
 			<script>
 				jQuery(document).ready(function($) {
-					var bubble = $(<?php echo "'". $notice_id ."'"; ?>);
+					var bubble = $(<?php echo wp_json_encode( $notice_id, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>);
 					var close = $('.cartbounty-close, .cartbounty-notice-done');
 					
 					//Function loads the bubble after a given time period in seconds	
@@ -3260,7 +3285,7 @@ class CartBounty_Admin{
 	 */
 	function handle_notices(){
 
-		if ( check_ajax_referer( 'notice_nonce', 'nonce', false ) == false ) { //If the request does not include our nonce security check, stop executing function
+		if( !$this->user_is_shop_manager() || check_ajax_referer( 'notice_nonce', 'nonce', false ) == false ){ //If the request does not include our nonce security check, stop executing function
 			wp_send_json_error(esc_html__( 'Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ) );
 		}
 
@@ -3386,6 +3411,7 @@ class CartBounty_Admin{
 		$where_sentence = $this->get_where_sentence( 'anonymous' );
 
 		//Deleting anonymous rows with empty cart contents from database first
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removes empty anonymous carts from CartBounty's custom table.
 		$anonymous_cart_count = $wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM $cart_table
@@ -3399,6 +3425,7 @@ class CartBounty_Admin{
 		$public->decrease_anonymous_cart_count( $anonymous_cart_count );
 
 		//Deleting recoverable abandoned carts without products
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removes empty carts from CartBounty's custom table.
 		$recoverable_empty_cart_count = $wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM $cart_table
@@ -3411,6 +3438,7 @@ class CartBounty_Admin{
 		//Updating ordered carts as ordered-deducted carts
 		//This way we can immediately decrease recoverable cart count and leave them with other abandoned carts
 		//This can be useful if we would like to search cart history to look if a specific coupon code has been used by a specific email address before
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates ordered cart status in CartBounty's custom table.
 		$ordered_cart_count = $wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$cart_table}
@@ -3426,6 +3454,7 @@ class CartBounty_Admin{
 		$public->decrease_recoverable_cart_count( $recoverable_empty_cart_count + $ordered_cart_count ); //Decreasing recoverable cart count by a number that consists of both ordered cart and recoverable empty cart counts
 
 		//Deleting ordered-deducted carts from database since they have never really been abandoned (user has added an item to cart and placed an order without abandoneding the cart)
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Removes expired ordered-deducted carts from CartBounty's custom table.
 		$ordered_deducted_cart_count = $wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM $cart_table
@@ -3463,6 +3492,7 @@ class CartBounty_Admin{
 		}
 
 		//Cleaning Cart data
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Clears cart data in CartBounty's custom table.
 		$update_result = $wpdb->query(
 			$wpdb->prepare(
 				"UPDATE $cart_table
@@ -3509,6 +3539,8 @@ class CartBounty_Admin{
 
 		if( $public->get_saved_cart_status( $cart, $ip_address = '', $ignore_cooldown = true ) == 'saved' ){ //If we have saved an abandoned cart for the user - go ahead and reset in case it has been abandoned or payment is still pending
 			$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
+			
+			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Resets saved cart data in CartBounty's custom table.
 			$updated_rows = $wpdb->query(
 				$wpdb->prepare(
 					"UPDATE $cart_table
@@ -3585,31 +3617,29 @@ class CartBounty_Admin{
 		$hash = '';
 		$id = '';
 
-		//Checking if GET argument is present in the link. If not, exit function
-		if (empty( $_GET['cartbounty'] )){
-			return;
-		}
-		
-		//Processing GET parameter from the link
-		$hash_id = sanitize_text_field($_GET['cartbounty']); //Getting and sanitizing GET value from the link
-		$parts = explode('-', $hash_id); //Splitting GET value into hash and ID
+		//Checking if GET argument is present in the link
+		if( empty( $_GET['cartbounty'] ) || !is_string( $_GET['cartbounty'] ) ) return;
+
+		//Processing and validating GET parameter from the link
+		$hash_id = sanitize_text_field( wp_unslash( $_GET['cartbounty'] ) );
+
+		if( !preg_match( '/\A([a-f0-9]{64})-([1-9][0-9]*)\z/', $hash_id, $parts ) ) return;
+
+		if( !isset( $parts[1], $parts[2] ) ) return;
+
+		$hash = $parts[1];
+		$id = $parts[2];
 		$step_nr = false;
 
-		if( isset( $parts[0] ) ){
-			$hash = $parts[0];
-		}
-
-		if( isset( $parts[1] ) ){
-			$id = $parts[1];
-		}
-
 		//Determine recovery step
-		if( isset( $_GET['step'] ) ){
-			$step_nr = $_GET['step'];
+		if( isset( $_GET['step'] ) && is_string( $_GET['step'] ) && is_numeric( $_GET['step'] ) ){
+			$step_nr = (int) $_GET['step'];
 		}
 
 		//Retrieve row from the abandoned cart table in order to check if hashes match
 		$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
+
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Requires current cart data when restoring an abandoned cart.
 		$row = $wpdb->get_row(
 			$wpdb->prepare(
 				"SELECT id, email, session_id, cart_contents, cart_meta
@@ -3623,23 +3653,38 @@ class CartBounty_Admin{
 
 		if( empty( $row ) ) return; //Exit function if no row found
 
-		//Checking if hashes match
-		$row_hash = hash_hmac('sha256', $row->email . $row->session_id, CARTBOUNTY_ENCRYPTION_KEY); //Building encrypted hash from the row
+		//Determine link action
+		$action = 'recover';
 
-		if( !hash_equals( $hash, $row_hash ) ) return; //If hashes do not match, exit function
+		if( isset( $_GET['cartbounty-unsubscribe'] ) ){
+			$action = 'unsubscribe';
+		}
+
+		//Checking if hashes match
+		$row_hash = $this->get_cart_link_hash( $row->email, $row->session_id, $row->id, $action );
+
+		if( !$row_hash || !hash_equals( $row_hash, $hash ) ) return;
 
 		//If we have received an Unsubscribe request - stop restoring cart and unsubscribe user instead
 		if( isset( $_GET['cartbounty-unsubscribe'] ) ){
 			$wordpress = $this->wordpress();
 			$wordpress->unsubscribe_user( $id, $step_nr );
-			wp_die( esc_html__('You have successfully unsubscribed from further emails about your shopping cart.', 'woo-save-abandoned-carts'), esc_html__( 'Successfully unsubscribed', 'woo-save-abandoned-carts'), $args = array( 'link_url' => get_site_url(), 'link_text' => esc_html__( 'Return to store', 'woo-save-abandoned-carts') ) );
+
+			wp_die(
+				esc_html__( 'You have successfully unsubscribed from further emails about your shopping cart.', 'woo-save-abandoned-carts' ),
+				esc_html__( 'Successfully unsubscribed', 'woo-save-abandoned-carts' ),
+				array(
+					'link_url'	=> esc_url( get_site_url() ),
+					'link_text'	=> esc_html__( 'Return to store', 'woo-save-abandoned-carts' )
+				)
+			);
 		}
 
 		$this->build_cart( $row ); //Restore cart with previous products
 
 		//Redirecting user to Checkout page
 		$checkout_url = wc_get_checkout_url();
-		wp_redirect( $checkout_url, '303' );
+		wp_safe_redirect( $checkout_url, 303 );
 		exit();
 	}
 
@@ -3838,19 +3883,19 @@ class CartBounty_Admin{
 		$interval = $this->convert_milliseconds_to_minutes( $interval );
 
 		//Calculating time intervals
-		$datetime = current_time( 'mysql', true );
+		$datetime = time();
 		$date_format = 'Y-m-d H:i:s';
 
 		return array(
-			'cart_abandoned' 			=> date( $date_format, strtotime( '-' . $waiting_time . ' minutes', strtotime( $datetime ) ) ),
-			'cart_recovered' 			=> date( $date_format, strtotime( '-30 seconds', strtotime( $datetime ) ) ),
-			'old_cart' 					=> date( $date_format, strtotime( '-' . CARTBOUNTY_NEW_NOTICE . ' minutes', strtotime( $datetime ) ) ),
-			'ten_minutes' 				=> date( $date_format, strtotime( '-10 minutes', strtotime( $datetime ) ) ),
-			'two_hours' 				=> date( $date_format, strtotime( '-2 hours', strtotime( $datetime ) ) ),
-			'day' 						=> date( $date_format, strtotime( '-1 day', strtotime( $datetime ) ) ),
-			'week' 						=> date( $date_format, strtotime( '-7 days', strtotime( $datetime ) ) ),
-			'wp_step_send_period' 		=> date( $date_format, strtotime( '-' . $interval . ' minutes', strtotime( $datetime ) ) ),
-			'maximum_sync_period'		=> date( $date_format, strtotime( '-' . CARTBOUNTY_MAX_SYNC_PERIOD . ' days', strtotime( $datetime ) ) )
+			'cart_abandoned'			=> gmdate( $date_format, $datetime - $waiting_time * MINUTE_IN_SECONDS ),
+			'cart_recovered'			=> gmdate( $date_format, $datetime - 30 ),
+			'old_cart'					=> gmdate( $date_format, $datetime - CARTBOUNTY_NEW_NOTICE * MINUTE_IN_SECONDS ),
+			'ten_minutes'				=> gmdate( $date_format, $datetime - 10 * MINUTE_IN_SECONDS ),
+			'two_hours'					=> gmdate( $date_format, $datetime - 2 * HOUR_IN_SECONDS ),
+			'day'						=> gmdate( $date_format, $datetime - DAY_IN_SECONDS ),
+			'week'						=> gmdate( $date_format, $datetime - WEEK_IN_SECONDS ),
+			'wp_step_send_period'		=> gmdate( $date_format, $datetime - $interval * MINUTE_IN_SECONDS ),
+			'maximum_sync_period'		=> gmdate( $date_format, $datetime - CARTBOUNTY_MAX_SYNC_PERIOD * DAY_IN_SECONDS )
 		);
 	}
 
@@ -3883,6 +3928,7 @@ class CartBounty_Admin{
 		$total_items = 0;
 		$where_sentence = $this->get_where_sentence($cart_status);
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves current cart counts from CartBounty's custom table
 		$total_items = $wpdb->get_var(
 			"SELECT COUNT(id)
 			FROM $cart_table
@@ -3950,7 +3996,7 @@ class CartBounty_Admin{
 		}
 
 		$output .= '</ul>';
-		echo $output;
+		echo wp_kses_post( $output );
 	}
 
     /**
@@ -4024,7 +4070,7 @@ class CartBounty_Admin{
 				&& $cart->type != $this->get_cart_type( 'ordered_deducted' );
 
 			}else{
-				$where_sentence = "AND ( type != ". $this->get_cart_type( 'recovered' ) ." AND type != " . $this->get_cart_type( 'ordered' ) ." AND type != " . $this->get_cart_type( 'ordered_deducted' );
+				$where_sentence = "AND ( type != ". $this->get_cart_type( 'recovered' ) ." AND type != " . $this->get_cart_type( 'ordered' ) ." AND type != " . $this->get_cart_type( 'ordered_deducted' ) . ")";
 			}
 
 		}elseif( $cart_status == 'all' ){ //Used to count the total number of all abandoned carts in the abandoned cart table
@@ -4076,15 +4122,15 @@ class CartBounty_Admin{
 	 * @return 	 Boolean
 	 */
 	public function force_sync(){
-		$data = $_POST;
-		if ( check_ajax_referer( 'force_sync', 'nonce', false ) == false ) { //If the request does not include our nonce security check, stop executing the function
-	        wp_send_json_error(esc_html__( 'Sync failed. Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ));
-	    }
+		if( !$this->user_is_shop_manager() || check_ajax_referer( 'force_sync', 'nonce', false ) == false ){ //Check user permissions and nonce
+			wp_send_json_error(esc_html__( 'Sync failed. Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ));
+		}
 
-	    if($data['integration'] == 'wordpress'){
-	    	$wordpress = $this->wordpress();
+		if( isset( $_POST['integration'] ) && $_POST['integration'] === 'wordpress' ){
+			$wordpress = $this->wordpress();
 			$wordpress->auto_send();
-	    }
+		}
+
 		wp_send_json_success( esc_html__("Sync finished", 'woo-save-abandoned-carts' ));
 	}
 
@@ -4124,6 +4170,67 @@ class CartBounty_Admin{
 	}
 
 	/**
+	 * Retrieve or generate CartBounty link security secret
+	 *
+	 * @since    8.12
+	 * @return   string|false
+	 */
+	private function get_link_secret(){
+		$secret = get_option( 'cartbounty_link_secret', false );
+
+		//Generate a new secret if missing or invalid
+		if( !is_string( $secret ) || !preg_match( '/\A[a-f0-9]{64}\z/', $secret ) ){
+
+			try{
+				$secret = bin2hex( random_bytes( 32 ) );
+
+			}catch( Exception $e ){
+				return false;
+			}
+
+			update_option( 'cartbounty_link_secret', $secret, false );
+
+			$secret = get_option( 'cartbounty_link_secret', false );
+		}
+
+		//Ensure a valid secret has been stored
+		if( !is_string( $secret ) || !preg_match( '/\A[a-f0-9]{64}\z/', $secret ) ) return false;
+
+		return $secret;
+	}
+
+	/**
+	 * Generate secure abandoned cart link hash
+	 *
+	 * @since    8.12
+	 * @return   string|false
+	 * @param    string     $email          Cart email
+	 * @param    string     $session_id     Cart session ID
+	 * @param    integer    $cart_id        Cart ID
+	 * @param    string     $action         Link action
+	 */
+	public function get_cart_link_hash( $email, $session_id, $cart_id, $action = 'recover' ){
+		$secret = $this->get_link_secret();
+
+		if( !$secret ) return false;
+
+		$data = wp_json_encode(
+			array(
+				'cartbounty',
+				get_current_blog_id(),
+				(string) $cart_id,
+				(string) $email,
+				(string) $session_id,
+				$action
+			)
+		);
+
+		if( $data === false ) return false;
+
+		return hash_hmac( 'sha256', $data, $secret );
+	}
+
+	/**
 	 * Method creates abandoned cart URL that is used to restore the shopping cart
 	 *
 	 * @since    7.0
@@ -4134,8 +4241,9 @@ class CartBounty_Admin{
 	 */
 	public function create_cart_url( $email, $session_id, $cart_id ){
 		$cart_url = wc_get_cart_url();
-		$hash = hash_hmac( 'sha256', $email . $session_id, CARTBOUNTY_ENCRYPTION_KEY ) . '-' . $cart_id; //Creating encrypted hash with abandoned cart row ID in the end
-		return $checkout_url = $cart_url . '?cartbounty=' . $hash;
+		$hash = $this->get_cart_link_hash( $email, $session_id, $cart_id );
+		if( !$hash ) return '';
+		return add_query_arg( 'cartbounty', $hash . '-' . $cart_id, $cart_url );
 	}
 
 	/**
@@ -4200,7 +4308,7 @@ class CartBounty_Admin{
 			$where_value = $session_id;
 
 			$data = array(
-				'type = ' . sanitize_text_field($type)
+				'type = ' . (int) $type
 			);
 
 			if( $type == $this->get_cart_type('recovered') ){ //If order should be marked as recovered
@@ -4212,6 +4320,7 @@ class CartBounty_Admin{
 
 			$data = implode(', ', $data);
 
+			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL assignments contain only hardcoded column names and integer values.
 			$updated_rows = $wpdb->query(
 				$wpdb->prepare(
 					"UPDATE $cart_table
@@ -4256,6 +4365,7 @@ class CartBounty_Admin{
 			$from_link = true;
 		}
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves the latest cart during order processing.
 		$cart = $wpdb->get_row( //Retrieve latest abandoned cart
 			$wpdb->prepare(
 				"SELECT *
@@ -4314,13 +4424,13 @@ class CartBounty_Admin{
 
 		if( empty( $duplicate_cart_ids ) ) return;
 
-		$ids = implode( ', ', $duplicate_cart_ids );
 		$placeholders = implode( ', ', array_fill( 0, count( $duplicate_cart_ids ), '%d' ) );
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates duplicate carts in CartBounty's custom table.
 		$result = $wpdb->query( //Update all duplicate carts to type = ordered (2)
 			$wpdb->prepare(
 				"UPDATE $cart_table
-				SET type = %s
+				SET type = %d
 				WHERE id IN ($placeholders)",
 				array_merge( array( $ordered ), $duplicate_cart_ids )
 			)
@@ -4345,6 +4455,7 @@ class CartBounty_Admin{
 			$phone = '';
 		}
 		
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL conditions are generated internally from predefined SQL fragments and hardcoded integer cart types.
 		$carts = $wpdb->get_results( //Get carts with the same email in the last 30 days
 			$wpdb->prepare(
 				"SELECT *
@@ -4448,11 +4559,11 @@ class CartBounty_Admin{
 	 * @param    String    $medium    Determines where the button was clicked from
 	 * @return   String    Message
 	 */
-	function display_unavailable_notice( $medium = false ) {
+	function display_unavailable_notice( $medium = false ){
 		$message = sprintf(
-			/* translators: %s - URL link tags */
-			esc_html__('Please consider upgrading to %sCartBounty Pro%s to enable this feature.', 'woo-save-abandoned-carts'),
-			'<a href="'. esc_url( $this->get_trackable_link(CARTBOUNTY_LICENSE_SERVER_URL, $medium) ) .'" target="_blank">','</a>');
+			/* translators: %1$s - Link start, %2$s - Link end */
+			esc_html__( 'Please consider upgrading to %1$sCartBounty Pro%2$s to enable this feature.', 'woo-save-abandoned-carts' ),
+			'<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, $medium ) ) .'" target="_blank">', '</a>' );
 		return $message;
 	}
 
@@ -4725,35 +4836,37 @@ class CartBounty_Admin{
 	}
 
 	/**
-	* Add email badge
-	*
-	* @since    7.0.7
-	* @return   html
-	*/
+	 * Add email badge
+	 *
+	 * @since    7.0.7
+	 * @return   void
+	 */
 	function add_email_badge(){
 		$tag = 'automation_email';
+
 		if( current_filter() == 'cartbounty_admin_email_footer_end' ){ //If the function triggered inside admin notification email
 			$tag = 'admin_notification_email';
 		}
+
 		$public = $this->public();
 		$image = $public->get_plugin_url() . '/public/assets/sent-via-cartbounty.png';
-		$output = '';
-		$output .= '<table cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+		?>
+		<table cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
 			<tr>
 				<td valign="top">
 					<table cellpadding="0" cellspacing="0" border="0" align="center" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
 						<tr>
-							<td valign="top" width="650"  align="center" style="text-align: center;">
-								<a href="'. esc_url( $this->get_trackable_link(CARTBOUNTY_LICENSE_SERVER_URL, $tag ) ) .'" style="display: block;">
-									<img src="'. esc_url( $image ) .'" alt="Reminded using CartBounty" title="Reminded using CartBounty" width="130" height="auto" style="display:inline; text-align: center; margin: 20px 0 5px; -ms-interpolation-mode: bicubic; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; border: none 0;" />
+							<td valign="top" width="650" align="center" style="text-align: center;">
+								<a href="<?php echo esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL, $tag ) ); ?>" style="display: block;">
+									<img src="<?php echo esc_url( $image ); ?>" alt="Reminded using CartBounty" title="Reminded using CartBounty" width="130" height="auto" style="display:inline; text-align: center; margin: 20px 0 5px; -ms-interpolation-mode: bicubic; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; border: none 0;" />
 								</a>
 							</td>
 						</tr>
 					</table>
 				</td>
 			</tr>
-		</table>';
-		echo $output;
+		</table>
+		<?php
 	}
 
 	/**
@@ -4810,7 +4923,7 @@ class CartBounty_Admin{
 	function add_emojis(){
 		$icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67 67"><path d="M33.5,0A33.5,33.5,0,1,0,67,33.5,33.5,33.5,0,0,0,33.5,0Zm0,61.88A28.37,28.37,0,1,1,61.86,33.51,28.37,28.37,0,0,1,33.49,61.88Z"/><path d="M24.23,32a2.55,2.55,0,0,1-2.55-2.55c0-2,0-3.1,0-5.21a2.46,2.46,0,0,1,2.55-2.54,2.51,2.51,0,0,1,2.54,2.57c0,.72,0,5.2,0,5.2A2.56,2.56,0,0,1,24.25,32Z"/><path d="M42.78,32a2.55,2.55,0,0,1-2.54-2.58c0-2.17,0-3.2,0-5.21a2.55,2.55,0,0,1,5.09,0c0,.71,0,5.2,0,5.2A2.55,2.55,0,0,1,42.78,32Z"/><path d="M18.64,43.33a27.92,27.92,0,0,0,5.52,4.35,19.35,19.35,0,0,0,18.52.08,27,27,0,0,0,5.67-4.43c2.54-2.38-1.28-6.2-3.82-3.82a22.36,22.36,0,0,1-4.11,3.33,14,14,0,0,1-6.92,1.84,13.83,13.83,0,0,1-6.77-1.75,22.73,22.73,0,0,1-4.27-3.42c-2.53-2.38-6.36,1.44-3.82,3.82Z"/></svg>';
 		$output = "<div class='cartbounty-icon-button-container cartbounty-preview-container'><div class='cartbounty-button button-secondary cartbounty-emoji cartbounty-icon-button button button-preview'>". $icon ."</div>". $this->display_preview_contents( 'emojis' ) ."</div>";
-		echo $output;
+		echo wp_kses( $output, $this->get_allowed_html( 'preview' ) );
 	}
 
 	/**
@@ -4821,7 +4934,7 @@ class CartBounty_Admin{
 	function add_tags(){
 		$icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.56 67.4"><path d="M3.55,67.4c-1.93,0-3.28-.49-3.49-2a18.69,18.69,0,0,1,.22-4.31c.16-1.13.31-2.19.55-3.23,2.55-11,9.08-19,19.39-23.74L22.56,33l-1.68-1.92c-5.08-5.42-6.58-11.6-4.46-18.34S23.34,1.73,30.56.32A17.8,17.8,0,0,1,33.89,0,18.22,18.22,0,0,1,35.5,36.35c-.82.09-1.65.13-2.53.17a28.77,28.77,0,0,0-4.19.39C17.7,39.05,10.2,45.6,6.51,56.37,6.19,57.32,5,62.25,5,62.25H33.45a2.69,2.69,0,0,1,2.28,1.16A2.46,2.46,0,0,1,36,65.74a2.38,2.38,0,0,1-2.14,1.6C33.56,67.37,3.55,67.4,3.55,67.4Zm30-61.91a12.91,12.91,0,0,0-9.14,22,12.74,12.74,0,0,0,9.1,3.79,12.91,12.91,0,0,0,.08-25.82Z"/><path d="M80,46.72H67.12V33.89a2.61,2.61,0,0,0-5.21,0V46.72H49.08a2.61,2.61,0,1,0,0,5.21H61.91V64.76a2.61,2.61,0,1,0,5.21,0V51.93H80a2.61,2.61,0,1,0,0-5.21Z"/></svg>';
 		$output = "<div class='cartbounty-icon-button-container cartbounty-preview-container'><div class='cartbounty-button button-secondary cartbounty-tags cartbounty-icon-button button button-preview'>". $icon ."</div>". $this->display_preview_contents( 'personalization' ) ."</div>";
-		echo $output;
+		echo wp_kses( $output, $this->get_allowed_html( 'preview' ) );
 	}
 
 	/**
@@ -4866,11 +4979,11 @@ class CartBounty_Admin{
 		if ( function_exists( 'get_privacy_policy_url' ) ) { //This function is available starting from WP 4.9.6
 			$privacy_policy_url = get_privacy_policy_url();
 		}
-		
+
 		if( !empty( $privacy_policy_url ) ){ //If privacy policy url is available, add it to the default text
 			$tools_consent = $tools_consent . ' ' . sprintf(
-				/* translators: %s - URL link */
-				esc_attr__( 'View %sPrivacy policy%s.', 'woo-save-abandoned-carts' ), '<a href="' . esc_attr( esc_url( $privacy_policy_url ) ) . '" target="_blank">', '</a>'
+				/* translators: %1$s - Link start, %2$s - Link end */
+				esc_attr__( 'View %1$sPrivacy policy%2$s.', 'woo-save-abandoned-carts' ), '<a href="' . esc_url( $privacy_policy_url ) . '" target="_blank">', '</a>'
 			);
 		}
 
@@ -4922,7 +5035,7 @@ class CartBounty_Admin{
 	* @param    string    $feature			Feature that has to be displayed
 	*/
 	function display_preview_contents( $feature ){
-		$output = "<div class='cartbounty-preview-contents cartbounty-preview-". $feature ."'>";
+		$output = "<div class='cartbounty-preview-contents cartbounty-preview-". esc_attr( $feature ) ."'>";
 		$tracking_label = 'preview_' . $feature;
 		$output .= $this->prepare_notice( $feature, false, $tracking_label );
 		$output .= "</div>";
@@ -4977,6 +5090,7 @@ class CartBounty_Admin{
 
 		if( empty( $cart_id ) ) return;
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Deletes a cart from CartBounty's custom table.
 		$rows = $wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM $cart_table
@@ -5015,7 +5129,7 @@ class CartBounty_Admin{
 				</label>
 				<label for="cartbounty-enable-exclusions" class="cartbounty-unavailable"><?php esc_html_e( 'Enable', 'woo-save-abandoned-carts' ); ?></label>
 				<p class='cartbounty-additional-information'>
-					<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'wp_exclude_settings' ); ?></i>
+					<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'wp_exclude_settings' ) ); ?></i>
 				</p>
 			</div>
 		</div>
@@ -5062,7 +5176,7 @@ class CartBounty_Admin{
 	* @return   string
 	*/
 	function get_current_domain_name(){
-		$domain = strtolower( parse_url( get_site_url(), PHP_URL_HOST ) );
+		$domain = strtolower( wp_parse_url( get_site_url(), PHP_URL_HOST ) );
 		return $domain;
 	}
 
@@ -5126,8 +5240,12 @@ class CartBounty_Admin{
 			'postcode' 	=> '',
 		);
 
-		if( is_string( $location_data ) ){
-			$location_array = maybe_unserialize( $location_data );
+		if( is_serialized( $location_data ) ){
+			$location_array = @unserialize( $location_data, array( 'allowed_classes' => false ) );
+		}
+
+		if( is_array( $location_array ) ){
+			$location_array = array_filter( $location_array, 'is_string' );
 		}
 
 		if( is_array( $location_array ) ){ //If unserialization succeeded and we have an array
@@ -5143,7 +5261,6 @@ class CartBounty_Admin{
 			if( isset( $location_array['postcode'] ) ){
 				$location_value['postcode'] = $location_array['postcode'];
 			}
-
 		}
 
 		if( $value ){ //If a single value should be returned
@@ -5151,7 +5268,6 @@ class CartBounty_Admin{
 			if( isset( $location_value[$value] ) ){ //Checking if value exists
 				$location_value = $location_value[$value];
 			}
-
 		}
 
 		return $location_value;
@@ -5177,24 +5293,24 @@ class CartBounty_Admin{
 			<h4><?php esc_html_e('Instant coupon', 'woo-save-abandoned-carts'); ?></h4>
 			<p class="cartbounty-titles-column-description">
 				<?php echo sprintf(
-					/* translators: %s - Link start, %s - Link end */
-					esc_html__( 'Provide %sInstant coupon codes%s to motivate customers to complete their purchase. Be sure to mention this in your message title.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . $page_slug, 'instant_coupons', '#enable-instant-coupons' ) ) .'" target="_blank">', '</a>' ); ?>
+				/* translators: %1$s - Link start, %2$s - Link end */
+				esc_html__( 'Provide %1$sInstant coupon codes%2$s to motivate customers to complete their purchase. Be sure to mention this in your message title.', 'woo-save-abandoned-carts' ), '<a href="'. esc_url( $this->get_trackable_link( CARTBOUNTY_LICENSE_SERVER_URL . $page_slug, 'instant_coupons', '#enable-instant-coupons' ) ) .'" target="_blank">', '</a>' ); ?>
 			</p>
 		</div>
 		<div class="cartbounty-settings-column cartbounty-col-sm-12 cartbounty-col-md-8 cartbounty-col-lg-9">
 			<div class="cartbounty-settings-group cartbounty-toggle">
-				<label for="cartbounty-<?php echo $location; ?>-generate-coupon" class="cartbounty-switch cartbounty-unavailable">
-					<input id="cartbounty-<?php echo $location; ?>-generate-coupon" class="cartbounty-checkbox" type="checkbox" disabled autocomplete="off" />
+				<label for="cartbounty-<?php echo esc_attr( $location ); ?>-generate-coupon" class="cartbounty-switch cartbounty-unavailable">
+					<input id="cartbounty-<?php echo esc_attr( $location ); ?>-generate-coupon" class="cartbounty-checkbox" type="checkbox" disabled autocomplete="off" />
 					<span class="cartbounty-slider round"></span>
 				</label>
-				<label for="cartbounty-<?php echo $location; ?>-generate-coupon" class="cartbounty-unavailable"><?php esc_html_e('Generate coupon', 'woo-save-abandoned-carts'); ?></label>
+				<label for="cartbounty-<?php echo esc_attr( $location ); ?>-generate-coupon" class="cartbounty-unavailable"><?php esc_html_e('Generate coupon', 'woo-save-abandoned-carts'); ?></label>
 				<p class='cartbounty-additional-information'>
-					<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo $this->display_unavailable_notice( 'generate_instant_coupon' ); ?></i>
+					<i class='cartbounty-hidden cartbounty-unavailable-notice'><?php echo wp_kses_post( $this->display_unavailable_notice( 'generate_instant_coupon' ) ); ?></i>
 				</p>
 			</div>
 			<div class="cartbounty-settings-group">
-				<label for="cartbounty-<?php echo $location; ?>-existing-coupon"><?php esc_html_e('Include an existing coupon', 'woo-save-abandoned-carts'); ?></label>
-				<select id="cartbounty-<?php echo $location; ?>-existing-coupon" class="cartbounty-select" placeholder="<?php esc_attr_e('Search coupon...', 'woo-save-abandoned-carts'); ?>" disabled autocomplete="off">
+				<label for="cartbounty-<?php echo esc_attr( $location ); ?>-existing-coupon"><?php esc_html_e('Include an existing coupon', 'woo-save-abandoned-carts'); ?></label>
+				<select id="cartbounty-<?php echo esc_attr( $location ); ?>-existing-coupon" class="cartbounty-select" placeholder="<?php esc_attr_e('Search coupon...', 'woo-save-abandoned-carts'); ?>" disabled autocomplete="off">
 				</select>
 			</div>
 		</div>
@@ -5222,10 +5338,10 @@ class CartBounty_Admin{
 					<?php $link = $this->get_section_path( $section, $key ); ?>
 					<div class="cartbounty-col-xs-6 cartbounty-section-item-container">
 						<a class="cartbounty-section-item cartbounty-connected" href="<?php echo esc_url( $link ); ?>" title="<?php echo esc_attr( $item['name'] ); ?>">
-							<span class="cartbounty-section-image"><?php echo $this->get_icon( $key, false, false, true ); ?></span>
+							<span class="cartbounty-section-image"><?php echo wp_kses( $this->get_icon( $key, false, false, true ), $this->get_allowed_html( 'icon' ), array( 'data' ) ); ?></span>
 							<span class="cartbounty-section-content">
 								<em class="cartbounty-section-title"><?php echo esc_html( $item['name'] ); ?></em>
-								<?php echo $this->get_connection( $item['connected'], true, $section ); ?>
+								<?php echo wp_kses_post( $this->get_connection( $item['connected'], true, $section ) ); ?>
 							</span>
 						</a>
 					</div>
@@ -5300,8 +5416,8 @@ class CartBounty_Admin{
 			case 'review':
 				$contents = array(
 					'title' 		=> sprintf(
-										/* translators: %s - Gets replaced by an excitement word e.g. Awesome!, %d - Abandoned cart count */
-										esc_html( _n( '%s You have already captured %d abandoned cart!', '%s You have already captured %d abandoned carts!', $closest_lowest_cart_count_decimal , 'woo-save-abandoned-carts' ) ), esc_html( $expression['exclamation'] ), esc_html( $closest_lowest_cart_count_decimal ) ),
+										/* translators: %1$s - Gets replaced by an excitement word e.g. Awesome!, %2$d - Abandoned cart count */
+										esc_html( _n( '%1$s You have already captured %2$d abandoned cart!', '%1$s You have already captured %2$d abandoned carts!', $closest_lowest_cart_count_decimal, 'woo-save-abandoned-carts' ) ), esc_html( $expression['exclamation'] ), $closest_lowest_cart_count_decimal ),
 					'description' 	=> esc_html__( 'If you like our plugin, please leave us a 5-star rating. It is the easiest way to help us grow and keep evolving further.', 'woo-save-abandoned-carts' ),
 					'image'			=> plugins_url( 'assets/review-notification.gif', __FILE__ ),
 					'color_class'	=> '',
@@ -5426,10 +5542,10 @@ class CartBounty_Admin{
 	 *
 	 * @since    8.0
 	 * @return   HTML
-	 * @param    string    	$notice_type        Notice type
-	 * @param    boolean    $dashboard        	If the notice should be displayed on dashboard or not
-	 * @param    String    $medium     			Determines where the button was clicked from. Default none
-	 * @param    String    $tag        			Hashtag to a specific section in the document. Default none
+	 * @param    string     $notice_type    Notice type
+	 * @param    boolean    $dashboard      If the notice should be displayed on dashboard or not
+	 * @param    string     $medium         Determines where the button was clicked from. Default none
+	 * @param    string     $tag            Hashtag to a specific section in the document. Default none
 	 */
 	public function prepare_notice( $notice_type, $dashboard = false, $medium = '', $tag = '' ){
 		$notice_contents = $this->get_notice_contents( $notice_type, $medium, $tag );
@@ -5447,36 +5563,36 @@ class CartBounty_Admin{
 		$class = '';
 		$target = '_blank';
 
-		if( $dashboard ){ //If not displaying notice inside dashboard
+		if( $dashboard ){
 			$class = ' cartbounty-report-widget';
 		}else{
 			$class = ' cartbounty-bubble';
 		}
 
-		if( $local_url ){ //In case this is a local URL, open link in a the same tab
+		if( $local_url ){ //In case this is a local URL, open link in the same tab
 			$target = '_self';
 		}
 
 		ob_start(); ?>
-		<div id="cartbounty-notice-<?php echo $notice_type; ?>" class="cartbounty-notice-block<?php echo $class; ?>">
+		<div id="cartbounty-notice-<?php echo esc_attr( $notice_type ); ?>" class="cartbounty-notice-block<?php echo esc_attr( $class ); ?>">
 			<?php if( $image_url ): ?>
-			<a class="cartbounty-notice-image<?php echo $color_class; ?>" href="<?php echo esc_url( $main_url ); ?>" title="<?php echo esc_attr( $title); ?>" target="<?php echo $target; ?>">
+			<a class="cartbounty-notice-image<?php echo esc_attr( $color_class ); ?>" href="<?php echo esc_url( $main_url ); ?>" title="<?php echo esc_attr( $title ); ?>" target="<?php echo esc_attr( $target ); ?>">
 				<img src="<?php echo esc_url( $image_url ); ?>"/>
 			</a>
 			<?php endif; ?>
 			<div class="cartbounty-notice-content">
-				<h2><?php echo $title; ?></h2>
-				<p><?php echo $description; ?></p>
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<p><?php echo esc_html( $description ); ?></p>
 				<?php if( $using_buttons ): ?>
 				<div class="cartbounty-button-row">
 					<?php if( $url_label ): ?>
-					<a href="<?php echo esc_url( $main_url ); ?>" class="button cartbounty-button" target="<?php echo $target; ?>"><?php echo $url_label; ?></a>
+					<a href="<?php echo esc_url( $main_url ); ?>" class="button cartbounty-button" target="<?php echo esc_attr( $target ); ?>"><?php echo esc_html( $url_label ); ?></a>
 					<?php endif; ?>
 					<?php if( $done_label ): ?>
-					<button type="button" class='button cartbounty-button cartbounty-notice-done cartbounty-close-notice' data-operation='submitted' data-type='<?php echo $notice_type; ?>' data-nonce='<?php echo esc_attr( $nonce ); ?>'><?php echo $done_label; ?></button>
+					<button type="button" class='button cartbounty-button cartbounty-notice-done cartbounty-close-notice' data-operation='submitted' data-type='<?php echo esc_attr( $notice_type ); ?>' data-nonce='<?php echo esc_attr( $nonce ); ?>'><?php echo esc_html( $done_label ); ?></button>
 					<?php endif; ?>
 					<?php if( $close_label ): ?>
-					<button type="button" class='button cartbounty-button cartbounty-close cartbounty-close-notice' data-operation='declined' data-type='<?php echo $notice_type; ?>' data-nonce='<?php echo esc_attr( $nonce ); ?>'><?php echo $close_label; ?></button>
+					<button type="button" class='button cartbounty-button cartbounty-close cartbounty-close-notice' data-operation='declined' data-type='<?php echo esc_attr( $notice_type ); ?>' data-nonce='<?php echo esc_attr( $nonce ); ?>'><?php echo esc_html( $close_label ); ?></button>
 					<?php endif; ?>
 				</div>
 				<?php endif; ?>
@@ -5598,7 +5714,7 @@ class CartBounty_Admin{
 		$output .= '<div class="cartbounty-modal" id="cartbounty-modal-'. esc_attr( $modal_id ) .'" aria-hidden="true">';
 			$output .= '<div class="cartbounty-modal-overlay" tabindex="-1" data-micromodal-close>';
 				$output .= '<div class="cartbounty-modal-content-container" role="dialog" aria-modal="true">';
-					$output .= '<button type="button" class="cartbounty-close-modal" aria-label="'. esc_html__("Close", 'woo-save-abandoned-carts') .'" data-micromodal-close></button>';
+					$output .= '<button type="button" class="cartbounty-close-modal" aria-label="'. esc_attr__( 'Close', 'woo-save-abandoned-carts' ) .'" data-micromodal-close></button>';
 					$output .= '<div class="cartbounty-modal-content" id="cartbounty-modal-content-'. esc_attr( $modal_id ) .'"></div>';
 				$output .= '</div>';
 			$output .= '</div>';
@@ -5699,18 +5815,18 @@ class CartBounty_Admin{
 	}
 
 	/**
-	* Deleting transients
-	* Function does not check if transient has expired or not
-	*
-	* @since    8.8
-	*/
+	 * Deleting transients
+	 * Function does not check if transient has expired or not
+	 *
+	 * @since    8.8
+	 */
 	function delete_expired_cartbounty_transients(){
 		global $wpdb;
 		$options_table = $wpdb->options;
 		$prefix = 'cartbounty_temp_';
-		$now = time();
 
-		$wpdb->get_results(
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct bulk deletion of temporary CartBounty options.
+		$wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM $options_table
 				 WHERE option_name
@@ -5784,6 +5900,376 @@ class CartBounty_Admin{
 		}
 
 		$result = '<span class="license-status '. esc_attr( $license_class ) . $class .'" dir="'. esc_attr( $direction ) .'"><i class="license-status-icon"><img src="'. esc_url( plugin_dir_url( __DIR__ ) ) . 'admin/assets/'. $icon_name .'.svg" /></i>'. $message .'</span>';
+		return $result;
+	}
+
+	/**
+	 * Retrieve allowed HTML elements and attributes for different types of content
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    string    $type    Type of HTML content
+	 */
+	public function get_allowed_html( $type = 'post' ){
+		$allowed_html = wp_kses_allowed_html( 'post' );
+
+		if( $type == 'notice' ){
+			$allowed_html['button'] = array(
+				'type'			=> true,
+				'class'			=> true,
+				'data-*'		=> true
+			);
+
+		}elseif( $type == 'report' ){
+			$allowed_html['input'] = array(
+				'id'			=> true,
+				'class'			=> true,
+				'type'			=> true,
+				'name'			=> true,
+				'value'			=> true,
+				'checked'		=> true,
+				'disabled'		=> true,
+				'autocomplete'	=> true,
+				'data-*'		=> true
+			);
+
+			$allowed_html['select'] = array(
+				'id'			=> true,
+				'class'			=> true,
+				'name'			=> true,
+				'disabled'		=> true,
+				'autocomplete'	=> true,
+				'placeholder'	=> true
+			);
+
+			$allowed_html['option'] = array(
+				'value'			=> true,
+				'selected'		=> true,
+				'disabled'		=> true
+			);
+
+			$allowed_html['label'] = array(
+				'for'			=> true,
+				'class'			=> true
+			);
+
+			$allowed_html['svg'] = array(
+				'xmlns'			=> true,
+				'viewbox'		=> true
+			);
+
+			$allowed_html['path'] = array(
+				'd'				=> true
+			);
+
+			$allowed_html['circle'] = array(
+				'cx'			=> true,
+				'cy'			=> true,
+				'r'				=> true
+			);
+
+			$allowed_html['rect'] = array(
+				'x'				=> true,
+				'y'				=> true,
+				'width'			=> true,
+				'height'		=> true,
+				'transform'		=> true
+			);
+
+		}elseif( $type == 'icon' ){
+			$allowed_html = array(
+				'span' => array(
+					'class'		=> true
+				),
+				'img' => array(
+					'src'		=> true,
+					'alt'		=> true
+				)
+			);
+
+		}elseif( $type == 'modal' ){
+			$allowed_html = array(
+				'div' => array(
+					'id'					=> true,
+					'class'					=> true,
+					'role'					=> true,
+					'tabindex'				=> true,
+					'aria-hidden'			=> true,
+					'aria-modal'			=> true,
+					'data-micromodal-close'	=> true
+				),
+				'button' => array(
+					'type'					=> true,
+					'class'					=> true,
+					'aria-label'			=> true,
+					'data-micromodal-close'	=> true
+				)
+			);
+		
+		}elseif( $type == 'preview' ){
+			$allowed_html = $this->get_allowed_html( 'notice' );
+			$report_html = $this->get_allowed_html( 'report' );
+
+			$allowed_html['svg'] = $report_html['svg'];
+			$allowed_html['path'] = $report_html['path'];
+		
+		}elseif( $type == 'exit_intent' ){
+			$allowed_html['svg'] = array(
+				'xmlns'			=> true,
+				'viewbox'		=> true,
+				'width'			=> true,
+				'height'		=> true,
+				'class'			=> true
+			);
+
+			$allowed_html['line'] = array(
+				'x1'			=> true,
+				'y1'			=> true,
+				'x2'			=> true,
+				'y2'			=> true,
+				'stroke'		=> true,
+				'stroke-width'	=> true
+			);
+
+			$allowed_html['input'] = array(
+				'id'			=> true,
+				'class'			=> true,
+				'type'			=> true,
+				'name'			=> true,
+				'value'			=> true,
+				'required'		=> true,
+				'placeholder'	=> true,
+				'autocomplete'	=> true,
+				'checked'		=> true,
+				'disabled'		=> true,
+				'data-*'		=> true
+			);
+		}
+
+		return $allowed_html;
+	}
+
+	/**
+	 * Register CartBounty settings and their sanitization callbacks
+	 *
+	 * @since    8.12
+	 * @return   void
+	 */
+	public function register_settings(){
+		register_setting( 'cartbounty-settings', 'cartbounty_main_settings', array( 'sanitize_callback' => array( $this, 'sanitize_main_settings' ) ) );
+		register_setting( 'cartbounty-settings-exit-intent', 'cartbounty_exit_intent_settings', array( 'sanitize_callback' => array( $this, 'sanitize_exit_intent_settings' ) ) );
+		register_setting( 'cartbounty-wordpress-settings', 'cartbounty_automation_settings', array( 'sanitize_callback' => array( $this, 'sanitize_automation_settings' ) ) );
+		register_setting( 'cartbounty-wordpress-settings', 'cartbounty_automation_steps', array( 'sanitize_callback' => array( $this, 'sanitize_automation_steps' ) ) );
+	}
+
+	/**
+	 * Sanitize settings according to their expected field types
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    array    $settings    Submitted settings
+	 * @param    array    $fields      Allowed fields and their types
+	 */
+	private function sanitize_settings_fields( $settings, $fields ){
+		$result = array();
+
+		if( !is_array( $settings ) ) return $result;
+
+		foreach( $fields as $key => $type ){
+
+			if( !isset( $settings[$key] ) || !is_scalar( $settings[$key] ) ) continue;
+
+			$value = $settings[$key];
+
+			switch( $type ){
+
+				case 'checkbox':
+					if( in_array( $value, array( 1, '1', true ), true ) ){
+						$result[$key] = 1;
+					}
+					break;
+
+				case 'text':
+					$result[$key] = sanitize_text_field( $value );
+					break;
+
+				case 'textarea':
+					$result[$key] = sanitize_textarea_field( $value );
+					break;
+
+				case 'email':
+					$result[$key] = sanitize_email( $value );
+					break;
+
+				case 'emails':
+					$emails = explode( ',', $value );
+					$valid_emails = array();
+
+					foreach( $emails as $email ){
+						$email = sanitize_email( trim( $email ) );
+
+						if( is_email( $email ) ){
+							$valid_emails[] = $email;
+						}
+					}
+
+					$result[$key] = implode( ', ', $valid_emails );
+					break;
+
+				case 'color':
+					$result[$key] = (string) sanitize_hex_color( $value );
+					break;
+
+				case 'integer':
+					if( ctype_digit( (string) $value ) ){
+						$result[$key] = absint( $value );
+					}
+					break;
+
+				case 'milliseconds':
+					if( ctype_digit( (string) $value ) && $value <= 7257600000 ){
+						$result[$key] = (string) $value;
+					}
+					break;
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Sanitize main settings
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    array    $settings    Submitted settings
+	 */
+	public function sanitize_main_settings( $settings ){
+		$fields = array(
+			'exclude_anonymous_carts'	=> 'checkbox',
+			'notification_email'		=> 'emails',
+			'notification_frequency'	=> 'milliseconds',
+			'exclude_recovered'			=> 'checkbox',
+			'email_consent'				=> 'checkbox',
+			'checkout_consent'			=> 'text',
+			'tools_consent'				=> 'text',
+			'lift_email'				=> 'checkbox',
+			'hide_images'				=> 'checkbox'
+		);
+
+		$result = $this->sanitize_settings_fields( $settings, $fields );
+
+		//Prevent invalid notification intervals from enabling notifications
+		if( isset( $settings['notification_frequency'] ) ){
+			if( !isset( $result['notification_frequency'] ) ){
+				$result['notification_frequency'] = '0';
+
+			}elseif( $result['notification_frequency'] != 0 && $result['notification_frequency'] < 600000 ){
+				$result['notification_frequency'] = '0';
+			}
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Sanitize Exit Intent settings
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    array    $settings    Submitted settings
+	 */
+	public function sanitize_exit_intent_settings( $settings ){
+		$fields = array(
+			'status'		=> 'checkbox',
+			'heading'		=> 'text',
+			'content'		=> 'textarea',
+			'style'			=> 'integer',
+			'main_color'	=> 'color',
+			'inverse_color'	=> 'color',
+			'image'			=> 'integer',
+			'test_mode'		=> 'checkbox'
+		);
+
+		return $this->sanitize_settings_fields( $settings, $fields );
+	}
+
+	/**
+	 * Sanitize WordPress recovery settings
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    array    $settings    Submitted settings
+	 */
+	public function sanitize_automation_settings( $settings ){
+		$fields = array(
+			'from_name'		=> 'text',
+			'from_email'	=> 'email',
+			'reply_email'	=> 'email'
+		);
+
+		return $this->sanitize_settings_fields( $settings, $fields );
+	}
+
+	/**
+	 * Sanitize WordPress automation steps
+	 *
+	 * @since    8.12
+	 * @return   array
+	 * @param    array    $settings    Submitted automation steps
+	 */
+	public function sanitize_automation_steps( $settings ){
+		$result = array();
+		$previous_step_enabled = true;
+
+		$fields = array(
+			'enabled'			=> 'checkbox',
+			'interval'			=> 'milliseconds',
+			'subject'			=> 'text',
+			'heading'			=> 'text',
+			'content'			=> 'textarea',
+			'template'			=> 'integer',
+			'main_color'		=> 'color',
+			'button_color'		=> 'color',
+			'text_color'		=> 'color',
+			'background_color'	=> 'color',
+			'include_image'		=> 'checkbox',
+			'main_image'		=> 'integer'
+		);
+
+		if( !is_array( $settings ) ){
+			$settings = array();
+		}
+
+		for( $key = 0; $key < CARTBOUNTY_MAX_STEPS; $key++ ){
+
+			$step = array(
+				'subject' => '',
+				'heading' => '',
+				'content' => ''
+			);
+
+			if( isset( $settings[$key] ) ){
+				$step = array_merge( $step, $this->sanitize_settings_fields( $settings[$key], $fields ) );
+			}
+
+			//Use default interval if submitted interval is invalid
+			if( isset( $step['interval'] ) && $step['interval'] < 300000 ){
+				unset( $step['interval'] );
+			}
+
+			//Disable all subsequent steps if previous step is disabled
+			if( !$previous_step_enabled ){
+				unset( $step['enabled'] );
+			}
+
+			if( !isset( $step['enabled'] ) ){
+				$previous_step_enabled = false;
+			}
+
+			$result[$key] = $step;
+		}
+
 		return $result;
 	}
 

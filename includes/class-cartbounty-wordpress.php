@@ -126,7 +126,6 @@ class CartBounty_WordPress{
 	 * First automation step is always accessible
 	 *
 	 * @since    8.9
-	 * @return   string
 	 * @param    integer    $automation				Automation number
 	 */
 	public function check_if_accessible( $automation = false ){
@@ -139,7 +138,7 @@ class CartBounty_WordPress{
 			}
 		}
 
-		echo $class;
+		echo esc_attr( $class );
 	}
 
 	/**
@@ -178,6 +177,7 @@ class CartBounty_WordPress{
 
 		//Retrieving all abandoned carts that are eligible for email recovery
 		//Excluding finished automations, unsubscribed carts
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries CartBounty's custom table and requires current recovery and consent data.
 		$carts = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, email, session_id, time, wp_steps_completed, wp_last_sent
@@ -277,6 +277,13 @@ class CartBounty_WordPress{
 		}
 
 		$message = $this->get_reminder_contents( $cart, $step_nr, $test, $preview_data );
+		
+		//Do not send reminder if secure links could not be generated
+		if( $message === false ){
+			restore_previous_locale();
+			return;
+		}
+
 		$from_name = ( !empty( $settings['from_name'] ) ) ? $settings['from_name'] : get_option( 'blogname' );
 		$from_email = ( !empty( $settings['from_email'] ) ) ? $settings['from_email'] : get_option( 'admin_email' );
 		$reply_to = $settings['reply_email'];
@@ -323,7 +330,7 @@ class CartBounty_WordPress{
 		$preview_data = array();
 		$email = false;
 
-		if( check_ajax_referer( 'test_email', 'nonce', false ) == false ){ //If the request does not include our nonce security check, stop executing function
+		if( !$admin->user_is_admin() || check_ajax_referer( 'test_email', 'nonce', false ) == false ){ //If the request does not include our nonce security check, stop executing function
 			wp_send_json_error( $admin->prepare_response_message() );
 		}
 
@@ -361,8 +368,9 @@ class CartBounty_WordPress{
 	* @return   HTML
 	*/
 	public function email_preview(){
+		$admin = $this->admin();
 
-		if ( check_ajax_referer( 'preview_email', 'nonce', false ) == false ) { //If the request does not include our nonce security check, stop executing function
+		if( !$admin->user_is_admin() || check_ajax_referer( 'preview_email', 'nonce', false ) == false ){ //Check user permissions and nonce
 			wp_send_json_error(esc_html__( 'Looks like you are not allowed to do this.', 'woo-save-abandoned-carts' ));
 		}
 
@@ -422,11 +430,7 @@ class CartBounty_WordPress{
      * @param    array    	$preview_data         Automation step input data passed from frontend to allow template preview
      */
 	private function get_reminder_contents( $cart, $step_nr, $test = false, $preview_data = array() ){
-		ob_start();
-		echo $this->get_selected_template( $cart, $step_nr, $test, $preview_data );
-		$content = ob_get_contents();
-		ob_end_clean();
-		return $content;
+		return $this->get_selected_template( $cart, $step_nr, $test, $preview_data );
 	}
 
 	/**
@@ -539,11 +543,13 @@ class CartBounty_WordPress{
 			'address_2' => implode(', ', $address_2)
 		);
 
-		if(isset($cart)){ //If we have a cart
-			if(!empty($cart)){
-				$unsubscribe_link = apply_filters( 'cartbounty_automation_unsubscribe_url', $this->get_unsubscribe_url( $cart->email, $cart->session_id, $cart->id ), $step_nr );
-				$recovery_link = $admin->create_cart_url( $cart->email, $cart->session_id, $cart->id );
-			}
+		if( !empty( $cart ) ){ //If we have a cart
+			$unsubscribe_link = $this->get_unsubscribe_url( $cart->email, $cart->session_id, $cart->id );
+			$recovery_link = $admin->create_cart_url( $cart->email, $cart->session_id, $cart->id );
+
+			if( !$unsubscribe_link || !$recovery_link ) return false;
+
+			$unsubscribe_link = apply_filters( 'cartbounty_automation_unsubscribe_url', $unsubscribe_link, $step_nr );
 		}
 
 		$template_name = 'cartbounty-email-light.php';
@@ -562,15 +568,15 @@ class CartBounty_WordPress{
 			'store_address' 	=> $store_address,
 			'recovery_link' 	=> $recovery_link,
 			'unsubscribe_link' 	=> $unsubscribe_link,
-			'current_year' 		=> date('Y'),
+			'current_year' 		=> gmdate('Y'),
 			'test' 				=> $test
 		);
 
 		ob_start();
-		echo $public->get_template( $template_name, $args, false, plugin_dir_path( __FILE__ ) . '../templates/emails/');
+		$public->get_template( $template_name, $args, false, plugin_dir_path( __FILE__ ) . '../templates/emails/');
 		$content = ob_get_contents();
 		ob_end_clean();
-		
+
 		return $content;
 	}
 
@@ -584,9 +590,19 @@ class CartBounty_WordPress{
      * @param    integer    $cart_id   			Cart ID
      */
 	public function get_unsubscribe_url( $email, $session_id, $cart_id ){
+		$admin = $this->admin();
 		$store_url = get_site_url();
-		$hash = hash_hmac('sha256', $email . $session_id, CARTBOUNTY_ENCRYPTION_KEY) . '-' . $cart_id; //Creating encrypted hash with abandoned cart row ID in the end
-		return $unsubscribe_url = $store_url . '?cartbounty=' . $hash .'&cartbounty-unsubscribe=1';
+		$hash = $admin->get_cart_link_hash( $email, $session_id, $cart_id, 'unsubscribe' );
+
+		if( !$hash ) return '';
+
+		return add_query_arg(
+			array(
+				'cartbounty' => $hash . '-' . $cart_id,
+				'cartbounty-unsubscribe' => 1
+			),
+			$store_url
+		);
 	}
 
 	/**
@@ -599,6 +615,7 @@ class CartBounty_WordPress{
 	public function unsubscribe_user( $cart_id, $step_nr ){
 		global $wpdb;
 		$cart_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME;
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates unsubscribe status in CartBounty's custom cart table.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$cart_table}
@@ -625,6 +642,7 @@ class CartBounty_WordPress{
 
 		if( $cart_table ){
 			
+			//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates unsubscribe statistics in CartBounty's custom email table.
 			$wpdb->update(
 				$cart_table,
 				array( 
@@ -663,6 +681,7 @@ class CartBounty_WordPress{
 			$complete = true;
 		}
 
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Updates recovery automation progress in CartBounty's custom table.
 		$wpdb->query(
 			$wpdb->prepare(
 				"UPDATE {$cart_table}
@@ -707,6 +726,7 @@ class CartBounty_WordPress{
 			'%d',
 			'%s',
 		);
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Records sent emails in CartBounty's custom email table.
 		$wpdb->insert($email_table, $data, $format);
 		$this->increase_message_stats( $step_nr );
 	}
@@ -758,6 +778,7 @@ class CartBounty_WordPress{
 		}
 
 		$email_table = $wpdb->prefix . CARTBOUNTY_TABLE_NAME_EMAILS;
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves current email history from CartBounty's custom email table.
 		$emails = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT *
@@ -812,6 +833,7 @@ class CartBounty_WordPress{
 			$consent_query = 'AND email_consent = 1';
 		}
 		
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Retrieves the current automation queue from CartBounty's custom table.
 		$carts = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT id, email, session_id, time, wp_steps_completed
@@ -987,51 +1009,6 @@ class CartBounty_WordPress{
 	}
 
 	/**
-	* Method validates WordPress automation step data
-	*
-	* @since    7.0.2
-	*/
-	public function validate_automation_steps(){
-		if(!isset($_POST['cartbounty_automation_steps'])){ //Exit in case the automation step data is not present
-			return;
-		}
-		$admin = $this->admin();
-		$steps = $_POST['cartbounty_automation_steps'];
-		$disabled_steps = array();
-
-		foreach( $steps as $key => $step ){
-			if( !isset( $step['enabled'] ) ){
-				$disabled_steps[] = $key; //Add current step to disabled steps array
-			}
-
-			//Sanitizing Subject
-			if(isset($step['subject'])){
-				$steps[$key]['subject'] = $admin->sanitize_field($step['subject']);
-			}
-			//Sanitizing Heading
-			if(isset($step['heading'])){
-				$steps[$key]['heading'] = $admin->sanitize_field($step['heading']);
-			}
-			//Sanitizing Content
-			if(isset($step['content'])){
-				$steps[$key]['content'] = $admin->sanitize_field($step['content']);
-			}
-		}
-
-		foreach( $disabled_steps as $key => $disabled_step ){
-			if( $disabled_step == 0 ){ //If first step is disabled, deactivate 2nd and 3rd steps
-				unset( $steps[1]['enabled'] );
-				unset( $steps[2]['enabled'] );
-
-			}elseif( $disabled_step == 1 ){ //If second step is disabled, deactivate 3rd step
-				unset( $steps[2]['enabled'] );
-			}
-		}
-
-		update_option('cartbounty_automation_steps', $steps);
-	}
-
-	/**
 	 * Creating database table to save email history of emails delivered by WordPress automation
 	 *
 	 * @since    7.0
@@ -1062,19 +1039,6 @@ class CartBounty_WordPress{
 		$misc_settings['email_table_exists'] = true;
 		update_option( 'cartbounty_misc_settings', $misc_settings ); //Updating status and telling that table has been created
 		return;
-	}
-
-	/**
-	* Method sanitizes "From" field
-	*
-	* @since    7.0.2
-	*/
-	public function sanitize_from_field(){
-		if( !isset( $_POST['cartbounty_automation_settings']['from_name'] ) ) return; //Exit in case the field is not present in the request
-
-		$settings = $this->get_settings();
-		$settings['from_name'] = sanitize_text_field( $_POST['cartbounty_automation_settings']['from_name'] );
-		update_option( 'cartbounty_automation_settings', $settings );
 	}
 
 	/**

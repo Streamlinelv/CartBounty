@@ -9,6 +9,10 @@
  * @author     Streamline.lv
  */
 
+if (!defined( 'ABSPATH' )){ //Don't allow direct access
+	exit;
+}
+
 if( !class_exists( 'WP_List_Table' ) ){
 	require_once( ABSPATH . 'wp-admin/includes/class-wp-list-table.php' );
 }
@@ -361,6 +365,7 @@ class CartBounty_Table extends WP_List_Table{
 
 		if( $ts_utc > ( $now_utc - DAY_IN_SECONDS ) ){
 			$friendly = sprintf(
+				/* translators: %1$s - Human-readable time difference, e.g. 5 minutes */
 				esc_html__( '%1$s ago', 'woo-save-abandoned-carts' ),
 				human_time_diff( $ts_utc, $now_utc )
 			);
@@ -396,7 +401,10 @@ class CartBounty_Table extends WP_List_Table{
 
 		if($cart_time > $current_time - $cart_waiting_time * 60 && $item['type'] != $admin->get_cart_type('recovered')){ //Checking time if user is still shopping or might return - we add shopping label
 			
-			$status_description = sprintf( esc_html__( 'Will be considered abandoned after %s minutes of no activity', 'woo-save-abandoned-carts' ),  $cart_waiting_time );
+			$status_description = sprintf(
+				/* translators: %s - Number of minutes before a cart is considered abandoned */
+				esc_html__( 'Will be considered abandoned after %s minutes of no activity', 'woo-save-abandoned-carts' ), $cart_waiting_time
+			);
 			$status .= sprintf( '<div class="status-item-container shopping-description"><span class="cartbounty-tooltip">%s</span><span class="status shopping">%s</span></div>', $status_description, esc_html__( 'Shopping', 'woo-save-abandoned-carts' ) );
 
 		}else{
@@ -544,6 +552,7 @@ class CartBounty_Table extends WP_List_Table{
 		));
 
 		$where_sentence = $admin->get_where_sentence( $cart_status );
+		//phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- SQL conditions are generated internally from predefined SQL fragments and hardcoded integer cart types.
 		$this->items = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT

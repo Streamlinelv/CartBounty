@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 8.12 =
+* Improved validation and sanitization of customer data
+* Hardened abandoned cart recovery and unsubscribe links using unique, installation-specific security keys
+* Added additional permission checks for administrative AJAX requests
+* Improved sanitization and validation of plugin settings
+* Improved SQL query preparation and database security
+* Improved escaping of HTML output throughout the plugin
+* Improved date and time handling
+* Improved compliance with WordPress coding standards and plugin directory requirements
+* Minor code improvements and cleanup
+
 = 8.11.1 =
 * Fixed a PHP fatal error caused by the Block Checkout field restoration function being triggered during WordPress shutdown
 
